@@ -1669,15 +1669,24 @@ namespace River.OneMoreAddIn
 					// clipboard URI (e.g. ✓ encoded to ? by Windows). Treat each '?' as
 					// a single-character wildcard so the match still succeeds.
 					var pattern = "^" + Regex.Escape(pageNameTrimmed).Replace(@"\?", ".") + "$";
+
+					// the link may have dropped some illegal characters but kept others (e.g.
+					// ':' dropped, '/' kept), so also compare with illegal characters removed
+					// from both sides; '?' is kept as it is the wildcard
+					var strippedPattern = "^" + Regex.Escape(
+						StripLinkIllegalChars(pageNameTrimmed, keepWildcard: true))
+						.Replace(@"\?", ".") + "$";
+
 					pages = allPages.Where(p =>
 					{
 						var name = p.Attribute("name")?.Value?.Trim() ?? string.Empty;
 						const RegexOptions options =
 							RegexOptions.IgnoreCase | RegexOptions.CultureInvariant;
 
-						// also try the name with link-illegal characters (e.g. ':') removed
 						return Regex.IsMatch(name, pattern, options)
-							|| Regex.IsMatch(StripLinkIllegalChars(name), pattern, options);
+							|| Regex.IsMatch(
+								StripLinkIllegalChars(name, keepWildcard: true),
+								strippedPattern, options);
 					});
 				}
 				else
@@ -1692,11 +1701,13 @@ namespace River.OneMoreAddIn
 						// characters (e.g. ':') from the page name it embeds in the onenote:
 						// URI fragment, since that fragment doubles as a path-like locator.
 						// So a title like "This: is the way" arrives here as "This is the
-						// way" and never matches exactly. Retry comparing with the same
-						// characters stripped from the candidate names.
+						// way" and never matches exactly. Not every illegal character is
+						// dropped though (e.g. '/' in "06/2026" is kept), so retry comparing
+						// with the same characters stripped from both sides.
+						var strippedName = StripLinkIllegalChars(pageNameTrimmed);
 						matches = allPages.Where(p => string.Equals(
 							StripLinkIllegalChars(p.Attribute("name")?.Value?.Trim()),
-							pageNameTrimmed,
+							strippedName,
 							StringComparison.InvariantCultureIgnoreCase));
 					}
 
@@ -1719,11 +1730,12 @@ namespace River.OneMoreAddIn
 		/// a match in <see cref="FindPagesByPath(string, string, string)"/> when the
 		/// exact name comparison fails.
 		/// </summary>
-		private static string StripLinkIllegalChars(string name) =>
+		private static string StripLinkIllegalChars(string name, bool keepWildcard = false) =>
 			name is null
 				? null
-				: new string(name.Where(c => Array.IndexOf(
-					Path.GetInvalidFileNameChars(), c) < 0).ToArray());
+				: new string(name.Where(c =>
+					(keepWildcard && c == '?') ||
+					Array.IndexOf(Path.GetInvalidFileNameChars(), c) < 0).ToArray());
 
 
 		/// <summary>
