@@ -1672,8 +1672,12 @@ namespace River.OneMoreAddIn
 					pages = allPages.Where(p =>
 					{
 						var name = p.Attribute("name")?.Value?.Trim() ?? string.Empty;
-						return Regex.IsMatch(name, pattern,
-							RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+						const RegexOptions options =
+							RegexOptions.IgnoreCase | RegexOptions.CultureInvariant;
+
+						// also try the name with link-illegal characters (e.g. ':') removed
+						return Regex.IsMatch(name, pattern, options)
+							|| Regex.IsMatch(StripLinkIllegalChars(name), pattern, options);
 					});
 				}
 				else

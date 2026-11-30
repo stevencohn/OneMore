@@ -5,6 +5,8 @@
 namespace River.OneMoreAddIn.Commands
 {
 	using System;
+	using System.Text.RegularExpressions;
+	using System.Web;
 	using System.Windows.Forms;
 	using River.OneMoreAddIn.UI;
 	using Resx = Properties.Resources;
@@ -47,9 +49,7 @@ namespace River.OneMoreAddIn.Commands
 				noteLabel.Visible = false;
 				SetPreviewLabel(isBookmark);
 				bookmarkLabel.Visible = true;
-				bookmarkTextLabel.Text = bookmarkText.Length > 50
-					? bookmarkText.Substring(0, 50) + "..."
-					: bookmarkText;
+				bookmarkTextLabel.Text = FormatPreview(bookmarkText);
 				bookmarkTextLabel.Visible = true;
 				useClipboardLink.Visible = clipboardSourceId != null;
 			}
@@ -82,6 +82,13 @@ namespace River.OneMoreAddIn.Commands
 		}
 
 
+		protected override void OnShown(EventArgs e)
+		{
+			base.OnShown(e);
+			FitValueLabels();
+		}
+
+
 		public bool Indent => indentCheck.Checked;
 
 
@@ -105,6 +112,30 @@ namespace River.OneMoreAddIn.Commands
 
 
 		public EmbedStyle Style => (EmbedStyle)styleBox.SelectedIndex;
+
+
+		// At 96 DPI the fixed-size (non-AutoSize) value labels are scaled twice, leaving them
+		// shorter than one line of text (e.g. 8px tall for 13px text) so the text is cropped.
+		// Size them from their font and the dialog width instead of the designer values.
+		private void FitValueLabels()
+		{
+			var right = ClientSize.Width - Padding.Right;
+
+			foreach (var c in new Control[]
+			{
+				sourceNameLabel, targetNameLabel, noteLabel, bookmarkTextLabel
+			})
+			{
+				var height = TextRenderer.MeasureText("Wg", c.Font).Height;
+				if (c is RichTextBox)
+				{
+					height += 4; // room for the text box's own inset
+				}
+
+				c.Height = Math.Max(c.Height, height);
+				c.Width = Math.Max(c.Width, right - c.Left);
+			}
+		}
 
 
 		private void ToggleStyle(object sender, EventArgs e)
@@ -192,7 +223,7 @@ namespace River.OneMoreAddIn.Commands
 				var text = previewText ?? sourcePath;
 				SetPreviewLabel(isBookmark: false);
 				bookmarkLabel.Visible = true;
-				bookmarkTextLabel.Text = text.Length > 50 ? text.Substring(0, 50) + "..." : text;
+				bookmarkTextLabel.Text = FormatPreview(text);
 				bookmarkTextLabel.Visible = true;
 				useClipboardLink.Visible = false;
 
@@ -219,6 +250,50 @@ namespace River.OneMoreAddIn.Commands
 				SetNote(null, null);
 			}
 		}
+
+
+		/// <summary>
+		/// The paragraph text comes from page XML so markup characters such as &lt; and &gt;
+		/// arrive as HTML entities; decode them before truncating for display.
+		/// </summary>
+		private static string FormatPreview(string text)
+		{
+			// text can be encoded more than once (e.g. "&amp;#128308;" -> "&#128308;" -> glyph),
+			// so decode until stable, bounded in case the content is pathological
+			for (var i = 0; i < 3; i++)
+			{
+				// HtmlDecode doesn't decode numeric entities beyond the BMP (e.g. emoji such
+				// as &#128308;), so convert those ourselves first
+				var decoded = HttpUtility.HtmlDecode(NumericEntity.Replace(text, DecodeEntity));
+				if (decoded == text)
+				{
+					break;
+				}
+
+				text = decoded;
+			}
+
+			return text.Length > 50 ? text.Substring(0, 50) + "..." : text;
+		}
+
+
+		private static readonly Regex NumericEntity =
+			new(@"&#(?:(?<dec>\d+)|[xX](?<hex>[0-9a-fA-F]+));", RegexOptions.Compiled);
+
+		private static string DecodeEntity(Match match)
+		{
+			var ok = match.Groups["dec"].Success
+				? int.TryParse(match.Groups["dec"].Value, out var cp)
+				: int.TryParse(match.Groups["hex"].Value,
+					System.Globalization.NumberStyles.HexNumber,
+					System.Globalization.CultureInfo.InvariantCulture, out cp);
+
+			// leave invalid or surrogate/out-of-range values untouched
+			return ok && cp > 0 && cp <= 0x10FFFF && (cp < 0xD800 || cp > 0xDFFF)
+				? char.ConvertFromUtf32(cp)
+				: match.Value;
+		}
+
 
 		private void SetNote(object sender, EventArgs e)
 		{
