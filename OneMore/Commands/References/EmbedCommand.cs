@@ -148,6 +148,14 @@ namespace River.OneMoreAddIn.Commands
 					? (EmbedStyle)si
 					: EmbedStyle.Normal;
 
+				// refresh can take a while; ignore further Refresh clicks while one is running
+				using var guard = EnterOnce();
+				if (guard is null)
+				{
+					IsCancelled = true;
+					return;
+				}
+
 				await UpdateContent(sourceId, objectId, linkId, beginTag, endTag, format, style);
 				IsCancelled = true;
 				return;
@@ -1316,6 +1324,13 @@ namespace River.OneMoreAddIn.Commands
 						continue;
 					}
 
+					// several embeds may share one source page (e.g. different paragraphs);
+					// only refresh the embed whose own Refresh link was clicked
+					if (!IsClickedEmbed(tableRoot, objectId, beginTag, endTag, format, style))
+					{
+						continue;
+					}
+
 					var currentSourceId = meta.Attribute("content").Value;
 					var source = await GetSource(currentSourceId, objectId, linkId, beginTag, endTag);
 					if (source is null || !source.Snippets.Any())
@@ -1335,6 +1350,30 @@ namespace River.OneMoreAddIn.Commands
 					await one.Update(page);
 				}
 			}
+		}
+
+
+		/// <summary>
+		/// Determines whether the embed table's own Refresh link carries the same
+		/// parameters as the link that was clicked. An embed whose link cannot be read
+		/// is treated as a match so legacy embeds still refresh.
+		/// </summary>
+		private bool IsClickedEmbed(
+			XElement tableRoot, string objectId, string beginTag, string endTag,
+			EmbedFormat format, EmbedStyle style)
+		{
+			var url = FindRefreshUrl(tableRoot);
+			var p = url is null ? null : ParseRefreshUrl(url);
+			if (p is null)
+			{
+				return true;
+			}
+
+			return p.ObjectId == objectId
+				&& p.BeginTag == beginTag
+				&& p.EndTag == endTag
+				&& p.Format == format
+				&& p.Style == style;
 		}
 	}
 }
