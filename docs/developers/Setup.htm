@@ -128,7 +128,9 @@
         </div>
         <div class="offcanvas-body">
           <ul class="navbar-nav">
-            <li><a id="setup" href="Setup.htm">Setup</a></li>
+            <li><a id="overview" href="Overview.htm">Overview</a></li>
+<li class="toc-divider" role="separator"></li>
+<li><a id="setup" href="Setup.htm">Setup</a></li>
 <li><a id="building-the-installer" href="Building The Installer.htm">Building The Installer</a></li>
 <li><a id="debugging-onemore" href="Debugging OneMore.htm">Debugging OneMore</a></li>
 <li><a id="experimental-features" href="Experimental Features.htm">Experimental Features</a></li>
@@ -139,6 +141,8 @@
 <li><a id="nuget-dependencies" href="Nuget Dependencies.htm">Nuget Dependencies</a></li>
 <li><a id="scripts" href="Scripts.htm">Scripts</a></li>
 <li><a id="references" href="References.htm">References</a></li>
+<li class="toc-divider" role="separator"></li>
+<li><a id="command-history" href="Command History.htm">Command History</a></li>
 <li><a id="design---command-framework" href="Design - Command Framework.htm">Design - Command Framework</a></li>
 <li><a id="design---command-service" href="Design - Command Service.htm">Design - Command Service</a></li>
 <li><a id="design---com-layer" href="Design - COM Layer.htm">Design - COM Layer</a></li>
@@ -152,6 +156,7 @@
 <li><a id="design---theming" href="Design - Theming.htm">Design - Theming</a></li>
 <li><a id="design---ui-layer" href="Design - UI Layer.htm">Design - UI Layer</a></li>
 <li><a id="design---window-layouts" href="Design - Window Layouts.htm">Design - Window Layouts</a></li>
+<li class="toc-divider" role="separator"></li>
 <li><a id="technote---colors" href="TechNote - Colors.htm">TechNote - Colors</a></li>
 <li><a id="technote---com-registration" href="TechNote - COM Registration.htm">TechNote - COM Registration</a></li>
 <li><a id="technote---com-surrogate" href="TechNote - COM Surrogate.htm">TechNote - COM Surrogate</a></li>
@@ -171,84 +176,85 @@
     <!-- Page Content -->
     <div id="content">
       <DIV style="DIRECTION: ltr">
-<DIV style="WIDTH: 8.437in; MARGIN-TOP: 0in; DIRECTION: ltr; MARGIN-LEFT: 0in">
-<DIV style="WIDTH: 1.177in; MARGIN-TOP: 0in; DIRECTION: ltr; MARGIN-LEFT: 0in">
-<P lang=yo style='FONT-SIZE: 20pt; FONT-FAMILY: "Calibri Light"; MARGIN: 0in'>Setup</P></DIV>
-<DIV style="WIDTH: 2.572in; MARGIN-TOP: 0.042in; DIRECTION: ltr; MARGIN-LEFT: 0in">
+<DIV style="WIDTH: 8.993in; MARGIN-TOP: 0in; DIRECTION: ltr; MARGIN-LEFT: 0in">
+<DIV style="WIDTH: 1.195in; MARGIN-TOP: 0in; DIRECTION: ltr; MARGIN-LEFT: 0in">
+<P lang=yo style='FONT-SIZE: 20pt; FONT-FAMILY: "Calibri Light"; COLOR: #464646; MARGIN: 0in'>Setup</P></DIV>
+<DIV style="WIDTH: 2.607in; MARGIN-TOP: 0.038in; DIRECTION: ltr; MARGIN-LEFT: 0in">
 <P style="FONT-SIZE: 10pt; FONT-FAMILY: Calibri; COLOR: #767676; MARGIN: 0in">February 18, 2023</P>
-<P style="FONT-SIZE: 10pt; FONT-FAMILY: Calibri; COLOR: #767676; MARGIN: 0in">Last updated on July 31, 2026</P></DIV>
-<DIV style="WIDTH: 8.437in; MARGIN-TOP: 0.434in; DIRECTION: ltr; MARGIN-LEFT: 0in">
-<P lang=yo style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri; MARGIN: 0in">Are you a programmer? Please feel free to explore the source code and have a play. This section is chock full of technical references and information regarding how I develop and debug the OneNote add-in.</P>
-<P lang=yo style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
-<P lang=yo style="MARGIN: 0in"><SPAN style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri; FONT-STYLE: italic">Please, mind the license</SPAN><SPAN style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri">…<SPAN style="mso-spacerun: yes">&nbsp; </SPAN></SPAN><SPAN style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri; BACKGROUND: #ffc000; FONT-WEIGHT: bold"><SPAN style="mso-spacerun: yes">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</SPAN></SPAN><A href="https://github.com/stevencohn/OneMore/blob/main/LICENSE"><SPAN style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri; BACKGROUND: #ffc000; FONT-WEIGHT: bold">mpl-2.0</SPAN></A><SPAN style='FONT-SIZE: 10pt; FONT-FAMILY: "Segoe UI"; BACKGROUND: #ffc000; FONT-WEIGHT: bold; COLOR: white'><SPAN style="mso-spacerun: yes">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </SPAN></SPAN></P>
-<P lang=yo style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri; MARGIN: 0in 0in 0in 0.375in">&nbsp;</P>
-<H1 lang=yo id=minimum-prerequisites-and-configuration style="FONT-SIZE: 16pt; FONT-FAMILY: Calibri; COLOR: #1e4e79; MARGIN: 0in">Minimum Prerequisites and Configuration</H1>
+<P style="FONT-SIZE: 10pt; FONT-FAMILY: Calibri; COLOR: #767676; MARGIN: 0in">Last updated on November 16, 2026</P></DIV>
+<DIV style="WIDTH: 8.993in; MARGIN-TOP: 0.424in; DIRECTION: ltr; MARGIN-LEFT: 0in">
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">Are you a programmer? Please feel free to explore the source code and have a play. This section is chock full of technical references and information regarding how I develop and debug the OneNote add-in.</P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in"><SPAN style="FONT-STYLE: italic">Please, mind the license</SPAN>…<SPAN style="mso-spacerun: yes">&nbsp; </SPAN><SPAN style="BACKGROUND: #ffc000; FONT-WEIGHT: bold"><SPAN style="mso-spacerun: yes">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</SPAN></SPAN><A href="https://github.com/stevencohn/OneMore/blob/main/LICENSE"><SPAN style="BACKGROUND: #ffc000; FONT-WEIGHT: bold">mpl-2.0</SPAN></A><SPAN style="BACKGROUND: #ffc000; FONT-WEIGHT: bold; COLOR: white"><SPAN style="mso-spacerun: yes">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </SPAN></SPAN></P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in 0in 0in 0.375in">&nbsp;</P>
+<H1 lang=yo id=minimum-prerequisites-and-configuration style="FONT-SIZE: 18pt; FONT-FAMILY: Calibri; COLOR: #9500d0; MARGIN: 0in">Minimum Prerequisites and Configuration</H1>
 <P lang=yo style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
 <UL style="MARGIN-BOTTOM: 0in; unicode-bidi: embed; MARGIN-TOP: 0in; DIRECTION: ltr" type=disc>
-<LI lang=yo style="MARGIN-BOTTOM: 0px; VERTICAL-ALIGN: middle; MARGIN-TOP: 0px"><SPAN style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri">Windows 10</SPAN> 
-<LI lang=yo style="MARGIN-BOTTOM: 0px; VERTICAL-ALIGN: middle; MARGIN-TOP: 0px"><SPAN style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri">Microsoft Visual Studio 2022 with VSTO and the Windows SDK and .NET Framework 4.8</SPAN> 
-<LI lang=yo style="MARGIN-BOTTOM: 0px; VERTICAL-ALIGN: middle; MARGIN-TOP: 0px"><SPAN style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri">Microsoft OneNote 2016 or later, 32-bit or 64-bit</SPAN> </LI></UL>
-<P lang=yo style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
-<H1 lang=yo id=install-visual-studio-components style="FONT-SIZE: 16pt; FONT-FAMILY: Calibri; COLOR: #1e4e79; MARGIN: 0in">Install Visual Studio Components</H1>
-<P lang=yo style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri; MARGIN: 0in">OneMore is developed in C# 9 under the .NET Framework. It will require Microsoft <A href="https://visualstudio.microsoft.com/vs/community/">Visual Studio 2022</A> (minimum); the Community edition is sufficient. <SPAN style="FONT-STYLE: italic">Note that VSCode cannot be used since it does not support COMReference entries in csproj files.</SPAN></P>
-<P lang=yo style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
-<P lang=yo style="MARGIN: 0in"><SPAN style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri">Be sure to include the </SPAN><SPAN style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri; FONT-WEIGHT: bold">Testing tools core features </SPAN><SPAN style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri">component if you plan on running the OneMoreTests automation test from VS or from the </SPAN><SPAN style='FONT-SIZE: 9pt; FONT-FAMILY: "Lucida Console"; BACKGROUND: #ecf5ff'>.\build.ps1 -test</SPAN><SPAN style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri"> command.</SPAN></P>
-<P lang=yo style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
-<P lang=yo style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri; MARGIN: 0in">While installing Visual Studio, you select components to include as part of the installation using the Visual Studio Installer. If you already have VS installed, you can run the Visual Studio Installer to modify your installation and add these components.</P>
-<P lang=yo style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
-<H3 lang=yo id=net-framework-4-8 style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: #5b9bd5; MARGIN: 0in">.NET Framework 4.8</H3>
-<P lang=yo style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri; MARGIN: 0in">OneMore is currently developed using .NET Framework 4.8. Ensure that the <SPAN style="FONT-STYLE: italic">SDK</SPAN> and <SPAN style="FONT-STYLE: italic">targeting pack</SPAN> components are selected.</P>
-<P lang=yo style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
+<LI lang=yo style="MARGIN-BOTTOM: 0px; VERTICAL-ALIGN: middle; MARGIN-TOP: 0px; COLOR: #292929"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black">Windows 10</SPAN> 
+<LI lang=yo style="MARGIN-BOTTOM: 0px; VERTICAL-ALIGN: middle; MARGIN-TOP: 0px; COLOR: #292929"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black">Microsoft Visual Studio 2022 with VSTO and the Windows SDK and .NET Framework 4.8</SPAN> 
+<LI lang=yo style="MARGIN-BOTTOM: 0px; VERTICAL-ALIGN: middle; MARGIN-TOP: 0px; COLOR: #292929"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black">Microsoft OneNote 2016 or later, 32-bit or 64-bit</SPAN> </LI></UL>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
+<H1 lang=yo id=install-visual-studio-components style="FONT-SIZE: 18pt; FONT-FAMILY: Calibri; COLOR: #9500d0; MARGIN: 0in">Install Visual Studio Components</H1>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">OneMore is developed in C# 9 under the .NET Framework. It will require Microsoft <A href="https://visualstudio.microsoft.com/vs/community/">Visual Studio 2022</A> (minimum); the Community edition is sufficient. <SPAN style="FONT-STYLE: italic">Note that VSCode cannot be used since it does not support COMReference entries in csproj files.</SPAN></P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
+<P lang=yo style="MARGIN: 0in"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri">Be sure to include the </SPAN><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; FONT-WEIGHT: bold">Testing tools core features </SPAN><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri">component if you plan on running the OneMoreTests automation test from VS or from the </SPAN><SPAN style='FONT-SIZE: 10pt; FONT-FAMILY: "Lucida Console"; BACKGROUND: #ecf5ff; COLOR: #292929'>.\build.ps1 -test</SPAN><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri"> command.</SPAN></P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">While installing Visual Studio, you select components to include as part of the installation using the Visual Studio Installer. If you already have VS installed, you can run the Visual Studio Installer to modify your installation and add these components.</P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
+<H3 lang=yo id=net-framework-4-8 style='FONT-SIZE: 16pt; FONT-FAMILY: "Calibri Light"; COLOR: #9500d0; MARGIN: 0in'><SPAN style="FONT-STYLE: italic">.NET Framework 4.8</SPAN></H3>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">OneMore is currently developed using .NET Framework 4.8. Ensure that the <SPAN style="FONT-STYLE: italic">SDK</SPAN> and <SPAN style="FONT-STYLE: italic">targeting pack</SPAN> components are selected.</P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
 <P style="MARGIN: 0in 0in 0in 0.375in"><IMG src="/developers/Setup_files/image001.png" width=289 height=66></P>
-<P lang=yo style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
-<H3 lang=yo id=visual-studio-tools-for-office style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: #5b9bd5; MARGIN: 0in">Visual Studio Tools for Office</H3>
-<P lang=yo style="MARGIN: 0in"><SPAN style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri">Add the </SPAN><SPAN style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri; FONT-STYLE: italic">Visual Studio Tools for Office (VSTO)</SPAN><SPAN style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri"> component; this installs the necessary Primary Interop Assemblies for Office below </SPAN><SPAN style='FONT-SIZE: 9pt; FONT-FAMILY: "Lucida Console"; BACKGROUND: #ecf5ff'>C:\Program Files (x86)\Microsoft Visual Studio\Shared\Visual Studio Tools for Office\PIA\Office15</SPAN><SPAN style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri">. The Office interop assemblies are referenced by OneMore.csproj<BR>&nbsp;</SPAN></P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
+<H3 lang=yo id=visual-studio-tools-for-office style='FONT-SIZE: 16pt; FONT-FAMILY: "Calibri Light"; COLOR: #9500d0; MARGIN: 0in'><SPAN style="FONT-STYLE: italic">Visual Studio Tools for Office</SPAN></H3>
+<P lang=yo style="MARGIN: 0in"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri">Add the </SPAN><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; FONT-STYLE: italic">Visual Studio Tools for Office (VSTO)</SPAN><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri"> component; this installs the necessary Primary Interop Assemblies for Office below </SPAN><SPAN style='FONT-SIZE: 10pt; FONT-FAMILY: "Lucida Console"; BACKGROUND: #ecf5ff; COLOR: #292929'>C:\Program Files (x86)\Microsoft Visual Studio\Shared\Visual Studio Tools for Office\PIA\Office15</SPAN><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri">. The Office interop assemblies are referenced by OneMore.csproj<BR>&nbsp;</SPAN></P>
 <P style="MARGIN: 0in 0in 0in 0.375in"><IMG src="/developers/Setup_files/image002.png" width=306 height=90></P>
-<P lang=yo style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
-<H3 lang=yo id=latest-version-of-the-windows-sdk style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: #5b9bd5; MARGIN: 0in">Latest Version of the Windows SDK</H3>
-<P lang=yo style="MARGIN: 0in"><SPAN style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri">OneMore references Windows.winmd out of the Windows SDK to consume PDF files and other features. Select the latest version of the SDK for your current OS, either Windows 10 or Windows 11. The winmd is expecting to exist at </SPAN><SPAN style='FONT-SIZE: 9pt; FONT-FAMILY: "Lucida Console"; BACKGROUND: #ecf5ff'>C:\Program Files (x86)\Windows Kits\10\UnionMetadata\10.0.version.0\Windows.winmd</SPAN><SPAN style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri">, where&nbsp;the </SPAN><SPAN style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri; FONT-STYLE: italic">version</SPAN><SPAN style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri">&nbsp;string is the version of the SDK you selected, for example 22621. </SPAN></P>
-<P lang=yo style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
-<P lang=yo style="MARGIN: 0in"><SPAN style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri">To automate the update of your csproj file, use the </SPAN><SPAN style='FONT-SIZE: 9pt; FONT-FAMILY: "Lucida Console"; BACKGROUND: #ecf5ff'>update-sdk.ps1</SPAN><SPAN style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri"> script as explained below under the heading </SPAN><SPAN style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri; FONT-STYLE: italic">Upgrade OneMore Project References</SPAN><SPAN style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri">.</SPAN></P>
-<P lang=yo style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
+<H3 lang=yo id=latest-version-of-the-windows-sdk style='FONT-SIZE: 16pt; FONT-FAMILY: "Calibri Light"; COLOR: #9500d0; MARGIN: 0in'><SPAN style="FONT-STYLE: italic">Latest Version of the Windows SDK</SPAN></H3>
+<P lang=yo style="MARGIN: 0in"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri">OneMore references Windows.winmd out of the Windows SDK to consume PDF files and other features. Select the latest version of the SDK for your current OS, either Windows 10 or Windows 11. The winmd is expecting to exist at </SPAN><SPAN style='FONT-SIZE: 10pt; FONT-FAMILY: "Lucida Console"; BACKGROUND: #ecf5ff; COLOR: #292929'>C:\Program Files (x86)\Windows Kits\10\UnionMetadata\10.0.version.0\Windows.winmd</SPAN><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri">, where&nbsp;the </SPAN><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; FONT-STYLE: italic">version</SPAN><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri">&nbsp;string is the version of the SDK you selected, for example 22621. </SPAN></P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
+<P lang=yo style="MARGIN: 0in"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri">To automate the update of your csproj file, use the </SPAN><SPAN style='FONT-SIZE: 10pt; FONT-FAMILY: "Lucida Console"; BACKGROUND: #ecf5ff; COLOR: #292929'>update-sdk.ps1</SPAN><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri"> script as explained below under the heading </SPAN><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; FONT-STYLE: italic">Upgrade OneMore Project References</SPAN><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri">.</SPAN></P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
 <P style="MARGIN: 0in 0in 0in 0.375in"><IMG src="/developers/Setup_files/image003.png" width=307 height=161></P>
-<P lang=yo style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
-<H2 lang=yo id=install-wix-toolset style="FONT-SIZE: 14pt; FONT-FAMILY: Calibri; COLOR: #2e75b5; MARGIN: 0in">Install WiX Toolset</H2>
-<P style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri; MARGIN: 0in"><SPAN lang=yo>Install the&nbsp;</SPAN><A href="https://github.com/wixtoolset/wix/releases"><SPAN lang=en-US>WiX Toolset v7x CLI</SPAN></A><SPAN lang=yo>. The OneMoreSetup folder contains a WiX project and files needed to build an installer. The build.ps1 script is used to compile the add-in in various architectures and generate appropriate MSI installers for each.</SPAN></P>
-<P lang=yo style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
-<H2 lang=yo id=install-heatwave-extension-for-visual-studio style="FONT-SIZE: 14pt; FONT-FAMILY: Calibri; COLOR: #2e75b5; MARGIN: 0in">Install HeatWave Extension for Visual Studio</H2>
-<P style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri; MARGIN: 0in">Install the <A href="https://marketplace.visualstudio.com/items?itemName=FireGiant.FireGiantHeatWaveDev17">HeatWave for Visual Studio extension</A>. This allows Visual Studio to load the Wix installer projects where you can edit the .wixproj and .wxs files directly.</P>
-<P lang=yo style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
-<H2 lang=yo id=configure-nuget-options style="FONT-SIZE: 14pt; FONT-FAMILY: Calibri; COLOR: #2e75b5; MARGIN: 0in">Configure NuGet Options</H2>
-<P lang=yo style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri; MARGIN: 0in">Ensure that nuget.org ( <A href="https://api.nuget.org/v3/index.json">https://api.nuget.org/v3/index.json</A>) is included in the NuGet Package Sources in the Visual Studio Options</P>
-<P lang=yo style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri; MARGIN: 0in 0in 0in 0.75in">&nbsp;</P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
+<H2 lang=yo id=install-wix-toolset style='FONT-SIZE: 17pt; FONT-FAMILY: "Calibri Light"; COLOR: #9500d0; MARGIN: 0in'>Install WiX Toolset</H2>
+<P style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in"><SPAN lang=yo>Install the&nbsp;</SPAN><A href="https://github.com/wixtoolset/wix/releases"><SPAN lang=en-US>WiX Toolset v7x CLI</SPAN></A><SPAN lang=yo>. The OneMoreSetup folder contains a WiX project and files needed to build an installer. The build.ps1 script is used to compile the add-in in various architectures and generate appropriate MSI installers for each.</SPAN></P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
+<H2 lang=yo id=install-heatwave-extension-for-visual-studio style='FONT-SIZE: 17pt; FONT-FAMILY: "Calibri Light"; COLOR: #9500d0; MARGIN: 0in'>Install HeatWave Extension for Visual Studio</H2>
+<P style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">Install the <A href="https://marketplace.visualstudio.com/items?itemName=FireGiant.FireGiantHeatWaveDev17">HeatWave for Visual Studio extension</A>. This allows Visual Studio to load the Wix installer projects where you can edit the .wixproj and .wxs files directly.</P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
+<H2 lang=yo id=configure-nuget-options style='FONT-SIZE: 17pt; FONT-FAMILY: "Calibri Light"; COLOR: #9500d0; MARGIN: 0in'>Configure NuGet Options</H2>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">Ensure that nuget.org ( <A href="https://api.nuget.org/v3/index.json">https://api.nuget.org/v3/index.json</A>) is included in the NuGet Package Sources in the Visual Studio Options</P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in 0in 0in 0.75in">&nbsp;</P>
 <P style="MARGIN: 0in 0in 0in 0.375in"><IMG src="/developers/Setup_files/image004.png" width=564 height=306></P>
-<P lang=yo style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
-<H2 lang=yo id=update-onemore-project-references style="FONT-SIZE: 14pt; FONT-FAMILY: Calibri; COLOR: #2e75b5; MARGIN: 0in">Update OneMore Project References</H2>
-<P lang=yo style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri; MARGIN: 0in">Windows SDK versions are released frequently so it's likely that you have a different version than is currently in OneMore.csproj. If so then you must replace the&nbsp;reference hints in OneMore.csproj to include your version of the SDK. This can be automated using the provided update-sdk.ps1 script located in the OneMore repo:</P>
-<P lang=yo style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri; MARGIN: 0in 0in 0in 0.75in">&nbsp;</P>
-<P lang=yo style="MARGIN: 0in 0in 0in 0.375in"><SPAN style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri">PS C:\Github\OneMore&gt; </SPAN><SPAN style='FONT-SIZE: 9pt; FONT-FAMILY: "Lucida Console"; BACKGROUND: #ecf5ff'>.\update-sdk.ps1</SPAN></P>
-<P lang=yo style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
-<H1 lang=yo id=configure-registry-settings style="FONT-SIZE: 16pt; FONT-FAMILY: Calibri; COLOR: #1e4e79; MARGIN: 0in">Configure Registry Settings</H1>
-<P lang=yo style="MARGIN: 0in"><SPAN style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri">During normal development, OneMore is compiled into bin\x86\Debug. OneNote COM add-ins must be configured in the Windows Registry. After the initial build of the solution, the </SPAN><SPAN style='FONT-SIZE: 9pt; FONT-FAMILY: "Lucida Console"; BACKGROUND: #ecf5ff'>setregistry.ps1 </SPAN><SPAN style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri">script can be used to create the initial Registry settings including the add-in COM registration pointing to the InprocServer32 path. Note that using the development path means that you don't have to copy the output artifacts every time the projects are rebuilt.</SPAN></P>
-<P lang=yo style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
-<UL style="MARGIN-BOTTOM: 0in; unicode-bidi: embed; MARGIN-TOP: 0in; DIRECTION: ltr" type=disc>
-<LI lang=yo style="MARGIN-BOTTOM: 0px; VERTICAL-ALIGN: middle; MARGIN-TOP: 0px"><SPAN style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri">Open an elevated PowerShell (v7) console and </SPAN><SPAN style='FONT-SIZE: 9pt; FONT-FAMILY: "Lucida Console"; BACKGROUND: #ecf5ff'>cd</SPAN><SPAN style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri"> to the OneNote root folder containing the </SPAN><SPAN style='FONT-SIZE: 9pt; FONT-FAMILY: "Lucida Console"; BACKGROUND: #ecf5ff'>setregistry.ps1</SPAN><SPAN style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri"> script.</SPAN> 
-<LI lang=yo style="MARGIN-BOTTOM: 0px; VERTICAL-ALIGN: middle; MARGIN-TOP: 0px"><SPAN style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri">Run the </SPAN><SPAN style='FONT-SIZE: 9pt; FONT-FAMILY: "Lucida Console"; BACKGROUND: #ecf5ff'>setregistry.ps1</SPAN><SPAN style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri"> script with no arguments from the solution root folder as </SPAN><A href="Scripts.htm"><SPAN style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri">explained on the Scripts page</SPAN></A><SPAN style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri">.</SPAN> 
-<LI lang=yo style="MARGIN-BOTTOM: 0px; VERTICAL-ALIGN: middle; MARGIN-TOP: 0px"><SPAN style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri">Optionally, run the included </SPAN><SPAN style='FONT-SIZE: 9pt; FONT-FAMILY: "Lucida Console"; BACKGROUND: #ecf5ff'>iq.ps1</SPAN><SPAN style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri"><SPAN style="mso-spacerun: yes">&nbsp; </SPAN>to confirm the settings are OK.</SPAN> </LI></UL>
 <P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
-<H1 lang=yo id=recently-tested-with style="FONT-SIZE: 16pt; FONT-FAMILY: Calibri; COLOR: #1e4e79; MARGIN: 0in">Recently Tested With</H1>
+<H2 lang=yo id=update-onemore-project-references style='FONT-SIZE: 17pt; FONT-FAMILY: "Calibri Light"; COLOR: #9500d0; MARGIN: 0in'>Update OneMore Project References</H2>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">Windows SDK versions are released frequently so it's likely that you have a different version than is currently in OneMore.csproj. If so then you must replace the&nbsp;reference hints in OneMore.csproj to include your version of the SDK. This can be automated using the provided update-sdk.ps1 script located in the OneMore repo:</P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in 0in 0in 0.75in">&nbsp;</P>
+<P lang=yo style="MARGIN: 0in 0in 0in 0.375in"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri">PS C:\Github\OneMore&gt; </SPAN><SPAN style='FONT-SIZE: 10pt; FONT-FAMILY: "Lucida Console"; BACKGROUND: #ecf5ff; COLOR: #292929'>.\update-sdk.ps1</SPAN></P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
+<H1 lang=yo id=configure-registry-settings style="FONT-SIZE: 18pt; FONT-FAMILY: Calibri; COLOR: #9500d0; MARGIN: 0in">Configure Registry Settings</H1>
+<P lang=yo style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
+<P lang=yo style="MARGIN: 0in"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri">During normal development, OneMore is compiled into bin\x86\Debug. OneNote COM add-ins must be configured in the Windows Registry. After the initial build of the solution, the </SPAN><SPAN style='FONT-SIZE: 10pt; FONT-FAMILY: "Lucida Console"; BACKGROUND: #ecf5ff; COLOR: #292929'>setregistry.ps1 </SPAN><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri">script can be used to create the initial Registry settings including the add-in COM registration pointing to the InprocServer32 path. Note that using the development path means that you don't have to copy the output artifacts every time the projects are rebuilt.</SPAN></P>
 <P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
 <UL style="MARGIN-BOTTOM: 0in; unicode-bidi: embed; MARGIN-TOP: 0in; DIRECTION: ltr" type=disc>
-<LI style="MARGIN-BOTTOM: 0px; VERTICAL-ALIGN: middle; MARGIN-TOP: 0px"><SPAN lang=yo style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri">Windows 11 Pro 25H2 </SPAN><SPAN lang=en-US style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri">26200.8457</SPAN> 
-<LI style="MARGIN-BOTTOM: 0px; VERTICAL-ALIGN: middle; MARGIN-TOP: 0px"><SPAN lang=yo style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri">Windows 11 SDK </SPAN><SPAN lang=en-US style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri">10.0.22621.0</SPAN> 
-<LI lang=yo style="MARGIN-BOTTOM: 0px; VERTICAL-ALIGN: middle; MARGIN-TOP: 0px"><SPAN style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri">Visual Studio 2026 Community 18.2.1</SPAN> 
-<LI lang=yo style="MARGIN-BOTTOM: 0px; VERTICAL-ALIGN: middle; MARGIN-TOP: 0px"><SPAN style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri">OneNote® 2021 MSO (Version 2508 Build 16.0.19127.20192) 64-bit </SPAN></LI></UL>
+<LI lang=yo style="MARGIN-BOTTOM: 0px; VERTICAL-ALIGN: middle; MARGIN-TOP: 0px; COLOR: #292929"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black">Open an elevated PowerShell (v7) console and </SPAN><SPAN style='FONT-SIZE: 10pt; FONT-FAMILY: "Lucida Console"; BACKGROUND: #ecf5ff; COLOR: #292929'>cd</SPAN><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black"> to the OneNote root folder containing the </SPAN><SPAN style='FONT-SIZE: 10pt; FONT-FAMILY: "Lucida Console"; BACKGROUND: #ecf5ff; COLOR: #292929'>setregistry.ps1</SPAN><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black"> script.</SPAN> 
+<LI lang=yo style="MARGIN-BOTTOM: 0px; VERTICAL-ALIGN: middle; MARGIN-TOP: 0px; COLOR: #292929"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black">Run the </SPAN><SPAN style='FONT-SIZE: 10pt; FONT-FAMILY: "Lucida Console"; BACKGROUND: #ecf5ff; COLOR: #292929'>setregistry.ps1</SPAN><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black"> script with no arguments from the solution root folder as </SPAN><A href="Scripts.htm"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri">explained on the Scripts page</SPAN></A><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black">.</SPAN> 
+<LI lang=yo style="MARGIN-BOTTOM: 0px; VERTICAL-ALIGN: middle; MARGIN-TOP: 0px; COLOR: #292929"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black">Optionally, run the included </SPAN><SPAN style='FONT-SIZE: 10pt; FONT-FAMILY: "Lucida Console"; BACKGROUND: #ecf5ff; COLOR: #292929'>iq.ps1</SPAN><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black"><SPAN style="mso-spacerun: yes">&nbsp; </SPAN>to confirm the settings are OK.</SPAN> </LI></UL>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
+<H1 lang=yo id=recently-tested-with style="FONT-SIZE: 18pt; FONT-FAMILY: Calibri; COLOR: #9500d0; MARGIN: 0in">Recently Tested With</H1>
 <P lang=yo style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
-<P lang=yo style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
-<P><CITE lang=yo style="FONT-SIZE: 9pt; FONT-FAMILY: Calibri; COLOR: #595959; MARGIN: 0in">#omwiki #omdeveloper</CITE></P>
-<P><CITE lang=yo style="FONT-SIZE: 9pt; FONT-FAMILY: Calibri; COLOR: #595959; MARGIN: 0in">&nbsp;</CITE></P>
-<P><CITE lang=yo style="FONT-SIZE: 10pt; FONT-FAMILY: Calibri; COLOR: #595959; MARGIN: 0in">© 2020 Steven M Cohn. All rights reserved.</CITE></P>
-<P><CITE lang=yo style="FONT-SIZE: 10pt; FONT-FAMILY: Calibri; COLOR: #595959; MARGIN: 0in">Please consider a <A href="https://github.com/sponsors/stevencohn">sponsorship or one-time donation</A> to support ongoing development</CITE></P></DIV></DIV></DIV>
+<UL style="MARGIN-BOTTOM: 0in; unicode-bidi: embed; MARGIN-TOP: 0in; DIRECTION: ltr" type=disc>
+<LI style="MARGIN-BOTTOM: 0px; VERTICAL-ALIGN: middle; MARGIN-TOP: 0px; COLOR: #292929"><SPAN lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black">Windows 11 Pro 25H2 </SPAN><SPAN lang=en-US style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black">26200.8457</SPAN> 
+<LI style="MARGIN-BOTTOM: 0px; VERTICAL-ALIGN: middle; MARGIN-TOP: 0px; COLOR: #292929"><SPAN lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black">Windows 11 SDK </SPAN><SPAN lang=en-US style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black">10.0.22621.0</SPAN> 
+<LI lang=yo style="MARGIN-BOTTOM: 0px; VERTICAL-ALIGN: middle; MARGIN-TOP: 0px; COLOR: #292929"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black">Visual Studio 2026 Community 18.2.1</SPAN> 
+<LI lang=yo style="MARGIN-BOTTOM: 0px; VERTICAL-ALIGN: middle; MARGIN-TOP: 0px; COLOR: #292929"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black">OneNote® 2021 MSO (Version 2508 Build 16.0.19127.20192) 64-bit </SPAN></LI></UL>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
+<P><CITE lang=yo style='FONT-SIZE: 9.5pt; FONT-FAMILY: "Calibri Light"; COLOR: #595959; MARGIN: 0in'>#omwiki #omdeveloper</CITE></P>
+<P><CITE lang=yo style='FONT-SIZE: 9.5pt; FONT-FAMILY: "Calibri Light"; COLOR: #595959; MARGIN: 0in'>&nbsp;</CITE></P>
+<P><CITE lang=yo style='FONT-SIZE: 9.5pt; FONT-FAMILY: "Calibri Light"; COLOR: #595959; MARGIN: 0in'>© 2020 Steven M Cohn. All rights reserved.</CITE></P>
+<P><CITE lang=yo style='FONT-SIZE: 9.5pt; FONT-FAMILY: "Calibri Light"; COLOR: #595959; MARGIN: 0in'>Please consider a <A href="https://github.com/sponsors/stevencohn">sponsorship or one-time donation</A> to support ongoing development</CITE></P></DIV></DIV></DIV>
 <DIV>
 <P style="MARGIN: 0in">&nbsp;</P>
 <P style="FONT-SIZE: 9pt; FONT-FAMILY: Arial; COLOR: #969696; DIRECTION: ltr; TEXT-ALIGN: left; MARGIN: 0in">Created with OneNote.</P></DIV>
@@ -259,7 +265,16 @@
     $('#developers-section').addClass('active');
     let pageID = '#' + decodeURIComponent(window.location.pathname.match(/.*\/(.*).htm$/)[1]);
     pageID = pageID.toLowerCase().replace(/%20| |\./g,'-')
-    if ( $(pageID).length > 0) { $(pageID).addClass('active'); }
+    if ( $(pageID).length > 0) {
+      $(pageID).addClass('active');
+      // keep the current page visible by centering it in the scrollable sidebar
+      const sb = document.getElementById('sidebar');
+      const el = $(pageID)[0];
+      if (sb && el) {
+        const top = el.getBoundingClientRect().top - sb.getBoundingClientRect().top + sb.scrollTop;
+        sb.scrollTop = top - (sb.clientHeight - el.offsetHeight) / 2;
+      }
+    }
   </script>
   <script src="/pagefind/pagefind-ui.js"></script>
   <script>

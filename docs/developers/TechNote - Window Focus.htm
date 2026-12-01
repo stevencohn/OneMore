@@ -128,7 +128,9 @@
         </div>
         <div class="offcanvas-body">
           <ul class="navbar-nav">
-            <li><a id="setup" href="Setup.htm">Setup</a></li>
+            <li><a id="overview" href="Overview.htm">Overview</a></li>
+<li class="toc-divider" role="separator"></li>
+<li><a id="setup" href="Setup.htm">Setup</a></li>
 <li><a id="building-the-installer" href="Building The Installer.htm">Building The Installer</a></li>
 <li><a id="debugging-onemore" href="Debugging OneMore.htm">Debugging OneMore</a></li>
 <li><a id="experimental-features" href="Experimental Features.htm">Experimental Features</a></li>
@@ -139,6 +141,8 @@
 <li><a id="nuget-dependencies" href="Nuget Dependencies.htm">Nuget Dependencies</a></li>
 <li><a id="scripts" href="Scripts.htm">Scripts</a></li>
 <li><a id="references" href="References.htm">References</a></li>
+<li class="toc-divider" role="separator"></li>
+<li><a id="command-history" href="Command History.htm">Command History</a></li>
 <li><a id="design---command-framework" href="Design - Command Framework.htm">Design - Command Framework</a></li>
 <li><a id="design---command-service" href="Design - Command Service.htm">Design - Command Service</a></li>
 <li><a id="design---com-layer" href="Design - COM Layer.htm">Design - COM Layer</a></li>
@@ -152,6 +156,7 @@
 <li><a id="design---theming" href="Design - Theming.htm">Design - Theming</a></li>
 <li><a id="design---ui-layer" href="Design - UI Layer.htm">Design - UI Layer</a></li>
 <li><a id="design---window-layouts" href="Design - Window Layouts.htm">Design - Window Layouts</a></li>
+<li class="toc-divider" role="separator"></li>
 <li><a id="technote---colors" href="TechNote - Colors.htm">TechNote - Colors</a></li>
 <li><a id="technote---com-registration" href="TechNote - COM Registration.htm">TechNote - COM Registration</a></li>
 <li><a id="technote---com-surrogate" href="TechNote - COM Surrogate.htm">TechNote - COM Surrogate</a></li>
@@ -171,42 +176,42 @@
     <!-- Page Content -->
     <div id="content">
       <DIV style="DIRECTION: ltr">
-<DIV style="WIDTH: 8.437in; MARGIN-TOP: 0in; DIRECTION: ltr; MARGIN-LEFT: 0in">
-<DIV style="WIDTH: 3.469in; MARGIN-TOP: 0in; DIRECTION: ltr; MARGIN-LEFT: 0in">
-<P lang=yo style='FONT-SIZE: 20pt; MARGIN-BOTTOM: 14pt; FONT-FAMILY: "Calibri Light"; MARGIN-TOP: 0pt; COLOR: #464646'>TechNote - Window Focus</P></DIV>
-<DIV style="WIDTH: 2.212in; MARGIN-TOP: 0.042in; DIRECTION: ltr; MARGIN-LEFT: 0in">
+<DIV style="WIDTH: 8.993in; MARGIN-TOP: 0in; DIRECTION: ltr; MARGIN-LEFT: 0in">
+<DIV style="WIDTH: 3.486in; MARGIN-TOP: 0in; DIRECTION: ltr; MARGIN-LEFT: 0in">
+<P lang=yo style='FONT-SIZE: 20pt; FONT-FAMILY: "Calibri Light"; COLOR: #464646; MARGIN: 0in'>TechNote - Window Focus</P></DIV>
+<DIV style="WIDTH: 2.247in; MARGIN-TOP: 0.038in; DIRECTION: ltr; MARGIN-LEFT: 0in">
 <P style="FONT-SIZE: 10pt; FONT-FAMILY: Calibri; COLOR: #767676; MARGIN: 0in">June 4, 2026</P>
-<P style="FONT-SIZE: 10pt; FONT-FAMILY: Calibri; COLOR: #767676; MARGIN: 0in">Last updated on July 31, 2026</P></DIV>
-<DIV style="WIDTH: 8.437in; MARGIN-TOP: 0.427in; DIRECTION: ltr; MARGIN-LEFT: 0in">
-<P lang=yo style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri; MARGIN: 0in">This article discusses how to ensure a modal or modeless dialog displayed by the OneMore add-in can reliably demand keyboard focus when it is shown. This is likely a common case across any Office COM add-in and perhaps other situations, so could be instructive.</P>
-<P lang=yo style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
-<P lang=yo style="MARGIN: 0in"><SPAN style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri">OneMore dialogs (search, command palette, etc.) may open without receiving keyboard focus — the focus stays on the OneNote page. This happens because Windows enforces strict </SPAN><SPAN style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri; FONT-WEIGHT: bold">foreground window security</SPAN><SPAN style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri">, where calls to </SPAN><SPAN style='FONT-SIZE: 9pt; FONT-FAMILY: "Lucida Console"'>SetForegroundWindow()</SPAN><SPAN style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri"> silently failf unless the calling thread currently holds "foreground rights."</SPAN></P>
-<P lang=yo style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
-<P lang=yo style="MARGIN: 0in"><SPAN style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri">OneMore runs as a COM surrogate (</SPAN><SPAN style='FONT-SIZE: 9pt; FONT-FAMILY: "Lucida Console"'>dllhost.exe</SPAN><SPAN style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri">). Both of these trigger paths lose foreground rights before the dialog appears:</SPAN></P>
-<P lang=yo style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
+<P style="FONT-SIZE: 10pt; FONT-FAMILY: Calibri; COLOR: #767676; MARGIN: 0in">Last updated on November 12, 2026</P></DIV>
+<DIV style="WIDTH: 8.993in; MARGIN-TOP: 0.424in; DIRECTION: ltr; MARGIN-LEFT: 0in">
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">This article discusses how to ensure a modal or modeless dialog displayed by the OneMore add-in can reliably demand keyboard focus when it is shown. This is likely a common case across any Office COM add-in and perhaps other situations, so could be instructive.</P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
+<P lang=yo style="MARGIN: 0in"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri">OneMore dialogs (search, command palette, etc.) may open without receiving keyboard focus — the focus stays on the OneNote page. This happens because Windows enforces strict </SPAN><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; FONT-WEIGHT: bold">foreground window security</SPAN><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri">, where calls to </SPAN><SPAN style='FONT-SIZE: 10pt; FONT-FAMILY: "Lucida Console"; COLOR: #292929'>SetForegroundWindow()</SPAN><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri"> silently failf unless the calling thread currently holds "foreground rights."</SPAN></P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
+<P lang=yo style="MARGIN: 0in"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri">OneMore runs as a COM surrogate (</SPAN><SPAN style='FONT-SIZE: 10pt; FONT-FAMILY: "Lucida Console"; COLOR: #292929'>dllhost.exe</SPAN><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri">). Both of these trigger paths lose foreground rights before the dialog appears:</SPAN></P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
 <UL style="MARGIN-BOTTOM: 0in; unicode-bidi: embed; MARGIN-TOP: 0in; DIRECTION: ltr" type=disc>
-<LI lang=yo style="MARGIN-BOTTOM: 0px; VERTICAL-ALIGN: middle; MARGIN-TOP: 0px"><SPAN style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri; FONT-WEIGHT: bold">Ribbon path</SPAN><SPAN style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri">: </SPAN><SPAN style='FONT-SIZE: 9pt; FONT-FAMILY: "Lucida Console"'>SearchCmd</SPAN><SPAN style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri"> is </SPAN><SPAN style='FONT-SIZE: 9pt; FONT-FAMILY: "Lucida Console"'>async Task</SPAN><SPAN style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri"> — it returns the task to the ribbon framework immediately, and the dialog is created on a ThreadPool continuation thread that has no foreground rights.</SPAN> 
-<LI lang=yo style="MARGIN-BOTTOM: 0px; VERTICAL-ALIGN: middle; MARGIN-TOP: 0px"><SPAN style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri; FONT-WEIGHT: bold">Hotkey path</SPAN><SPAN style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri">: </SPAN><SPAN style='FONT-SIZE: 9pt; FONT-FAMILY: "Lucida Console"'>key.Action()</SPAN><SPAN style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri"> is invoked from </SPAN><SPAN style="FONT-SIZE: 11.5pt; FONT-FAMILY: Consolas">WndProc</SPAN><SPAN style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri"> (which </SPAN><SPAN style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri; FONT-STYLE: italic">does</SPAN><SPAN style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri"> have rights via WM_HOTKEY), but the </SPAN><SPAN style='FONT-SIZE: 9pt; FONT-FAMILY: "Lucida Console"'>async</SPAN><SPAN style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri"> method suspends at the first </SPAN><SPAN style='FONT-SIZE: 9pt; FONT-FAMILY: "Lucida Console"'>await</SPAN><SPAN style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri"> and continues on a ThreadPool thread — rights are lost.</SPAN> </LI></UL>
-<P lang=yo style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
-<P lang=yo style="MARGIN: 0in"><SPAN style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri">We originally attempted to solve this with a "creative" </SPAN><SPAN style='FONT-SIZE: 9pt; FONT-FAMILY: "Lucida Console"'>Elevate()</SPAN><SPAN style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri"> method that used the common </SPAN><SPAN style="FONT-SIZE: 11.5pt; FONT-FAMILY: Consolas">TopMost</SPAN><SPAN style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri"> toggle trick, and calling </SPAN><SPAN style='FONT-SIZE: 9pt; FONT-FAMILY: "Lucida Console"'>Select()</SPAN><SPAN style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri">/</SPAN><SPAN style='FONT-SIZE: 9pt; FONT-FAMILY: "Lucida Console"'>Focus()</SPAN><SPAN style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri">, but these don't actually transfer focus from another process. </SPAN><SPAN style='FONT-SIZE: 9pt; FONT-FAMILY: "Lucida Console"'>SetForegroundWindow</SPAN><SPAN style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri"> was commented out because it (didn't work but actually) fails silently without rights.</SPAN></P>
-<H2 lang=yo style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</H2>
-<H2 lang=yo id=attachthreadinput style="FONT-SIZE: 14pt; FONT-FAMILY: Calibri; COLOR: #2e75b5; MARGIN: 0in">AttachThreadInput</H2>
-<P lang=yo style="MARGIN: 0in"><SPAN style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri">The well-established technique is to temporarily attach the input queue of our dialog thread to the foreground thread (OneNote), which grants our thread the ability to call </SPAN><SPAN style='FONT-SIZE: 9pt; FONT-FAMILY: "Lucida Console"'>SetForegroundWindow</SPAN><SPAN style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri"> successfully:</SPAN></P>
-<P><CODE lang=yo style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</CODE></P>
-<P><CODE lang=yo style='FONT-SIZE: 9.5pt; FONT-FAMILY: "Lucida Console"; MARGIN: 0in 0in 0in 0.375in'><SPAN style="COLOR: #2e75b5">uint</SPAN><SPAN style="COLOR: black"> foregroundThread = Native.GetWindowThreadProcessId(foreground, </SPAN><SPAN style="COLOR: #2e75b5">out</SPAN><SPAN style="COLOR: black"> _);</SPAN></CODE></P>
-<P><CODE lang=yo style='FONT-SIZE: 9.5pt; FONT-FAMILY: "Lucida Console"; MARGIN: 0in 0in 0in 0.375in'><SPAN style="COLOR: #2e75b5">uint</SPAN><SPAN style="COLOR: black"> currentThread = Native.GetCurrentThreadId();</SPAN></CODE></P>
-<P><CODE lang=yo style='FONT-SIZE: 9.5pt; FONT-FAMILY: "Lucida Console"; MARGIN: 0in 0in 0in 0.375in'><SPAN style="COLOR: black">Native.AttachThreadInput(foregroundThread, currentThread, </SPAN><SPAN style="COLOR: #2e75b5">true</SPAN><SPAN style="COLOR: black">); </SPAN><SPAN style="COLOR: #00b050">// attach</SPAN></CODE></P>
-<P><CODE lang=yo style='FONT-SIZE: 9.5pt; FONT-FAMILY: "Lucida Console"; COLOR: black; MARGIN: 0in 0in 0in 0.375in'>Native.SetForegroundWindow(Handle);</CODE></P>
-<P><CODE lang=yo style='FONT-SIZE: 9.5pt; FONT-FAMILY: "Lucida Console"; COLOR: black; MARGIN: 0in 0in 0in 0.375in'>Native.BringWindowToTop(Handle);</CODE></P>
-<P><CODE lang=yo style='FONT-SIZE: 9.5pt; FONT-FAMILY: "Lucida Console"; MARGIN: 0in 0in 0in 0.375in'><SPAN style="COLOR: black">Native.AttachThreadInput(foregroundThread, currentThread, </SPAN><SPAN style="COLOR: #2e75b5">false</SPAN><SPAN style="COLOR: black">); </SPAN><SPAN style="COLOR: #00b050">// detach immediately</SPAN></CODE></P>
-<P lang=yo style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
-<P lang=yo style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri; MARGIN: 0in">The detach is immediate — the threads share the input queue only for the two API calls, which avoids any side effects on modal loops or message routing.</P>
-<P lang=yo style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
-<P lang=yo style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
-<P><CITE lang=yo style="FONT-SIZE: 9pt; FONT-FAMILY: Calibri; COLOR: #595959; MARGIN: 0in">#omwiki #omdeveloper #omtechnote</CITE></P>
-<P><CITE lang=yo style="FONT-SIZE: 9pt; FONT-FAMILY: Calibri; COLOR: #595959; MARGIN: 0in">&nbsp;</CITE></P>
-<P><CITE lang=yo style="FONT-SIZE: 10pt; FONT-FAMILY: Calibri; COLOR: #595959; MARGIN: 0in">© 2020 Steven M Cohn. All rights reserved.</CITE></P>
-<P><CITE lang=yo style="FONT-SIZE: 10pt; FONT-FAMILY: Calibri; COLOR: #595959; MARGIN: 0in">Please consider a <A href="https://github.com/sponsors/stevencohn">sponsorship or one-time donation</A> to support ongoing development</CITE></P></DIV></DIV></DIV>
+<LI lang=yo style="MARGIN-BOTTOM: 0px; VERTICAL-ALIGN: middle; MARGIN-TOP: 0px; COLOR: #292929"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; FONT-WEIGHT: bold; COLOR: black">Ribbon path</SPAN><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black">: </SPAN><SPAN style='FONT-SIZE: 10pt; FONT-FAMILY: "Lucida Console"; COLOR: #292929'>SearchCmd</SPAN><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black"> is </SPAN><SPAN style='FONT-SIZE: 10pt; FONT-FAMILY: "Lucida Console"; COLOR: #292929'>async Task</SPAN><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black"> — it returns the task to the ribbon framework immediately, and the dialog is created on a ThreadPool continuation thread that has no foreground rights.</SPAN> 
+<LI lang=yo style="MARGIN-BOTTOM: 0px; VERTICAL-ALIGN: middle; MARGIN-TOP: 0px; COLOR: #292929"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; FONT-WEIGHT: bold; COLOR: black">Hotkey path</SPAN><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black">: </SPAN><SPAN style='FONT-SIZE: 10pt; FONT-FAMILY: "Lucida Console"; COLOR: #292929'>key.Action()</SPAN><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black"> is invoked from </SPAN><SPAN style='FONT-SIZE: 10pt; FONT-FAMILY: "Lucida Console"; COLOR: #292929'>WndProc</SPAN><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black"> (which </SPAN><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black; FONT-STYLE: italic">does</SPAN><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black"> have rights via WM_HOTKEY), but the </SPAN><SPAN style='FONT-SIZE: 10pt; FONT-FAMILY: "Lucida Console"; COLOR: #292929'>async</SPAN><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black"> method suspends at the first </SPAN><SPAN style='FONT-SIZE: 10pt; FONT-FAMILY: "Lucida Console"; COLOR: #292929'>await</SPAN><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black"> and continues on a ThreadPool thread — rights are lost.</SPAN> </LI></UL>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
+<P lang=yo style="MARGIN: 0in"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri">We originally attempted to solve this with a "creative" </SPAN><SPAN style='FONT-SIZE: 10pt; FONT-FAMILY: "Lucida Console"; COLOR: #292929'>Elevate()</SPAN><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri"> method that used the common </SPAN><SPAN style='FONT-SIZE: 10pt; FONT-FAMILY: "Lucida Console"; COLOR: #292929'>TopMost</SPAN><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri"> toggle trick, and calling </SPAN><SPAN style='FONT-SIZE: 10pt; FONT-FAMILY: "Lucida Console"; COLOR: #292929'>Select()</SPAN><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri">/</SPAN><SPAN style='FONT-SIZE: 10pt; FONT-FAMILY: "Lucida Console"; COLOR: #292929'>Focus()</SPAN><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri">, but these don't actually transfer focus from another process. </SPAN><SPAN style='FONT-SIZE: 10pt; FONT-FAMILY: "Lucida Console"; COLOR: #292929'>SetForegroundWindow</SPAN><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri"> was commented out because it (didn't work but actually) fails silently without rights.</SPAN></P>
+<H2 lang=yo style='FONT-SIZE: 17pt; FONT-FAMILY: "Calibri Light"; COLOR: #9500d0; MARGIN: 0in'>&nbsp;</H2>
+<H2 lang=yo id=attachthreadinput style='FONT-SIZE: 17pt; FONT-FAMILY: "Calibri Light"; COLOR: #9500d0; MARGIN: 0in'>AttachThreadInput</H2>
+<P lang=yo style="MARGIN: 0in"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri">The well-established technique is to temporarily attach the input queue of our dialog thread to the foreground thread (OneNote), which grants our thread the ability to call </SPAN><SPAN style='FONT-SIZE: 10pt; FONT-FAMILY: "Lucida Console"; COLOR: #292929'>SetForegroundWindow</SPAN><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri"> successfully:</SPAN></P>
+<P><CODE lang=yo style='FONT-SIZE: 10pt; FONT-FAMILY: "Lucida Console"; COLOR: black; MARGIN: 0in'>&nbsp;</CODE></P>
+<P><CODE lang=yo style='FONT-SIZE: 10pt; FONT-FAMILY: "Lucida Console"; MARGIN: 0in 0in 0in 0.375in'><SPAN style="COLOR: #2e75b5">uint</SPAN><SPAN style="COLOR: black"> foregroundThread = Native.GetWindowThreadProcessId(foreground, </SPAN><SPAN style="COLOR: #2e75b5">out</SPAN><SPAN style="COLOR: black"> _);</SPAN></CODE></P>
+<P><CODE lang=yo style='FONT-SIZE: 10pt; FONT-FAMILY: "Lucida Console"; MARGIN: 0in 0in 0in 0.375in'><SPAN style="COLOR: #2e75b5">uint</SPAN><SPAN style="COLOR: black"> currentThread = Native.GetCurrentThreadId();</SPAN></CODE></P>
+<P><CODE lang=yo style='FONT-SIZE: 10pt; FONT-FAMILY: "Lucida Console"; MARGIN: 0in 0in 0in 0.375in'><SPAN style="COLOR: black">Native.AttachThreadInput(foregroundThread, currentThread, </SPAN><SPAN style="COLOR: #2e75b5">true</SPAN><SPAN style="COLOR: black">); </SPAN><SPAN style="COLOR: #00b050">// attach</SPAN></CODE></P>
+<P><CODE lang=yo style='FONT-SIZE: 10pt; FONT-FAMILY: "Lucida Console"; COLOR: black; MARGIN: 0in 0in 0in 0.375in'>Native.SetForegroundWindow(Handle);</CODE></P>
+<P><CODE lang=yo style='FONT-SIZE: 10pt; FONT-FAMILY: "Lucida Console"; COLOR: black; MARGIN: 0in 0in 0in 0.375in'>Native.BringWindowToTop(Handle);</CODE></P>
+<P><CODE lang=yo style='FONT-SIZE: 10pt; FONT-FAMILY: "Lucida Console"; MARGIN: 0in 0in 0in 0.375in'><SPAN style="COLOR: black">Native.AttachThreadInput(foregroundThread, currentThread, </SPAN><SPAN style="COLOR: #2e75b5">false</SPAN><SPAN style="COLOR: black">); </SPAN><SPAN style="COLOR: #00b050">// detach immediately</SPAN></CODE></P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">The detach is immediate — the threads share the input queue only for the two API calls, which avoids any side effects on modal loops or message routing.</P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
+<P><CITE lang=yo style='FONT-SIZE: 9.5pt; FONT-FAMILY: "Calibri Light"; COLOR: #595959; MARGIN: 0in'>#omwiki #omdeveloper #omtechnote</CITE></P>
+<P><CITE lang=yo style='FONT-SIZE: 9.5pt; FONT-FAMILY: "Calibri Light"; COLOR: #595959; MARGIN: 0in'>&nbsp;</CITE></P>
+<P><CITE lang=yo style='FONT-SIZE: 9.5pt; FONT-FAMILY: "Calibri Light"; COLOR: #595959; MARGIN: 0in'>© 2020 Steven M Cohn. All rights reserved.</CITE></P>
+<P><CITE lang=yo style='FONT-SIZE: 9.5pt; FONT-FAMILY: "Calibri Light"; COLOR: #595959; MARGIN: 0in'>Please consider a <A href="https://github.com/sponsors/stevencohn">sponsorship or one-time donation</A> to support ongoing development</CITE></P></DIV></DIV></DIV>
 <DIV>
 <P style="MARGIN: 0in">&nbsp;</P>
 <P style="FONT-SIZE: 9pt; FONT-FAMILY: Arial; COLOR: #969696; DIRECTION: ltr; TEXT-ALIGN: left; MARGIN: 0in">Created with OneNote.</P></DIV>
@@ -217,7 +222,16 @@
     $('#developers-section').addClass('active');
     let pageID = '#' + decodeURIComponent(window.location.pathname.match(/.*\/(.*).htm$/)[1]);
     pageID = pageID.toLowerCase().replace(/%20| |\./g,'-')
-    if ( $(pageID).length > 0) { $(pageID).addClass('active'); }
+    if ( $(pageID).length > 0) {
+      $(pageID).addClass('active');
+      // keep the current page visible by centering it in the scrollable sidebar
+      const sb = document.getElementById('sidebar');
+      const el = $(pageID)[0];
+      if (sb && el) {
+        const top = el.getBoundingClientRect().top - sb.getBoundingClientRect().top + sb.scrollTop;
+        sb.scrollTop = top - (sb.clientHeight - el.offsetHeight) / 2;
+      }
+    }
   </script>
   <script src="/pagefind/pagefind-ui.js"></script>
   <script>

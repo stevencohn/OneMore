@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description"
+    content="OneMore is an add-in for OneNote with simple and powerful features that make OneNote a better OneNote">
+  <meta name="author" content="Steven M Cohn">
+  <meta name="generator" content="OneMore">
+  <title>OneMore: File</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha2/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-aFq/bzH65dt+w6FI2ooMVUpc+21e0SRygnTpmBvdBgSdnuTN7QbdgL+OapgHtvPp" crossorigin="anonymous">
+  <link href="/nav.css" rel="stylesheet">
+  <link href="/toc.css" rel="stylesheet">
+  <link href="/pagefind/pagefind-ui.css" rel="stylesheet">
+</head>
+
+<body class="sidebar-layout">
+  <svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+    <symbol id="book-half" viewBox="0 0 16 16">
+      <path fill="currentColor" fill-rule="evenodd"
+        d="M8.5 2.687c.654-.689 1.782-.886 3.112-.752 1.234.124 2.503.523 3.388.893v9.923c-.918-.35-2.107-.692-3.287-.81-1.094-.111-2.278-.039-3.213.492V2.687zM8 1.783C7.015.936 5.587.81 4.287.94c-1.514.153-3.042.672-3.994 1.105A.5.5 0 0 0 0 2.5v11a.5.5 0 0 0 .707.455c.882-.4 2.303-.881 3.68-1.02 1.409-.142 2.59.087 3.223.877a.5.5 0 0 0 .78 0c.633-.79 1.814-1.019 3.222-.877 1.378.139 2.8.62 3.681 1.02A.5.5 0 0 0 16 13.5v-11a.5.5 0 0 0-.293-.455c-.952-.433-2.48-.952-3.994-1.105C10.413.809 8.985.936 8 1.783z">
+      </path>
+    </symbol>
+    <symbol id="three-dots" viewBox="0 0 16 16">
+      <path fill="currentColor" fill-rule="evenodd"
+        d="M3 9.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z">
+      </path>
+    </symbol>
+    <symbol id="facebook">
+      <path fill="currentColor" fill-rule="evenodd"
+        d="M480,257.35c0-123.7-100.3-224-224-224s-224,100.3-224,224c0,111.8,81.9,204.47,189,221.29V322.12H164.11V257.35H221V208c0-56.13,33.45-87.16,84.61-87.16,24.51,0,50.15,4.38,50.15,4.38v55.13H327.5c-27.81,0-36.51,17.26-36.51,35v42h62.12l-9.92,64.77H291V478.66C398.1,461.85,480,369.18,480,257.35Z">
+      </path>
+    </symbol>
+    <symbol id="github">
+      <path fill="currentColor" fill-rule="evenodd"
+        d="M256 0C114.64 0 0 114.61 0 256c0 113.09 73.34 209 175.08 242.9 12.8 2.35 17.47-5.56 17.47-12.34 0-6.08-.22-22.18-.35-43.54-71.2 15.49-86.2-34.34-86.2-34.34-11.64-29.57-28.42-37.45-28.42-37.45-23.27-15.84 1.73-15.55 1.73-15.55 25.69 1.81 39.21 26.38 39.21 26.38 22.84 39.12 59.92 27.82 74.5 21.27 2.33-16.54 8.94-27.82 16.25-34.22-56.84-6.43-116.6-28.43-116.6-126.49 0-27.95 10-50.8 26.35-68.69-2.63-6.48-11.42-32.5 2.51-67.75 0 0 21.49-6.88 70.4 26.24a242.65 242.65 0 0 1 128.18 0c48.87-33.13 70.33-26.24 70.33-26.24 14 35.25 5.18 61.27 2.55 67.75 16.41 17.9 26.31 40.75 26.31 68.69 0 98.35-59.85 120-116.88 126.32 9.19 7.9 17.38 23.53 17.38 47.41 0 34.22-.31 61.83-.31 70.23 0 6.85 4.61 14.81 17.6 12.31C438.72 464.97 512 369.08 512 256.02 512 114.62 397.37 0 256 0z">
+      </path>
+    </symbol>
+    <symbol id="heart">
+      <path stroke="#FF0000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        d="M12 7.69431C10 2.99988 3 3.49988 3 9.49991C3 15.4999 12 20.5001 12 20.5001C12 20.5001 21 15.4999 21 9.49991C21 3.49988 14 2.99988 12 7.69431Z">
+      </path>
+    </symbol>
+  </svg>
+
+  <script src="https://code.jquery.com/jquery-3.5.1.min.js"
+    integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2"
+    crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha2/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-qKXV1j0HvMUeCBQ+QVp7JcfGl760yU08IQ+GpUo5hlbpg51QRiuqHAJz8+BrxE/N"
+    crossorigin="anonymous"></script>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg bg-body-tertiary fixed-top" aria-label="OneMore-navbar">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="/">
+        <img src="/Logo.png" alt="OneMore" height="45" class="logo d-inline-block align-text-middle">
+        <div class="logo-text">OneMore</div>
+      </a>
+
+      <div class="navbar-toggler d-flex d-lg-none order-3 p-2" style="display:block">
+        <button class="navbar-toggler navbar-dark" type="button" data-bs-toggle="offcanvas"
+          data-bs-target="#offcanvasResponsive" aria-controls="offcanvasResponsive" aria-label="TOC">
+          <svg class="bi" aria-hidden="true">
+            <use xlink:href="#book-half"></use>
+          </svg>
+        </button>
+
+        <button class="navbar-toggler navbar-dark" type="button" data-bs-toggle="collapse"
+          data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+          aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+      </div>
+
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <div class="navbar-nav me-auto mb-2 mb-lg-0">
+          <!-- TODO class+active aria-currrent=page -->
+          <a class="nav-link" href="/get-started/index.html" id="get-started-section">Get started</a>
+          <a class="nav-link" href="/the-basics/index.html" id="the-basics-section">The Basics</a>
+          <a class="nav-link" href="/commands/index.html" id="commands-section">Commands</a>
+          <a class="nav-link" href="/context-menus/index.html" id="context-menus-section">Context Menus</a>
+          <a class="nav-link" href="/developers/index.html" id="developers-section">Developers</a>
+        </div>
+        <div id="search" class="d-flex flex-grow-1 mx-lg-3"></div>
+        <div class="d-flex">
+          <a class="nav-link nav-glyph py-2 px-lg-2" href="https://facebook.com/OneMoreAddIn" target="_blank" rel="noopener">
+            <svg width="22px" height="22px" viewBox="0 0 512 512" id="fbglyph" xmlns="http://www.w3.org/2000/svg"
+              stroke="#FFFFFF" role="img" class="navbar-nav-svg">
+              <title>OneMore on Facebook</title>
+              <use xlink:href="#facebook"></use>
+            </svg>
+            <small class="d-lg-none ms-2">Facebook</small>
+          </a>
+          <a class="nav-link nav-glyph py-2 px-lg-2" href="https://github.com/stevencohn/OneMore" target="_blank" rel="noopener">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" class="navbar-nav-svg"
+              viewBox="0 0 512 499.36" role="img">
+              <title>See the project on GitHub</title>
+              <use xlink:href="#github"></use>
+            </svg>
+            <small class="d-lg-none ms-2">GitHub</small>
+          </a>
+          <a class="nav-link nav-glyph py-2 px-lg-2" href="https://github.com/sponsors/stevencohn" target="_blank" rel="noopener">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" class="navbar-nav-svg" viewBox="0 0 24 24"
+              role="img" fill="none">
+              <title>Please consider a donation</title>
+              <use xlink:href="#heart"></use>
+            </svg>
+            <small class="d-lg-none ms-2">Donate</small>
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="wrapper">
+
+    <!-- Sidebar -->
+    <nav id="sidebar" aria-label="Sidebar">
+      <div class="offcanvas-lg offcanvas-end" tabindex="-1" id="offcanvasResponsive"
+        aria-labelledby="offcanvasResponsiveLabel">
+        <div class="offcanvas-header">
+          <h5 class="offcanvas-title" id="offcanvasResponsiveLabel">Get Started</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#offcanvasResponsive"
+            aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body">
+          <ul class="navbar-nav">
+            <li><a id="overview" href="Overview.htm">Overview</a></li>
+<li><a id="clean" href="Clean.htm">Clean</a></li>
+<li><a id="→-remove-duplicate-pages" href="→ Remove Duplicate Pages.htm">→ Remove Duplicate Pages</a></li>
+<li><a id="colorize" href="Colorize.htm">Colorize</a></li>
+<li><a id="edit" href="Edit.htm">Edit</a></li>
+<li><a id="file" href="File.htm">File</a></li>
+<li><a id="→-plugins" href="→ Plugins.htm">→ Plugins</a></li>
+<li><a id="hashtags" href="Hashtags.htm">Hashtags</a></li>
+<li><a id="images" href="Images.htm">Images</a></li>
+<li><a id="numbering" href="Numbering.htm">Numbering</a></li>
+<li><a id="page" href="Page.htm">Page</a></li>
+<li><a id="references" href="References.htm">References</a></li>
+<li><a id="reminders" href="Reminders.htm">Reminders</a></li>
+<li><a id="search" href="Search.htm">Search</a></li>
+<li><a id="→-search-indexing" href="→ Search Indexing.htm">→ Search Indexing</a></li>
+<li><a id="snippets" href="Snippets.htm">Snippets</a></li>
+<li><a id="→-form-controls" href="→ Form Controls.htm">→ Form Controls</a></li>
+<li><a id="styles" href="Styles.htm">Styles</a></li>
+<li><a id="table" href="Table.htm">Table</a></li>
+<li><a id="→-formulas" href="→ Formulas.htm">→ Formulas</a></li>
+<li><a id="table-styles" href="Table Styles.htm">Table Styles</a></li>
+<li><a id="extras" href="Extras.htm">Extras</a></li>
+<li><a id="→-compare-hierarchy" href="→ Compare Hierarchy.htm">→ Compare Hierarchy</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Page Content -->
+    <div id="content">
+      <DIV style="DIRECTION: ltr">
+<DIV style="WIDTH: 8.993in; MARGIN-TOP: 0in; DIRECTION: ltr; MARGIN-LEFT: 0in">
+<DIV style="WIDTH: 1.013in; MARGIN-TOP: 0in; DIRECTION: ltr; MARGIN-LEFT: 0in">
+<P lang=yo style='FONT-SIZE: 20pt; FONT-FAMILY: "Calibri Light"; COLOR: #464646; MARGIN: 0in'>File </P></DIV>
+<DIV style="WIDTH: 2.448in; MARGIN-TOP: 0.038in; DIRECTION: ltr; MARGIN-LEFT: 0in">
+<P style="FONT-SIZE: 10pt; FONT-FAMILY: Calibri; COLOR: #767676; MARGIN: 0in">February 19, 2023</P>
+<P style="FONT-SIZE: 10pt; FONT-FAMILY: Calibri; COLOR: #767676; MARGIN: 0in">Last updated on November 20, 2026</P></DIV>
+<DIV style="WIDTH: 8.993in; MARGIN-TOP: 0.424in; DIRECTION: ltr; MARGIN-LEFT: 0in">
+<H1 lang=yo id=archive style="FONT-SIZE: 18pt; FONT-FAMILY: Calibri; COLOR: #9500d0; MARGIN: 0in">Archive</H1>
+<P><CITE lang=yo style='FONT-SIZE: 10pt; FONT-FAMILY: "Calibri Light"; COLOR: #595959; MARGIN: 0in'>Available only by right-clicking a section or notebook</CITE></P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">Creates a zip file of all pages in the section, section group or notebook, including all images and file attachments on each page. Also fixes the hyperlinks between pages within the context of the archive so the archive can stand on its own as a working directory of HTML files with live hyperlinks.</P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
+<P style="MARGIN: 0in"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; FONT-STYLE: italic">Exceptions</SPAN><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; FONT-WEIGHT: bold">:</SPAN><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri"> Content can be excluded from the archive by including the token </SPAN><SPAN style='FONT-SIZE: 10pt; FONT-FAMILY: "Lucida Console"; BACKGROUND: #ecf5ff; COLOR: #292929'>-skip</SPAN><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri"> anywhere in its name. When archiving a notebook or section group, any section or section group named with </SPAN><SPAN style='FONT-SIZE: 10pt; FONT-FAMILY: "Lucida Console"; COLOR: #292929'>-skip</SPAN><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri"> is omitted, along with all of its pages and descendant sections and section groups. Any page whose title contains </SPAN><SPAN style='FONT-SIZE: 10pt; FONT-FAMILY: "Lucida Console"; COLOR: #292929'>-skip</SPAN><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri"> is likewise omitted when its section is archived. The </SPAN><SPAN style='FONT-SIZE: 10pt; FONT-FAMILY: "Lucida Console"; COLOR: #292929'>-skip</SPAN><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri"> token has no effect on the item you choose to archive: right-click a </SPAN><SPAN style='FONT-SIZE: 10pt; FONT-FAMILY: "Lucida Console"; COLOR: #292929'>-skip</SPAN><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri"> section or section group directly and it is archived normally, though its own </SPAN><SPAN style='FONT-SIZE: 10pt; FONT-FAMILY: "Lucida Console"; COLOR: #292929'>-skip</SPAN><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri"> children are still omitted. The token is not case-sensitive. Locked sections and the recycle bin are also never archived.</SPAN></P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
+<H1 lang=yo id=export style="FONT-SIZE: 18pt; FONT-FAMILY: Calibri; COLOR: #9500d0; MARGIN: 0in">Export</H1>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">Exports the current page or selected content as HTML, Word, PDF, Markdown, OneNote .one format, or internal OneNote XML.</P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">If you choose HTML, you will be given the option to export each page as a single .htm file in the specified folder, or to archive each page into its own sub-folder, optionally with copies of the file attachments on each page.</P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">There are some differences in the way OneMore exports pages from the way OneNote exports pages. If multiple pages are selected, OneMore will create a new file for each page. In comparison, if you choose to export as Word .docx, OneNote will append the content from all pages into a single file.</P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">Note also that there is a difference between an .mht file and an .htm file, where the former has mime-type headers and footers that are not normally present in an HTML file.</P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
+<H3 lang=yo id=file-naming-for-exported-pages style='FONT-SIZE: 16pt; FONT-FAMILY: "Calibri Light"; COLOR: #9500d0; MARGIN: 0in'><SPAN style="FONT-STYLE: italic">File Naming for Exported Pages</SPAN></H3>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">As pages are exported into their individual files (except for Word), the following steps are taken to properly give each file a unique name. OneMore takes the first one it finds that is not empty:</P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
+<OL style="FONT-SIZE: 12pt; MARGIN-BOTTOM: 0in; FONT-FAMILY: Calibri; unicode-bidi: embed; MARGIN-TOP: 0in; FONT-WEIGHT: normal; DIRECTION: ltr; FONT-STYLE: normal" type=1>
+<LI lang=yo style="MARGIN-BOTTOM: 0px; VERTICAL-ALIGN: middle; MARGIN-TOP: 0px; COLOR: #292929" value=1><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; FONT-WEIGHT: normal; COLOR: black; FONT-STYLE: normal">Page title</SPAN> 
+<LI lang=yo style="MARGIN-BOTTOM: 0px; VERTICAL-ALIGN: middle; MARGIN-TOP: 0px; COLOR: #292929"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black">First run of text/first paragraph. Could be a Heading or Normal paragraph, up to 40 characters, but also truncated to fit full path within the max OneNote file path length of 239.</SPAN> 
+<LI lang=yo style="MARGIN-BOTTOM: 0px; VERTICAL-ALIGN: middle; MARGIN-TOP: 0px; COLOR: #292929"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black">Fabricate a filename like "</SPAN><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black; FONT-STYLE: italic">sectionName</SPAN><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black">_Untitle_Page". In this case, the page likely has only images or ink.</SPAN> </LI></OL>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">Export is a non-destructive operation, meaning it will not overwrite files. Whether files already exist in the output directory, or there are multiple pages with the same final name, a counter will be appended to differentiate duplicate filenames, e.g.</P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
+<UL style="MARGIN-BOTTOM: 0in; unicode-bidi: embed; MARGIN-TOP: 0in; DIRECTION: ltr" type=disc>
+<LI lang=yo style="MARGIN-BOTTOM: 0px; VERTICAL-ALIGN: middle; MARGIN-TOP: 0px; COLOR: #292929"><SPAN style='FONT-SIZE: 10pt; FONT-FAMILY: "Lucida Console"'>C:\data\foo.md</SPAN> 
+<LI lang=yo style="MARGIN-BOTTOM: 0px; VERTICAL-ALIGN: middle; MARGIN-TOP: 0px; COLOR: #292929"><SPAN style='FONT-SIZE: 10pt; FONT-FAMILY: "Lucida Console"'>C:\data\foo (1).md</SPAN> 
+<LI lang=yo style="MARGIN-BOTTOM: 0px; VERTICAL-ALIGN: middle; MARGIN-TOP: 0px; COLOR: #292929"><SPAN style='FONT-SIZE: 10pt; FONT-FAMILY: "Lucida Console"'>C:\data\foo (2).md</SPAN> 
+<LI lang=yo style="MARGIN-BOTTOM: 0px; VERTICAL-ALIGN: middle; MARGIN-TOP: 0px; COLOR: #292929"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black">...</SPAN> </LI></UL>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
+<H1 lang=yo id=import-file style="FONT-SIZE: 18pt; FONT-FAMILY: Calibri; COLOR: #9500d0; MARGIN: 0in">Import File</H1>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">Import Word (.docx), PowerPoint (.pptx), Markdown (.md), OneNote (.one), XML (.xml), or Text (.txt) by either appending content to the current page or creating a new page. Additionally, for PowerPoint, each slide can be imported into its own page so you could use OneNote as a PowerPoint presenter by entering full screen mode and using Ctrl-PgDn to move to the next slide.</P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
+<P style="MARGIN: 0in 0in 0in 0.375in"><IMG src="/commands/File_files/image001.png" width=410 height=238></P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
+<P lang=yo style="MARGIN: 0in"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri">You can import multiple Word, PowerPoint, or Markdown files by using a wildcard in the name, for example&nbsp;</SPAN><SPAN style='FONT-SIZE: 10pt; FONT-FAMILY: "Lucida Console"; BACKGROUND: #ecf5ff; COLOR: #292929'>C:\docs\January*.md</SPAN><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri">. Each file will be imported as a separate page; the&nbsp;Append&nbsp;option is not available when importing using wildcards.</SPAN></P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
+<H1 lang=yo id=import-evernote style="FONT-SIZE: 18pt; FONT-FAMILY: Calibri; COLOR: #9500d0; MARGIN: 0in">Import Evernote</H1>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">Imports one or more *.enex Evernote export files into OneNote. Notes becomes pages and Notebooks become sections in the current notebook. And tags become hashtags. This provides a simple migration path for Evernote users to OneNote.</P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">OneMore does not guarantee 100% fidelity to the original content but makes a best effort. Please check your notes after import before deleting the source data from Evernote.</P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
+<H1 lang=yo id=import-hyperlinks style="FONT-SIZE: 18pt; FONT-FAMILY: Calibri; COLOR: #9500d0; MARGIN: 0in">Import Hyperlinks</H1>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">Discovers all external hyperlinks on the current page, presents a dialog from which you can select one or more links to import. Each hyperlink is imported as a separate page.</P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
+<H1 lang=yo id=import-web-page style="FONT-SIZE: 18pt; FONT-FAMILY: Calibri; COLOR: #9500d0; MARGIN: 0in">Import Web Page</H1>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">Imports the content of a Web page given its URL. The content can be added as a new page in the current section, as a new child page of the current page, or appended to the content of the current page. This can be run in one of two modes. By default, the page is imported as HTML and "optimized" by OneNote, meaning that styles are generally not preserved due to the inherent limitations of OneNote.</P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">The second mode is to import the Web page as a series of static images. This will preserve most styling and layout of the page. It does this by internally printing the page to a PDF and then importing each page of the PDF as an image. This can be a time consuming process, taking up to 30 seconds, so give it time.</P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
+<H1 lang=yo id=import-contacts-from-outlook style="FONT-SIZE: 18pt; FONT-FAMILY: Calibri; COLOR: #9500d0; MARGIN: 0in">Import Contacts from Outlook</H1>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">Imports Outlook contacts, providing the ability to edit details directly from OneNote to save back to Outlook. You can filter which contacts you want to import by folder, categories, and name. A new page is created with a full index of all imported contacts with links to subpages detailing each contact, one subpage per contact.</P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">The layout of the contact pages is critical and must be preserved in order to work correctly. Do not delete or rearrange rows in the tables.<SPAN style="mso-spacerun: yes">&nbsp; </SPAN>Only edit the "light blue" cells containing property values.</P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">The Notes field can only preserve basic text - no styling or formatting whatsoever. At this time, categories cannot be modified from OneNote.</P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">The <SPAN style="FONT-STYLE: italic">Refresh</SPAN><A id=omfnref-1 href="File .htm#omfn-1"><SPAN style="VERTICAL-ALIGN: super">[1]</SPAN></A> link at the top of the top level contact list page will refresh that page only; it will not refresh individual contact child pages.</P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
+<P style="MARGIN: 0in 0in 0in 0.375in"><IMG src="/commands/File_files/image002.png" width=534 height=468></P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
+<DIV style="DIRECTION: ltr">
+<TABLE title="" style="BORDER-TOP: #a3a3a3 1pt solid; BORDER-RIGHT: #a3a3a3 1pt solid; BORDER-COLLAPSE: collapse; BORDER-BOTTOM: #a3a3a3 1pt solid; DIRECTION: ltr; MARGIN-LEFT: 0.333in; BORDER-LEFT: #a3a3a3 1pt solid" cellSpacing=0 cellPadding=0 summary="" border=1 valign="top">
+<TBODY>
+<TR>
+<TD style="BORDER-TOP: #a3a3a3 1pt solid; BORDER-RIGHT: #a3a3a3 1pt solid; WIDTH: 8.277in; VERTICAL-ALIGN: top; BORDER-BOTTOM: #a3a3a3 1pt solid; PADDING-BOTTOM: 2pt; PADDING-TOP: 2pt; PADDING-LEFT: 3pt; BORDER-LEFT: #a3a3a3 1pt solid; PADDING-RIGHT: 3pt; BACKGROUND-COLOR: #fff2cc">
+<DIV style="DIRECTION: ltr">
+<TABLE title="" style="BORDER-TOP: #a3a3a3 0pt solid; BORDER-RIGHT: #a3a3a3 0pt solid; BORDER-COLLAPSE: collapse; BORDER-BOTTOM: #a3a3a3 0pt solid; DIRECTION: ltr; BORDER-LEFT: #a3a3a3 0pt solid" cellSpacing=0 cellPadding=0 summary="" border=0 valign="top">
+<TBODY>
+<TR>
+<TD style="BORDER-LEFT-WIDTH: 0pt; BORDER-RIGHT-WIDTH: 0pt; WIDTH: 0.667in; VERTICAL-ALIGN: top; BORDER-BOTTOM-WIDTH: 0pt; PADDING-BOTTOM: 2pt; PADDING-TOP: 2pt; PADDING-LEFT: 3pt; PADDING-RIGHT: 3pt; BORDER-TOP-WIDTH: 0pt">
+<P lang=yo style='FONT-SIZE: 22pt; FONT-FAMILY: "Segoe UI Symbol"; COLOR: #e84c22; TEXT-ALIGN: center; MARGIN: 0in'><SPAN style="FONT-WEIGHT: bold">⚠</SPAN></P></TD>
+<TD style="BORDER-LEFT-WIDTH: 0pt; BORDER-RIGHT-WIDTH: 0pt; WIDTH: 7.397in; VERTICAL-ALIGN: top; BORDER-BOTTOM-WIDTH: 0pt; PADDING-BOTTOM: 2pt; PADDING-TOP: 2pt; PADDING-LEFT: 3pt; PADDING-RIGHT: 3pt; BORDER-TOP-WIDTH: 0pt">
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: #333333; MARGIN: 0in"><SPAN style="FONT-WEIGHT: bold">Classic Outlook Required</SPAN></P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: #333333; MARGIN: 0in">You must have classic Outlook installed and connected to your account. You cannot import and manage contacts if you only have the modern Outlook client installed (WebView2-based), without the classic client installed.</P></TD></TR></TBODY></TABLE></DIV></TD></TR></TBODY></TABLE></DIV>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
+<H1 lang=yo id=import-tasks-from-outlook style="FONT-SIZE: 18pt; FONT-FAMILY: Calibri; COLOR: #9500d0; MARGIN: 0in">Import Tasks from Outlook</H1>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">Imports Outlook tasks in a list or tabular form. When imported as a table, the start, due, completed, and other properties are displayed.</P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: gray; MARGIN: 0in"><SPAN style="FONT-STYLE: italic">Note that OneMore can only keep track of the status (clickable status flags) of tasks in the main Outlook Tasks folder. Tasks from other folders are not visible to OneMore.</SPAN></P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">The task detail table is accompanied by a title with a&nbsp;refresh&nbsp;link. Click this link to update the task details from Outlook.</P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
+<H2 lang=yo id=notes style='FONT-SIZE: 17pt; FONT-FAMILY: "Calibri Light"; COLOR: #9500d0; MARGIN: 0in'>Notes</H2>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
+<UL style="MARGIN-BOTTOM: 0in; unicode-bidi: embed; MARGIN-TOP: 0in; DIRECTION: ltr" type=disc>
+<LI lang=yo style="MARGIN-BOTTOM: 0px; VERTICAL-ALIGN: middle; MARGIN-TOP: 0px; COLOR: #292929"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black">Reminders are linked to OneNote paragraphs. Internally, OneNote assigns an ID to each paragraph. Unfortunately, those IDs are ephemeral, generated on each machine on which you view the page at the time the page is viewed. This means that the ID for a particular paragraph changes based on the machine used to view it. This also means that a reminder created on one machine can't be managed or notified on a another machine that shares the same notebook. This is a limitation in the way OneNote works. OneMore could work around this but the solution would be highly inefficient and affect performance of OneNote and possibly your computer.</SPAN> </LI></UL>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in 0in 0in 0.375in">&nbsp;</P>
+<UL style="MARGIN-BOTTOM: 0in; unicode-bidi: embed; MARGIN-TOP: 0in; DIRECTION: ltr" type=disc>
+<LI lang=yo style="MARGIN-BOTTOM: 0px; VERTICAL-ALIGN: middle; MARGIN-TOP: 0px; COLOR: #292929"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black">OneMore will scan all reminders and send notification immediately after OneNote is started. It will then continue to scan once every five minutes. You may start to see notification for a particular reminder every five minutes however this will become once every 10 minutes, then once every hour, and then once every 12 hours based on how long you have OneNote running. This simple progressive schedule is to avoid being overwhelmed when continuing to dismiss a reminder.</SPAN> </LI></UL>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
+<DIV style="DIRECTION: ltr">
+<TABLE title="" style="BORDER-TOP: #a3a3a3 1pt solid; BORDER-RIGHT: #a3a3a3 1pt solid; BORDER-COLLAPSE: collapse; BORDER-BOTTOM: #a3a3a3 1pt solid; DIRECTION: ltr; MARGIN-LEFT: 0.333in; BORDER-LEFT: #a3a3a3 1pt solid" cellSpacing=0 cellPadding=0 summary="" border=1 valign="top">
+<TBODY>
+<TR>
+<TD style="BORDER-TOP: #a3a3a3 1pt solid; BORDER-RIGHT: #a3a3a3 1pt solid; WIDTH: 8.277in; VERTICAL-ALIGN: top; BORDER-BOTTOM: #a3a3a3 1pt solid; PADDING-BOTTOM: 2pt; PADDING-TOP: 2pt; PADDING-LEFT: 3pt; BORDER-LEFT: #a3a3a3 1pt solid; PADDING-RIGHT: 3pt; BACKGROUND-COLOR: #fff2cc">
+<DIV style="DIRECTION: ltr">
+<TABLE title="" style="BORDER-TOP: #a3a3a3 0pt solid; BORDER-RIGHT: #a3a3a3 0pt solid; BORDER-COLLAPSE: collapse; BORDER-BOTTOM: #a3a3a3 0pt solid; DIRECTION: ltr; BORDER-LEFT: #a3a3a3 0pt solid" cellSpacing=0 cellPadding=0 summary="" border=0 valign="top">
+<TBODY>
+<TR>
+<TD style="BORDER-LEFT-WIDTH: 0pt; BORDER-RIGHT-WIDTH: 0pt; WIDTH: 0.667in; VERTICAL-ALIGN: top; BORDER-BOTTOM-WIDTH: 0pt; PADDING-BOTTOM: 2pt; PADDING-TOP: 2pt; PADDING-LEFT: 3pt; PADDING-RIGHT: 3pt; BORDER-TOP-WIDTH: 0pt">
+<P lang=yo style='FONT-SIZE: 22pt; FONT-FAMILY: "Segoe UI Symbol"; COLOR: #e84c22; TEXT-ALIGN: center; MARGIN: 0in'><SPAN style="FONT-WEIGHT: bold">⚠</SPAN></P></TD>
+<TD style="BORDER-LEFT-WIDTH: 0pt; BORDER-RIGHT-WIDTH: 0pt; WIDTH: 7.397in; VERTICAL-ALIGN: top; BORDER-BOTTOM-WIDTH: 0pt; PADDING-BOTTOM: 2pt; PADDING-TOP: 2pt; PADDING-LEFT: 3pt; PADDING-RIGHT: 3pt; BORDER-TOP-WIDTH: 0pt">
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: #333333; MARGIN: 0in"><SPAN style="FONT-WEIGHT: bold">Classic Outlook Required</SPAN></P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: #333333; MARGIN: 0in">You must have classic Outlook installed and connected to your account. You cannot import and manage tasks if you only have the modern Outlook client installed (WebView2-based), without the classic client installed.</P></TD></TR></TBODY></TABLE></DIV></TD></TR></TBODY></TABLE></DIV>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
+<H1 lang=yo id=open-folder-as-notebook style="FONT-SIZE: 18pt; FONT-FAMILY: Calibri; COLOR: #9500d0; MARGIN: 0in">Open Folder as Notebook</H1>
+<P style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in"><SPAN lang=yo>Opens a local folder hierarchy as a notebook. Subfolders appear as section groups within the notebook. See </SPAN><A href="../the-basics/Restore a Notebook.htm"><SPAN lang=en-US>Restore a Notebook</SPAN></A><SPAN lang=yo>.</SPAN></P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">When the option to remove timestamps from section names is enabled, OneMore will not allow duplicate sections below a single parent, so will skip those. It will also skip any locked sections. You will need to manually change the names of such sections.</P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
+<H1 lang=yo id=open-in-file-explorer style="FONT-SIZE: 18pt; FONT-FAMILY: Calibri; COLOR: #9500d0; MARGIN: 0in">Open in File Explorer</H1>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">For sections and section groups in a notebook that is stored locally on the current machine (not on OneDrive), this will open the location of that object in File Explorer.</P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
+<H1 lang=yo id=quick-import style="FONT-SIZE: 18pt; FONT-FAMILY: Calibri; COLOR: #9500d0; MARGIN: 0in">Quick Import</H1>
+<P><CITE lang=yo style='FONT-SIZE: 9.5pt; FONT-FAMILY: "Calibri Light"; COLOR: #595959; MARGIN: 0in'>Default shortcut is Ctrl + Alt + I</CITE></P>
+<P><CITE lang=yo style='FONT-SIZE: 9.5pt; FONT-FAMILY: "Calibri Light"; COLOR: #595959; MARGIN: 0in'>From the CLI as QuickImport</CITE></P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">Imports all files with appropriate file types from a defined folder into a specific section. The folder and section are configured once in the Settings dialog on the <SPAN style="FONT-STYLE: italic">File Import</SPAN> sheet. This enables an efficient workflow as follows: </P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
+<OL style="FONT-SIZE: 12pt; MARGIN-BOTTOM: 0in; FONT-FAMILY: Calibri; unicode-bidi: embed; MARGIN-TOP: 0in; FONT-WEIGHT: normal; DIRECTION: ltr; FONT-STYLE: normal" type=1>
+<LI lang=yo style="MARGIN-BOTTOM: 0px; VERTICAL-ALIGN: middle; MARGIN-TOP: 0px; COLOR: #292929" value=1><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; FONT-WEIGHT: normal; COLOR: black; FONT-STYLE: normal">Move files into the defined import folder</SPAN> 
+<LI lang=yo style="MARGIN-BOTTOM: 0px; VERTICAL-ALIGN: middle; MARGIN-TOP: 0px; COLOR: #292929"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black">Press the key sequence to initate the quick import, or run the QuickImport CLI command.</SPAN> 
+<LI lang=yo style="MARGIN-BOTTOM: 0px; VERTICAL-ALIGN: middle; MARGIN-TOP: 0px; COLOR: #292929"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black">Repeat.</SPAN> </LI></OL>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">Note that as files are successfully imported from your import folder, OneMore moves them into an "Imported" subfolder. This way, they are not re-imported and you don't loose the files. You can manually move them elsewhere if you want.</P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
+<H1 lang=yo id=scan style="FONT-SIZE: 18pt; FONT-FAMILY: Calibri; COLOR: #9500d0; MARGIN: 0in">Scan</H1>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">Scans documents or photos from a connected scanner and appends the images to the current page.</P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
+<P><CODE lang=yo style='FONT-SIZE: 10pt; FONT-FAMILY: "Lucida Console"; COLOR: #8064a2; MARGIN: 0in'>────────────────────────────────────────────────────────────────────────────────────────────────────</CODE></P>
+<P lang=yo style='FONT-SIZE: 10pt; FONT-FAMILY: "Courier New"; COLOR: #43577c; MARGIN: 0in'>&nbsp;</P>
+<H1 lang=yo id=analyze-data-storage style="FONT-SIZE: 18pt; FONT-FAMILY: Calibri; COLOR: #9500d0; MARGIN: 0in">Analyze Data Storage</H1>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">Generates a report, as a new page in the current section, showing how much disk space is consumed by OneNote notebooks and their recycle bins, sections, and pages. It indicates orphaned notebook backups for notebooks that are no longer opened in OneNote. It shows the size of the OneNote internal cache. And it shows a detailed breakdown of image sizes and file attachments embedded on pages along with an indication if the source of a file attachment no longer exists.</P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">Each OneNote notebook maintains its own recycle bin. This can be cleared from the OneNote History menu.</P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">Notebooks can be stored locally in the default OneNote data folder. Or they can be stored remotely in the cloud on OneDrive. Local notebooks are reported directly from the default data folder. Remote notebooks can only be analyzed by looking at their local backup copies as configured in the OneNote Options.&nbsp;The backup feature must be enabled in OneNote options and run at least once in order for the report to show useful information for remote notebooks.</P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: gray; MARGIN: 0in"><SPAN style="FONT-STYLE: italic">Note that the detailed page analysis, especially when done over all sections in a notebook, can take some time to generate and result in a very large report page.</SPAN></P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">For large notebooks or sections with pages containing many images, it is possible that the Analyze command will run out of memory and crash OneMore. To avoid this, set the Thumbnails option to <SPAN style="FONT-STYLE: italic">None</SPAN>. A summary of all images - count and total size - on each page will be reported rather than the size of each individual image.</P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
+<H1 lang=yo id=file-quick-notes style="FONT-SIZE: 18pt; FONT-FAMILY: Calibri; COLOR: #9500d0; MARGIN: 0in">File Quick Notes</H1>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">OneNote Quick Notes are intended to capture small thoughts and ideas quickly and easily from <SPAN style="BACKGROUND: #ffff99">Win + Alt + N</SPAN> or the OneNote system tray icon. All Quick Notes are filed into the same special section at the bottom of the OneNote window called, surprisingly, "Quick Notes". If you compile a large collection of Quick Notes, it's very easy for ideas to get lost, especially considering that these do not have Title fields.</P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">The File Quick Notes command organizes your Quick Notes into a selected section or notebook and collates them using one of several options, set from the Quick Notes page in the Settings Dialog</P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
+<P style="MARGIN: 0in 0in 0in 0.375in"><IMG src="/commands/File_files/image003.png" width=530 height=360></P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">Choose the Notebook option to file your Quick Notes into a chosen notebook. Notes will be collated into new sections, automatically named according to the creation date of the note, or a #keyword in the first line of the note. The #keyword must be a single word (or phrase without spaces) and only the first hashtag #keyword is used.</P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">Choose the Section option to file your Quick Notes into a chosen section. Each note is moved as its own page into this section. The Title field is set to the first few words of the note. It's recommended that you also enable the <SPAN style="FONT-STYLE: italic">Prepend the title with the date that the note was created </SPAN>option.</P>
+<P><CITE lang=yo style='FONT-SIZE: 9.5pt; FONT-FAMILY: "Calibri Light"; COLOR: #595959; MARGIN: 0in'>&nbsp;</CITE></P>
+<P><CITE lang=yo style='FONT-SIZE: 9.5pt; FONT-FAMILY: "Calibri Light"; COLOR: #595959; MARGIN: 0in'>&nbsp;</CITE></P>
+<P><CITE lang=yo style='FONT-SIZE: 9.5pt; FONT-FAMILY: "Calibri Light"; COLOR: #595959; MARGIN: 0in'>#omwiki #omcommands</CITE></P>
+<P><CITE lang=yo style='FONT-SIZE: 9.5pt; FONT-FAMILY: "Calibri Light"; COLOR: #595959; MARGIN: 0in'>&nbsp;</CITE></P>
+<P><CITE lang=yo style='FONT-SIZE: 9.5pt; FONT-FAMILY: "Calibri Light"; COLOR: #595959; MARGIN: 0in'>© 2020 Steven M Cohn. All rights reserved.</CITE></P>
+<P><CITE lang=yo style='FONT-SIZE: 9.5pt; FONT-FAMILY: "Calibri Light"; COLOR: #595959; MARGIN: 0in'>Please consider a <A href="https://github.com/sponsors/stevencohn">sponsorship or one-time donation</A> to support ongoing development</CITE></P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
+<P><CODE lang=yo style='FONT-FAMILY: "Lucida Console"; MARGIN: 0in'><SPAN style="FONT-SIZE: 10pt; COLOR: #999696">- - - - - - - - - - - - - - - - - - - - - [</SPAN><A href="onemore://RefreshFootnotesCommand/"><SPAN style="FONT-SIZE: 9pt; COLOR: black; FONT-STYLE: italic">Refresh</SPAN></A><SPAN style="FONT-SIZE: 9pt; COLOR: gray; FONT-STYLE: italic">]</SPAN></CODE></P>
+<P style="MARGIN: 0in"><A id=omfn-1 href="File .htm#omfnref-1"><SPAN lang=yo style='FONT-SIZE: 11pt; FONT-FAMILY: "Calibri Light"'>[1]</SPAN></A><SPAN lang=en-US style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri"> </SPAN><SPAN lang=en-US style='FONT-SIZE: 11pt; FONT-FAMILY: "Calibri Light"; COLOR: #151515'>If clicking the [Refresh] link results in a OneNote error message, this may be due to a corporate IT policy that blocks Office applications from starting subprocesses, such as the OneMoreProtocolHandler.exe that would be run from that action. See the Installer Command Line page for more information</SPAN></P></DIV></DIV></DIV>
+<DIV>
+<P style="MARGIN: 0in">&nbsp;</P>
+<P style="FONT-SIZE: 9pt; FONT-FAMILY: Arial; COLOR: #969696; DIRECTION: ltr; TEXT-ALIGN: left; MARGIN: 0in">Created with OneNote.</P></DIV>
+    </div>
+
+  </div>
+  <script>
+    $('#commands-section').addClass('active');
+    let pageID = '#' + decodeURIComponent(window.location.pathname.match(/.*\/(.*).htm$/)[1]);
+    pageID = pageID.toLowerCase().replace(/%20| |\./g,'-')
+    if ( $(pageID).length > 0) {
+      $(pageID).addClass('active');
+      // keep the current page visible by centering it in the scrollable sidebar
+      const sb = document.getElementById('sidebar');
+      const el = $(pageID)[0];
+      if (sb && el) {
+        const top = el.getBoundingClientRect().top - sb.getBoundingClientRect().top + sb.scrollTop;
+        sb.scrollTop = top - (sb.clientHeight - el.offsetHeight) / 2;
+      }
+    }
+  </script>
+  <script src="/pagefind/pagefind-ui.js"></script>
+  <script>
+    new PagefindUI({ element: "#search", showSubResults: true });
+  </script>
+</body>
+
+</html>

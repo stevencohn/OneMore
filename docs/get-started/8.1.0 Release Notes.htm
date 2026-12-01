@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description"
+    content="OneMore is an add-in for OneNote with simple and powerful features that make OneNote a better OneNote">
+  <meta name="author" content="Steven M Cohn">
+  <meta name="generator" content="OneMore">
+  <title>OneMore: 8.1.0 Release Notes</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha2/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-aFq/bzH65dt+w6FI2ooMVUpc+21e0SRygnTpmBvdBgSdnuTN7QbdgL+OapgHtvPp" crossorigin="anonymous">
+  <link href="/nav.css" rel="stylesheet">
+  <link href="/toc.css" rel="stylesheet">
+  <link href="/pagefind/pagefind-ui.css" rel="stylesheet">
+</head>
+
+<body class="sidebar-layout">
+  <svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+    <symbol id="book-half" viewBox="0 0 16 16">
+      <path fill="currentColor" fill-rule="evenodd"
+        d="M8.5 2.687c.654-.689 1.782-.886 3.112-.752 1.234.124 2.503.523 3.388.893v9.923c-.918-.35-2.107-.692-3.287-.81-1.094-.111-2.278-.039-3.213.492V2.687zM8 1.783C7.015.936 5.587.81 4.287.94c-1.514.153-3.042.672-3.994 1.105A.5.5 0 0 0 0 2.5v11a.5.5 0 0 0 .707.455c.882-.4 2.303-.881 3.68-1.02 1.409-.142 2.59.087 3.223.877a.5.5 0 0 0 .78 0c.633-.79 1.814-1.019 3.222-.877 1.378.139 2.8.62 3.681 1.02A.5.5 0 0 0 16 13.5v-11a.5.5 0 0 0-.293-.455c-.952-.433-2.48-.952-3.994-1.105C10.413.809 8.985.936 8 1.783z">
+      </path>
+    </symbol>
+    <symbol id="three-dots" viewBox="0 0 16 16">
+      <path fill="currentColor" fill-rule="evenodd"
+        d="M3 9.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z">
+      </path>
+    </symbol>
+    <symbol id="facebook">
+      <path fill="currentColor" fill-rule="evenodd"
+        d="M480,257.35c0-123.7-100.3-224-224-224s-224,100.3-224,224c0,111.8,81.9,204.47,189,221.29V322.12H164.11V257.35H221V208c0-56.13,33.45-87.16,84.61-87.16,24.51,0,50.15,4.38,50.15,4.38v55.13H327.5c-27.81,0-36.51,17.26-36.51,35v42h62.12l-9.92,64.77H291V478.66C398.1,461.85,480,369.18,480,257.35Z">
+      </path>
+    </symbol>
+    <symbol id="github">
+      <path fill="currentColor" fill-rule="evenodd"
+        d="M256 0C114.64 0 0 114.61 0 256c0 113.09 73.34 209 175.08 242.9 12.8 2.35 17.47-5.56 17.47-12.34 0-6.08-.22-22.18-.35-43.54-71.2 15.49-86.2-34.34-86.2-34.34-11.64-29.57-28.42-37.45-28.42-37.45-23.27-15.84 1.73-15.55 1.73-15.55 25.69 1.81 39.21 26.38 39.21 26.38 22.84 39.12 59.92 27.82 74.5 21.27 2.33-16.54 8.94-27.82 16.25-34.22-56.84-6.43-116.6-28.43-116.6-126.49 0-27.95 10-50.8 26.35-68.69-2.63-6.48-11.42-32.5 2.51-67.75 0 0 21.49-6.88 70.4 26.24a242.65 242.65 0 0 1 128.18 0c48.87-33.13 70.33-26.24 70.33-26.24 14 35.25 5.18 61.27 2.55 67.75 16.41 17.9 26.31 40.75 26.31 68.69 0 98.35-59.85 120-116.88 126.32 9.19 7.9 17.38 23.53 17.38 47.41 0 34.22-.31 61.83-.31 70.23 0 6.85 4.61 14.81 17.6 12.31C438.72 464.97 512 369.08 512 256.02 512 114.62 397.37 0 256 0z">
+      </path>
+    </symbol>
+    <symbol id="heart">
+      <path stroke="#FF0000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+        d="M12 7.69431C10 2.99988 3 3.49988 3 9.49991C3 15.4999 12 20.5001 12 20.5001C12 20.5001 21 15.4999 21 9.49991C21 3.49988 14 2.99988 12 7.69431Z">
+      </path>
+    </symbol>
+  </svg>
+
+  <script src="https://code.jquery.com/jquery-3.5.1.min.js"
+    integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2"
+    crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha2/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-qKXV1j0HvMUeCBQ+QVp7JcfGl760yU08IQ+GpUo5hlbpg51QRiuqHAJz8+BrxE/N"
+    crossorigin="anonymous"></script>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg bg-body-tertiary fixed-top" aria-label="OneMore-navbar">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="/">
+        <img src="/Logo.png" alt="OneMore" height="45" class="logo d-inline-block align-text-middle">
+        <div class="logo-text">OneMore</div>
+      </a>
+
+      <div class="navbar-toggler d-flex d-lg-none order-3 p-2" style="display:block">
+        <button class="navbar-toggler navbar-dark" type="button" data-bs-toggle="offcanvas"
+          data-bs-target="#offcanvasResponsive" aria-controls="offcanvasResponsive" aria-label="TOC">
+          <svg class="bi" aria-hidden="true">
+            <use xlink:href="#book-half"></use>
+          </svg>
+        </button>
+
+        <button class="navbar-toggler navbar-dark" type="button" data-bs-toggle="collapse"
+          data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+          aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+      </div>
+
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <div class="navbar-nav me-auto mb-2 mb-lg-0">
+          <!-- TODO class+active aria-currrent=page -->
+          <a class="nav-link" href="/get-started/index.html" id="get-started-section">Get started</a>
+          <a class="nav-link" href="/the-basics/index.html" id="the-basics-section">The Basics</a>
+          <a class="nav-link" href="/commands/index.html" id="commands-section">Commands</a>
+          <a class="nav-link" href="/context-menus/index.html" id="context-menus-section">Context Menus</a>
+          <a class="nav-link" href="/developers/index.html" id="developers-section">Developers</a>
+        </div>
+        <div id="search" class="d-flex flex-grow-1 mx-lg-3"></div>
+        <div class="d-flex">
+          <a class="nav-link nav-glyph py-2 px-lg-2" href="https://facebook.com/OneMoreAddIn" target="_blank" rel="noopener">
+            <svg width="22px" height="22px" viewBox="0 0 512 512" id="fbglyph" xmlns="http://www.w3.org/2000/svg"
+              stroke="#FFFFFF" role="img" class="navbar-nav-svg">
+              <title>OneMore on Facebook</title>
+              <use xlink:href="#facebook"></use>
+            </svg>
+            <small class="d-lg-none ms-2">Facebook</small>
+          </a>
+          <a class="nav-link nav-glyph py-2 px-lg-2" href="https://github.com/stevencohn/OneMore" target="_blank" rel="noopener">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" class="navbar-nav-svg"
+              viewBox="0 0 512 499.36" role="img">
+              <title>See the project on GitHub</title>
+              <use xlink:href="#github"></use>
+            </svg>
+            <small class="d-lg-none ms-2">GitHub</small>
+          </a>
+          <a class="nav-link nav-glyph py-2 px-lg-2" href="https://github.com/sponsors/stevencohn" target="_blank" rel="noopener">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" class="navbar-nav-svg" viewBox="0 0 24 24"
+              role="img" fill="none">
+              <title>Please consider a donation</title>
+              <use xlink:href="#heart"></use>
+            </svg>
+            <small class="d-lg-none ms-2">Donate</small>
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="wrapper">
+
+    <!-- Sidebar -->
+    <nav id="sidebar" aria-label="Sidebar">
+      <div class="offcanvas-lg offcanvas-end" tabindex="-1" id="offcanvasResponsive"
+        aria-labelledby="offcanvasResponsiveLabel">
+        <div class="offcanvas-header">
+          <h5 class="offcanvas-title" id="offcanvasResponsiveLabel">Get Started</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#offcanvasResponsive"
+            aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body">
+          <ul class="navbar-nav">
+            <li><a id="welcome-to-onemore" href="Welcome to OneMore.htm">Welcome to OneMore</a></li>
+<li><a id="download-and-unblock-the-installer" href="Download and Unblock The Installer.htm">Download and Unblock The Installer</a></li>
+<li><a id="how-to-install-onemore" href="How to Install OneMore.htm">How to Install OneMore</a></li>
+<li><a id="→-installer-command-line" href="→ Installer Command Line.htm">→ Installer Command Line</a></li>
+<li><a id="how-to-install-onenote" href="How to Install OneNote.htm">How to Install OneNote</a></li>
+<li><a id="online-services" href="Online Services.htm">Online Services</a></li>
+<li><a id="privacy-policy" href="Privacy Policy.htm">Privacy Policy</a></li>
+<li><a id="troubleshooting" href="Troubleshooting.htm">Troubleshooting</a></li>
+<li><a id="8-1-0-release-notes" href="8.1.0 Release Notes.htm">8.1.0 Release Notes</a></li>
+<li><a id="about-this-web-site" href="About This Web Site.htm">About This Web Site</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Page Content -->
+    <div id="content">
+      <DIV style="DIRECTION: ltr">
+<DIV style="WIDTH: 9.068in; MARGIN-TOP: 0in; DIRECTION: ltr; MARGIN-LEFT: 0in">
+<DIV style="WIDTH: 2.753in; MARGIN-TOP: 0in; DIRECTION: ltr; MARGIN-LEFT: 0.075in">
+<P lang=yo style='FONT-SIZE: 20pt; FONT-FAMILY: "Calibri Light"; COLOR: #464646; MARGIN: 0in'>8.1.0 Release Notes</P></DIV>
+<DIV style="WIDTH: 2.511in; MARGIN-TOP: 0.038in; DIRECTION: ltr; MARGIN-LEFT: 0.075in">
+<P style="FONT-SIZE: 10pt; FONT-FAMILY: Calibri; COLOR: #767676; MARGIN: 0in">December 1, 2026</P>
+<P style="FONT-SIZE: 10pt; FONT-FAMILY: Calibri; COLOR: #767676; MARGIN: 0in">&nbsp;</P></DIV>
+<DIV style="WIDTH: 9.068in; MARGIN-TOP: 0.424in; DIRECTION: ltr; MARGIN-LEFT: 0in">
+<DIV style="DIRECTION: ltr">
+<TABLE title="" style="BORDER-TOP: #a3a3a3 1pt solid; BORDER-RIGHT: #a3a3a3 1pt solid; BORDER-COLLAPSE: collapse; BORDER-BOTTOM: #a3a3a3 1pt solid; DIRECTION: ltr; BORDER-LEFT: #a3a3a3 1pt solid" cellSpacing=0 cellPadding=0 summary="" border=1 valign="top">
+<TBODY>
+<TR>
+<TD style="BORDER-TOP: #a3a3a3 1pt solid; BORDER-RIGHT: #a3a3a3 1pt solid; WIDTH: 8.881in; VERTICAL-ALIGN: top; BORDER-BOTTOM: #a3a3a3 1pt solid; PADDING-BOTTOM: 2pt; PADDING-TOP: 2pt; PADDING-LEFT: 3pt; BORDER-LEFT: #a3a3a3 1pt solid; PADDING-RIGHT: 3pt; BACKGROUND-COLOR: #e5e0ec">
+<DIV style="DIRECTION: ltr">
+<TABLE title="" style="BORDER-TOP: #a3a3a3 0pt solid; BORDER-RIGHT: #a3a3a3 0pt solid; BORDER-COLLAPSE: collapse; BORDER-BOTTOM: #a3a3a3 0pt solid; DIRECTION: ltr; BORDER-LEFT: #a3a3a3 0pt solid" cellSpacing=0 cellPadding=0 summary="" border=0 valign="top">
+<TBODY>
+<TR>
+<TD style="BORDER-LEFT-WIDTH: 0pt; BORDER-RIGHT-WIDTH: 0pt; WIDTH: 0.686in; VERTICAL-ALIGN: top; BORDER-BOTTOM-WIDTH: 0pt; PADDING-BOTTOM: 2pt; PADDING-TOP: 2pt; PADDING-LEFT: 3pt; PADDING-RIGHT: 3pt; BORDER-TOP-WIDTH: 0pt">
+<P lang=yo style='FONT-SIZE: 24pt; FONT-FAMILY: "Segoe UI Emoji"; COLOR: #5f497a; TEXT-ALIGN: center; MARGIN: 0in'><SPAN style="FONT-WEIGHT: bold">📓</SPAN></P></TD>
+<TD style="BORDER-LEFT-WIDTH: 0pt; BORDER-RIGHT-WIDTH: 0pt; WIDTH: 2.665in; VERTICAL-ALIGN: top; BORDER-BOTTOM-WIDTH: 0pt; PADDING-BOTTOM: 2pt; PADDING-TOP: 2pt; PADDING-LEFT: 3pt; PADDING-RIGHT: 3pt; BORDER-TOP-WIDTH: 0pt">
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in"><SPAN style="FONT-WEIGHT: bold">Latest Updates to OneMore</SPAN></P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">See the <A href="https://github.com/stevencohn/OneMore/releases">most recent installer here</A>.</P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">See the <A href="How to Install OneMore.htm">installation instructions here</A>.</P></TD></TR></TBODY></TABLE></DIV></TD></TR></TBODY></TABLE></DIV>
+<P><CITE lang=yo style='FONT-SIZE: 9.5pt; FONT-FAMILY: "Calibri Light"; COLOR: #595959; MARGIN: 0in'>#SkipHashtags</CITE></P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
+<DIV style="DIRECTION: ltr">
+<TABLE title="" style="BORDER-TOP: #a3a3a3 0pt solid; BORDER-RIGHT: #a3a3a3 0pt solid; BORDER-COLLAPSE: collapse; BORDER-BOTTOM: #a3a3a3 0pt solid; DIRECTION: ltr; MARGIN-LEFT: 0.333in; BORDER-LEFT: #a3a3a3 0pt solid" cellSpacing=0 cellPadding=0 summary="" border=0 valign="top">
+<TBODY>
+<TR>
+<TD style="BORDER-LEFT-WIDTH: 0pt; BORDER-RIGHT-WIDTH: 0pt; WIDTH: 1.142in; VERTICAL-ALIGN: top; BORDER-BOTTOM-WIDTH: 0pt; PADDING-BOTTOM: 2pt; PADDING-TOP: 2pt; PADDING-LEFT: 3pt; PADDING-RIGHT: 3pt; BORDER-TOP-WIDTH: 0pt">
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">Updated</P></TD>
+<TD style="BORDER-LEFT-WIDTH: 0pt; BORDER-RIGHT-WIDTH: 0pt; WIDTH: 0.929in; VERTICAL-ALIGN: top; BORDER-BOTTOM-WIDTH: 0pt; PADDING-BOTTOM: 2pt; PADDING-TOP: 2pt; PADDING-LEFT: 3pt; PADDING-RIGHT: 3pt; BORDER-TOP-WIDTH: 0pt">
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">1 Dec 2026</P></TD></TR>
+<TR>
+<TD style="BORDER-LEFT-WIDTH: 0pt; BORDER-RIGHT-WIDTH: 0pt; WIDTH: 1.142in; VERTICAL-ALIGN: top; BORDER-BOTTOM-WIDTH: 0pt; PADDING-BOTTOM: 2pt; PADDING-TOP: 2pt; PADDING-LEFT: 3pt; PADDING-RIGHT: 3pt; BORDER-TOP-WIDTH: 0pt">
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">Version</P></TD>
+<TD style="BORDER-LEFT-WIDTH: 0pt; BORDER-RIGHT-WIDTH: 0pt; WIDTH: 0.892in; VERTICAL-ALIGN: top; BORDER-BOTTOM-WIDTH: 0pt; PADDING-BOTTOM: 2pt; PADDING-TOP: 2pt; PADDING-LEFT: 3pt; PADDING-RIGHT: 3pt; BORDER-TOP-WIDTH: 0pt">
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">8.1.0</P></TD></TR>
+<TR>
+<TD style="BORDER-LEFT-WIDTH: 0pt; BORDER-RIGHT-WIDTH: 0pt; WIDTH: 1.142in; VERTICAL-ALIGN: top; BORDER-BOTTOM-WIDTH: 0pt; PADDING-BOTTOM: 2pt; PADDING-TOP: 2pt; PADDING-LEFT: 3pt; PADDING-RIGHT: 3pt; BORDER-TOP-WIDTH: 0pt">
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">Changelog</P></TD>
+<TD style="BORDER-LEFT-WIDTH: 0pt; BORDER-RIGHT-WIDTH: 0pt; WIDTH: 0.961in; VERTICAL-ALIGN: top; BORDER-BOTTOM-WIDTH: 0pt; PADDING-BOTTOM: 2pt; PADDING-TOP: 2pt; PADDING-LEFT: 3pt; PADDING-RIGHT: 3pt; BORDER-TOP-WIDTH: 0pt">
+<P style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in"><A href="https://github.com/stevencohn/OneMore/compare/8.0.0...8.1.0"><SPAN lang=yo>8.0.0...8.1.0</SPAN></A></P></TD></TR></TBODY></TABLE></DIV>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
+<H2 lang=yo id=what-s-changed-so-many-things style='FONT-SIZE: 17pt; FONT-FAMILY: "Calibri Light"; COLOR: #9500d0; MARGIN: 0in'>What's Changed - <SPAN style="FONT-STYLE: italic">So many things!</SPAN></H2>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">This release touches on many areas that I've wanted to clean up or address for a long time. It adds <SPAN style="FONT-STYLE: italic">Custom Sort</SPAN>, <SPAN style="FONT-STYLE: italic">Format Cells</SPAN>, <SPAN style="FONT-STYLE: italic">Fix Formulas</SPAN>, and a redesigned Formula dialog for tables, form controls for template pages, plus <SPAN style="FONT-STYLE: italic">Search and Highlight</SPAN>, <SPAN style="FONT-STYLE: italic">Search and Select</SPAN>, <SPAN style="FONT-STYLE: italic">Annotation</SPAN>, <SPAN style="FONT-STYLE: italic">Summarize Highlights</SPAN>, <SPAN style="FONT-STYLE: italic">Clear Formatting</SPAN> and <SPAN style="FONT-STYLE: italic">Wrap Text Around Image</SPAN> for working with content. Markdown import and export now handle LaTeX and MathML. There is a new option to preserve inline formatting when applying a normal paragraph style. And a themed color picker and better crash recovery round out the release.</P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
+<H5 lang=yo id=highlights style='FONT-SIZE: 13pt; FONT-FAMILY: "Calibri Light"; COLOR: #9500d0; MARGIN: 0in'>Highlights</H5>
+<P lang=yo style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
+<UL style="MARGIN-BOTTOM: 0in; unicode-bidi: embed; MARGIN-TOP: 0in; DIRECTION: ltr" type=disc>
+<LI lang=yo style="MARGIN-BOTTOM: 0px; VERTICAL-ALIGN: middle; MARGIN-TOP: 0px"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri">The option to preserve inline formatting (Font only) is a huge improvement to how Apply Styles is executed, making it immensely more useful and user-friendly. Now, you can confidently apply a full style set to a large number of pages using the Apply Styles command or the </SPAN><SPAN style='FONT-SIZE: 9.5pt; FONT-FAMILY: "Lucida Console"; COLOR: #292929'>ApplyStyles</SPAN><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri"> CLI command, knowing that it won't blow away all of your rich formatting throughout your pages.</SPAN> </LI></UL>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
+<UL style="MARGIN-BOTTOM: 0in; unicode-bidi: embed; MARGIN-TOP: 0in; DIRECTION: ltr" type=disc>
+<LI lang=yo style="MARGIN-BOTTOM: 0px; VERTICAL-ALIGN: middle; MARGIN-TOP: 0px"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri">I've finally figured out how OneNote manages colors for light mode pages vs. dark mode pages - or at least now have a very close approximation. Read the updated article here: </SPAN><A href="https://onemoreaddin.com/developers/TechNote%20-%20Colors.htm"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri">TechNote - Colors</SPAN></A><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri">. This means more accurate colors and better transformation between light and dark modes, and a new OneMore color picker.</SPAN> </LI></UL>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">See the OneMore user guide at <A href="https://onemoreaddin.com/">onemoreaddin.com</A> and a list of recently updated pages on <A href="https://onemoreaddin.com/get-started/About%20This%20Web%20Site.htm">the About page</A>.</P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
+<H3 lang=yo id=changelog style='FONT-SIZE: 16pt; FONT-FAMILY: "Calibri Light"; COLOR: #9500d0; MARGIN: 0in'><SPAN style="FONT-STYLE: italic">Changelog</SPAN></H3>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
+<UL style="MARGIN-BOTTOM: 0in; unicode-bidi: embed; MARGIN-TOP: 0in; DIRECTION: ltr" type=disc>
+<LI lang=yo style="MARGIN-BOTTOM: 0px; VERTICAL-ALIGN: middle; MARGIN-TOP: 0px; COLOR: #292929"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black">Added the ability to define and insert </SPAN><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black; FONT-STYLE: italic">Form Control</SPAN><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black"> snippets that pop up selectors for date and lists, </SPAN><A href="https://github.com/stevencohn/OneMore/issues/2876"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri">#2876</SPAN></A><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black"> </SPAN>
+<LI lang=yo style="MARGIN-BOTTOM: 0px; VERTICAL-ALIGN: middle; MARGIN-TOP: 0px; COLOR: #292929"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black">Added the ability to open multiple favorites at one time from the Favorites dialog, </SPAN><A href="https://github.com/stevencohn/OneMore/issues/2878"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri">#2878</SPAN></A> 
+<LI lang=yo style="MARGIN-BOTTOM: 0px; VERTICAL-ALIGN: middle; MARGIN-TOP: 0px; COLOR: #292929"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black">Added the ability to zoom images in the Crop and Rotate dialog, </SPAN><A href="https://github.com/stevencohn/OneMore/issues/2899"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri">#2899</SPAN></A> 
+<LI style="MARGIN-BOTTOM: 0px; VERTICAL-ALIGN: middle; MARGIN-TOP: 0px; COLOR: #292929"><SPAN lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black">Added the </SPAN><SPAN lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black; FONT-STYLE: italic">Add Border</SPAN><SPAN lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black"> and </SPAN><SPAN lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black; FONT-STYLE: italic">Remove Border</SPAN><SPAN lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black"> commands to add/remove borders and drop-shadows on images, </SPAN><A href="https://github.com/stevencohn/OneMore/issues/2945"><SPAN lang=en-US style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri">#2945</SPAN></A> 
+<LI lang=yo style="MARGIN-BOTTOM: 0px; VERTICAL-ALIGN: middle; MARGIN-TOP: 0px; COLOR: #292929"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black">Added the </SPAN><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black; FONT-STYLE: italic">Custom Sort</SPAN><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black"> command to sort a table by one or more columns, </SPAN><A href="https://github.com/stevencohn/OneMore/issues/2831"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri">#2831</SPAN></A> 
+<LI lang=yo style="MARGIN-BOTTOM: 0px; VERTICAL-ALIGN: middle; MARGIN-TOP: 0px; COLOR: #292929"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black">Added the </SPAN><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black; FONT-STYLE: italic">Format Cells</SPAN><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black"> command to format selected cells or entire columns using standard data formats, </SPAN><A href="https://github.com/stevencohn/OneMore/issues/2849"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri">#2849</SPAN></A> 
+<LI lang=yo style="MARGIN-BOTTOM: 0px; VERTICAL-ALIGN: middle; MARGIN-TOP: 0px; COLOR: #292929"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black">Added the </SPAN><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black; FONT-STYLE: italic">Fix Formulas</SPAN><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black"> command to correct cell references after adding or removing columns or rows, </SPAN><A href="https://github.com/stevencohn/OneMore/issues/2882"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri">#2882</SPAN></A> 
+<LI lang=yo style="MARGIN-BOTTOM: 0px; VERTICAL-ALIGN: middle; MARGIN-TOP: 0px; COLOR: #292929"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black">Added the </SPAN><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black; FONT-STYLE: italic">Add Annotation</SPAN><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black"> command to highlight selected content and add a matching side note, </SPAN><A href="https://github.com/stevencohn/OneMore/issues/2851"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri">#2851</SPAN></A> 
+<LI lang=yo style="MARGIN-BOTTOM: 0px; VERTICAL-ALIGN: middle; MARGIN-TOP: 0px; COLOR: #292929"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black">Added the </SPAN><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black; FONT-STYLE: italic">Search and Highlight</SPAN><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black"> command to highlight all matches of a given phrase, </SPAN><A href="https://github.com/stevencohn/OneMore/issues/2862"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri">#2862</SPAN></A> 
+<LI lang=yo style="MARGIN-BOTTOM: 0px; VERTICAL-ALIGN: middle; MARGIN-TOP: 0px; COLOR: #292929"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black">Added the </SPAN><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black; FONT-STYLE: italic">Search and Select</SPAN><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black"> command to select all matches of a given phrase on the current page, </SPAN><A href="https://github.com/stevencohn/OneMore/issues/971"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri">#971</SPAN></A> 
+<LI lang=yo style="MARGIN-BOTTOM: 0px; VERTICAL-ALIGN: middle; MARGIN-TOP: 0px; COLOR: #292929"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black">Added the </SPAN><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black; FONT-STYLE: italic">Summarize Highlights</SPAN><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black"> command to generate a report of all highlighted context in scope, </SPAN><A href="https://github.com/stevencohn/OneMore/issues/1031"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri">#1031</SPAN></A> 
+<LI lang=yo style="MARGIN-BOTTOM: 0px; VERTICAL-ALIGN: middle; MARGIN-TOP: 0px; COLOR: #292929"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black">Added the </SPAN><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black; FONT-STYLE: italic">Clear Formatting</SPAN><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black"> command to clear text formatting without affect bullets and numbering, </SPAN><A href="https://github.com/stevencohn/OneMore/issues/2919"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri">#2919</SPAN></A> 
+<LI style="MARGIN-BOTTOM: 0px; VERTICAL-ALIGN: middle; MARGIN-TOP: 0px; COLOR: #292929"><SPAN lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black">Added the </SPAN><SPAN lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black; FONT-STYLE: italic">Reset Cursor to Title</SPAN><SPAN lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black"> command, and ResetCursor CLI, to move the text cursor on each page to its title, </SPAN><A href="https://github.com/stevencohn/OneMore/issues/2943"><SPAN lang=en-US style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri">#2943</SPAN></A> 
+<LI style="MARGIN-BOTTOM: 0px; VERTICAL-ALIGN: middle; MARGIN-TOP: 0px; COLOR: #292929"><SPAN lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black">Added the </SPAN><SPAN lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black; FONT-STYLE: italic">Copy and Follow</SPAN><SPAN lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black"> and </SPAN><SPAN lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black; FONT-STYLE: italic">Move and Follow</SPAN><SPAN lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black"> commands to auto-navigate after a copy or move, </SPAN><A href="https://github.com/stevencohn/OneMore/issues/2821"><SPAN lang=en-US style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri">#2821</SPAN></A> 
+<LI style="MARGIN-BOTTOM: 0px; VERTICAL-ALIGN: middle; MARGIN-TOP: 0px; COLOR: #292929"><SPAN lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black">Added the </SPAN><SPAN lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black; FONT-STYLE: italic">Wrap Text Around Image</SPAN><SPAN lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black"> command to build the effect of text flowing around a picture, </SPAN><A href="https://github.com/stevencohn/OneMore/issues/2961"><SPAN lang=en-US style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri">#2961</SPAN></A> 
+<LI lang=yo style="MARGIN-BOTTOM: 0px; VERTICAL-ALIGN: middle; MARGIN-TOP: 0px; COLOR: #292929"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black">Added the ability to search for one or more emoji characters from the Search dialog, </SPAN><A href="https://github.com/stevencohn/OneMore/issues/2873"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri">#2873</SPAN></A> 
+<LI lang=yo style="MARGIN-BOTTOM: 0px; VERTICAL-ALIGN: middle; MARGIN-TOP: 0px; COLOR: #292929"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black">Added support for LaTeX / MathML conversion when importing and exporting markdown, </SPAN><A href="https://github.com/stevencohn/OneMore/issues/1439"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri">#1439</SPAN></A> 
+<LI lang=yo style="MARGIN-BOTTOM: 0px; VERTICAL-ALIGN: middle; MARGIN-TOP: 0px; COLOR: #292929"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black">Added the Backup sheet to Settings to schedule a regular backup of the OneMore.db database, </SPAN><A href="https://github.com/stevencohn/OneMore/issues/2914"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri">#2914</SPAN></A> 
+<LI style="MARGIN-BOTTOM: 0px; VERTICAL-ALIGN: middle; MARGIN-TOP: 0px; COLOR: #292929"><SPAN lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black">Added an option to prompt when a TOC is up to date before refreshing a large page, </SPAN><A href="https://github.com/stevencohn/OneMore/issues/2936"><SPAN lang=en-US style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri">#2936</SPAN></A> 
+<LI style="MARGIN-BOTTOM: 0px; VERTICAL-ALIGN: middle; MARGIN-TOP: 0px; COLOR: #292929"><SPAN lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black">Added the </SPAN><SPAN lang=yo style='FONT-SIZE: 9.5pt; FONT-FAMILY: "Lucida Console"; COLOR: #292929'>RefreshToc</SPAN><SPAN lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black"> CLI command with specific scoping rules to refresh different TOC levels, </SPAN><A href="https://github.com/stevencohn/OneMore/issues/2936"><SPAN lang=en-US style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri">#2936</SPAN></A> 
+<LI lang=yo style="MARGIN-BOTTOM: 0px; VERTICAL-ALIGN: middle; MARGIN-TOP: 0px; COLOR: #292929"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black">Added colorizer definitions for Batch.bat script syntax, </SPAN><A href="https://github.com/stevencohn/OneMore/issues/2827"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri">#2827</SPAN></A> 
+<LI lang=yo style="MARGIN-BOTTOM: 0px; VERTICAL-ALIGN: middle; MARGIN-TOP: 0px; COLOR: #292929"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black">Added colorizer definitions for Dockerfile syntax, </SPAN><A href="https://github.com/stevencohn/OneMore/issues/2902"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri">#2902</SPAN></A> 
+<LI lang=yo style="MARGIN-BOTTOM: 0px; VERTICAL-ALIGN: middle; MARGIN-TOP: 0px; COLOR: #292929"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black">Added colorizer definitions for regular expression syntax, </SPAN><A href="https://github.com/stevencohn/OneMore/issues/2840"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri">#2840</SPAN></A> 
+<LI lang=yo style="MARGIN-BOTTOM: 0px; VERTICAL-ALIGN: middle; MARGIN-TOP: 0px; COLOR: #292929"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black">Added a new "Font only" option to Edit Styles for Normal-style styles to apply only font family, size, and spacing, </SPAN><A href="https://github.com/stevencohn/OneMore/issues/2923"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri">#2923</SPAN></A> 
+<LI lang=yo style="MARGIN-BOTTOM: 0px; VERTICAL-ALIGN: middle; MARGIN-TOP: 0px; COLOR: #292929"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black">Added a themed color picker for all OneMore UI dialogs and commands, </SPAN><A href="https://github.com/stevencohn/OneMore/issues/2835"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri">#2835</SPAN></A> 
+<LI style="MARGIN-BOTTOM: 0px; VERTICAL-ALIGN: middle; MARGIN-TOP: 0px; COLOR: #292929"><SPAN lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black">Added a "Copy CLI" button to the </SPAN><SPAN lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black; FONT-STYLE: italic">Where Am I</SPAN><SPAN lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black"> dialog to copy parameters suitable for feeding into CLI commands, </SPAN><A href="https://github.com/stevencohn/OneMore/issues/2950"><SPAN lang=en-US style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri">#2950</SPAN></A> 
+<LI style="MARGIN-BOTTOM: 0px; VERTICAL-ALIGN: middle; MARGIN-TOP: 0px; COLOR: #292929"><SPAN lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black">Added new UI color themes and now Calendar uses the same setting for a consistent user experience, </SPAN><A href="https://github.com/stevencohn/OneMore/issues/2953"><SPAN lang=en-US style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri">#2953</SPAN></A> 
+<LI lang=yo style="MARGIN-BOTTOM: 0px; VERTICAL-ALIGN: middle; MARGIN-TOP: 0px; COLOR: #292929"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black">Added ability to "scrub" labels to control values in numeric up/down fields and slider controls, </SPAN><A href="https://github.com/stevencohn/OneMore/issues/2846"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri">#2846</SPAN></A> 
+<LI lang=yo style="MARGIN-BOTTOM: 0px; VERTICAL-ALIGN: middle; MARGIN-TOP: 0px; COLOR: #292929"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black">Redesigned the Formula dialog with easier use, better explanation, and expression builders, </SPAN><A href="https://github.com/stevencohn/OneMore/issues/2891"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri">#2891</SPAN></A> 
+<LI lang=yo style="MARGIN-BOTTOM: 0px; VERTICAL-ALIGN: middle; MARGIN-TOP: 0px; COLOR: #292929"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black">Renamed the Horizontal Line command to Single Horizontal Line, </SPAN><A href="https://github.com/stevencohn/OneMore/issues/2884"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri">#2884</SPAN></A> 
+<LI lang=yo style="MARGIN-BOTTOM: 0px; VERTICAL-ALIGN: middle; MARGIN-TOP: 0px; COLOR: #292929"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black">Updated the </SPAN><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black; FONT-STYLE: italic">Link References to this Page</SPAN><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black"> command to use the FTS index for faster, more accurate results, </SPAN><A href="https://github.com/stevencohn/OneMore/issues/2706"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri">#2706</SPAN></A> 
+<LI lang=yo style="MARGIN-BOTTOM: 0px; VERTICAL-ALIGN: middle; MARGIN-TOP: 0px; COLOR: #292929"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black">Updated the Expand, Calendar and Horizontal Line snippets to insert consistently at the cursor, </SPAN><A href="https://github.com/stevencohn/OneMore/issues/2886"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri">#2886</SPAN></A> 
+<LI lang=yo style="MARGIN-BOTTOM: 0px; VERTICAL-ALIGN: middle; MARGIN-TOP: 0px; COLOR: #292929"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black">Updated the </SPAN><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black; FONT-STYLE: italic">Colorize </SPAN><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black">command to handle multi-line elements like HTML and XML split across multiple lines, </SPAN><A href="https://github.com/stevencohn/OneMore/issues/2829"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri">#2829</SPAN></A> 
+<LI lang=yo style="MARGIN-BOTTOM: 0px; VERTICAL-ALIGN: middle; MARGIN-TOP: 0px; COLOR: #292929"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black">Updated the color schemes using by </SPAN><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black; FONT-STYLE: italic">Rotating Highlighter</SPAN><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black"> to match light and dark background pages, </SPAN><A href="https://github.com/stevencohn/OneMore/issues/2851"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri">#2851</SPAN></A> 
+<LI lang=yo style="MARGIN-BOTTOM: 0px; VERTICAL-ALIGN: middle; MARGIN-TOP: 0px; COLOR: #292929"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black">Updated the Search Hashtags command to automatically search for the highlighted word on the page, </SPAN><A href="https://github.com/stevencohn/OneMore/issues/2928"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri">#2928</SPAN></A> 
+<LI lang=yo style="MARGIN-BOTTOM: 0px; VERTICAL-ALIGN: middle; MARGIN-TOP: 0px; COLOR: #292929"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black">Updated the </SPAN><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black; FONT-STYLE: italic">Archive</SPAN><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black"> command to skip sections and pages with </SPAN><SPAN style='FONT-SIZE: 10pt; FONT-FAMILY: "Lucida Console"; COLOR: #292929'>~skip</SPAN><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black"> in their names, </SPAN><A href="https://github.com/stevencohn/OneMore/issues/2904"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri">#2904</SPAN></A> 
+<LI lang=yo style="MARGIN-BOTTOM: 0px; VERTICAL-ALIGN: middle; MARGIN-TOP: 0px; COLOR: #292929"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black">Updated the OneMore ribbon tooltips to accurately refelect the user-assigned key sequence, </SPAN><A href="https://github.com/stevencohn/OneMore/issues/2917"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri">#2917</SPAN></A> 
+<LI lang=yo style="MARGIN-BOTTOM: 0px; VERTICAL-ALIGN: middle; MARGIN-TOP: 0px; COLOR: #292929"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black">Updated how OneMore recovers from OneNote crashes and instability, </SPAN><A href="https://github.com/stevencohn/OneMore/issues/2870"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri">#2870</SPAN></A> 
+<LI style="MARGIN-BOTTOM: 0px; VERTICAL-ALIGN: middle; MARGIN-TOP: 0px; COLOR: #292929"><SPAN lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black">Updated how suspect favorites and layouts are logged and link healed in the Favorites and Workspace dialog, </SPAN><A href="https://github.com/stevencohn/OneMore/issues/2956"><SPAN lang=en-US style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri">#2956</SPAN></A> 
+<LI lang=yo style="MARGIN-BOTTOM: 0px; VERTICAL-ALIGN: middle; MARGIN-TOP: 0px; COLOR: #292929"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black">Fixed an issue where </SPAN><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black; FONT-STYLE: italic">Table of Contents</SPAN><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black"> stripped emoji characters from headings, </SPAN><A href="https://github.com/stevencohn/OneMore/issues/2879"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri">#2879</SPAN></A> 
+<LI lang=yo style="MARGIN-BOTTOM: 0px; VERTICAL-ALIGN: middle; MARGIN-TOP: 0px; COLOR: #292929"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black">Fixed an issue where </SPAN><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black; FONT-STYLE: italic">Copy as Markdown</SPAN><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black"> would indent top-level list items, </SPAN><A href="https://github.com/stevencohn/OneMore/issues/2906"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri">#2906</SPAN></A> 
+<LI lang=yo style="MARGIN-BOTTOM: 0px; VERTICAL-ALIGN: middle; MARGIN-TOP: 0px; COLOR: #292929"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black">Fixed an issue where the CLI command names were not aligned, e.g. SearchTitle vs. SearchTitles, </SPAN><A href="https://github.com/stevencohn/OneMore/issues/2909"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri">#2909</SPAN></A> 
+<LI lang=yo style="MARGIN-BOTTOM: 0px; VERTICAL-ALIGN: middle; MARGIN-TOP: 0px; COLOR: #292929"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black">Fixed an issue where Navigator would steel focus from the Windows Emoji dialog (Win+OemPeriod), </SPAN><A href="https://github.com/stevencohn/OneMore/issues/2911"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri">#2911</SPAN></A> 
+<LI lang=yo style="MARGIN-BOTTOM: 0px; VERTICAL-ALIGN: middle; MARGIN-TOP: 0px; COLOR: #292929"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black">Fixed an issue where a custom heading style would not override a standard italic heading, </SPAN><A href="https://github.com/stevencohn/OneMore/issues/2921"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri">#2921</SPAN></A> 
+<LI lang=yo style="MARGIN-BOTTOM: 0px; VERTICAL-ALIGN: middle; MARGIN-TOP: 0px; COLOR: #292929"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black">Fixed an issue where the Command and Quick palettes showed an error when they should show a warning, </SPAN><A href="https://github.com/stevencohn/OneMore/issues/2927"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri">#2927</SPAN></A> 
+<LI lang=yo style="MARGIN-BOTTOM: 0px; VERTICAL-ALIGN: middle; MARGIN-TOP: 0px; COLOR: #292929"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black">Fixed an issue where hotkey sequences were not shown in place of "recently used" in the Command Palette, </SPAN><A href="https://github.com/stevencohn/OneMore/issues/2929"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri">#2929</SPAN></A> 
+<LI lang=yo style="MARGIN-BOTTOM: 0px; VERTICAL-ALIGN: middle; MARGIN-TOP: 0px; COLOR: #292929"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black">Fixed an issue where hashtag completion did not properly find matching tags if the current text ended in a hyphen, </SPAN><A href="https://github.com/stevencohn/OneMore/issues/2930"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri">#2930</SPAN></A> 
+<LI style="MARGIN-BOTTOM: 0px; VERTICAL-ALIGN: middle; MARGIN-TOP: 0px; COLOR: #292929"><SPAN lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black">Fixed an issue where invalid CLI parameters threw an exception rather than showing a helpful message, </SPAN><A href="https://github.com/stevencohn/OneMore/issues/2950"><SPAN lang=en-US style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri">#2950</SPAN></A> 
+<LI style="MARGIN-BOTTOM: 0px; VERTICAL-ALIGN: middle; MARGIN-TOP: 0px; COLOR: #292929"><SPAN lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black">Fixed an issue where the installer did not stop the dllhost surrogate before configuration, </SPAN><A href="https://github.com/stevencohn/OneMore/issues/2959"><SPAN lang=en-US style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri">#2959</SPAN></A> 
+<LI style="MARGIN-BOTTOM: 0px; VERTICAL-ALIGN: middle; MARGIN-TOP: 0px; COLOR: #292929"><SPAN lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black">Fixed an issue where the text caret was invisible after running certain commands, </SPAN><A href="https://github.com/stevencohn/OneMore/issues/2963"><SPAN lang=en-US style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri">#2963</SPAN></A> 
+<LI style="MARGIN-BOTTOM: 0px; VERTICAL-ALIGN: middle; MARGIN-TOP: 0px; COLOR: #292929"><SPAN lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black">Fixed an issue where a forward slash in the source page title broke the Embed command, </SPAN><A href="https://github.com/stevencohn/OneMore/issues/2966"><SPAN lang=en-US style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri">#2966</SPAN></A> 
+<LI lang=yo style="MARGIN-BOTTOM: 0px; VERTICAL-ALIGN: middle; MARGIN-TOP: 0px; COLOR: #292929"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black">Note: removed the items folder from the solution because VS now includes a File System view as of 18.12.1</SPAN> </LI></UL>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
+<H2 lang=yo id=which-installer style='FONT-SIZE: 17pt; FONT-FAMILY: "Calibri Light"; COLOR: #9500d0; MARGIN: 0in'>Which Installer?</H2>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">The architecture of the installer (x86, x64, arm64) must match the architecture of your installed copy of OneNote. This is unrelated to your installed copy of Windows. If you do not know your OneNote architecture, refer to <SPAN style="FONT-STYLE: italic">Which Version of Office Do I Have?</SPAN> on the <A href="https://onemoreaddin.com/get-started/How%20to%20Install%20OneNote.htm">How to Install OneNote</A> page.</P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
+<UL style="MARGIN-BOTTOM: 0in; unicode-bidi: embed; MARGIN-TOP: 0in; DIRECTION: ltr" type=disc>
+<LI lang=yo style="MARGIN-BOTTOM: 0px; VERTICAL-ALIGN: middle; MARGIN-TOP: 0px; COLOR: #292929"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black">If you have 64-bit OneNote installed, download the x64 msi</SPAN> 
+<LI lang=yo style="MARGIN-BOTTOM: 0px; VERTICAL-ALIGN: middle; MARGIN-TOP: 0px; COLOR: #292929"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black">If you have 32-bit OneNote installed, download the x86 msi</SPAN> 
+<LI lang=yo style="MARGIN-BOTTOM: 0px; VERTICAL-ALIGN: middle; MARGIN-TOP: 0px; COLOR: #292929"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black">If you have ARM64 OneNote installed, download either the x64 msi or the ARM64 exe bundle installer</SPAN> </LI></UL>
+<H2 lang=yo style='FONT-SIZE: 17pt; FONT-FAMILY: "Calibri Light"; COLOR: #9500d0; MARGIN: 0in'>&nbsp;</H2>
+<H2 lang=yo id=checksums style='FONT-SIZE: 17pt; FONT-FAMILY: "Calibri Light"; COLOR: #9500d0; MARGIN: 0in'>Checksums</H2>
+<UL style="MARGIN-BOTTOM: 0in; unicode-bidi: embed; MARGIN-TOP: 0in; DIRECTION: ltr" type=disc>
+<LI style="MARGIN-BOTTOM: 0px; VERTICAL-ALIGN: middle; MARGIN-TOP: 0px; COLOR: #292929"><SPAN lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black">x64 = </SPAN><SPAN lang=en-US style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black">617af50bb1cc3e1f461e1c76e51f7552090b27295f5866c6d023dc6fe22a7318</SPAN> 
+<LI style="MARGIN-BOTTOM: 0px; VERTICAL-ALIGN: middle; MARGIN-TOP: 0px; COLOR: #292929"><SPAN lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black">x86 = </SPAN><SPAN lang=en-US style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black">bcfcb6b375634f0e79556f30d7faa3fe031efde31977917231940dd405838dbb</SPAN> 
+<LI style="MARGIN-BOTTOM: 0px; VERTICAL-ALIGN: middle; MARGIN-TOP: 0px; COLOR: #292929"><SPAN lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black">ARM64 bundle = </SPAN><SPAN lang=en-US style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black">717167c5aa3b48849ea9ac9e0edde9340471fe137d2b7cd17e979939e9ac4bf7</SPAN> </LI></UL>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
+<P><CITE lang=yo style='FONT-SIZE: 9.5pt; FONT-FAMILY: "Calibri Light"; COLOR: #595959; MARGIN: 0in'>#keephashtags</CITE></P>
+<P><CITE lang=yo style='FONT-SIZE: 9.5pt; FONT-FAMILY: "Calibri Light"; COLOR: #595959; MARGIN: 0in'>#omwiki #omstart</CITE></P>
+<P><CITE lang=yo style='FONT-SIZE: 9.5pt; FONT-FAMILY: "Calibri Light"; COLOR: #595959; MARGIN: 0in'>&nbsp;</CITE></P>
+<P><CITE lang=yo style='FONT-SIZE: 9.5pt; FONT-FAMILY: "Calibri Light"; COLOR: #595959; MARGIN: 0in'>© 2020 Steven M Cohn. All rights reserved.</CITE></P>
+<P><CITE lang=yo style='FONT-SIZE: 9.5pt; FONT-FAMILY: "Calibri Light"; COLOR: #595959; MARGIN: 0in'>Please consider a <A href="https://github.com/sponsors/stevencohn">sponsorship or one-time donation</A> to support ongoing development</CITE></P></DIV></DIV></DIV>
+<DIV>
+<P style="MARGIN: 0in">&nbsp;</P>
+<P style="FONT-SIZE: 9pt; FONT-FAMILY: Arial; COLOR: #969696; DIRECTION: ltr; TEXT-ALIGN: left; MARGIN: 0in">Created with OneNote.</P></DIV>
+    </div>
+
+  </div>
+  <script>
+    $('#get-started-section').addClass('active');
+    let pageID = '#' + decodeURIComponent(window.location.pathname.match(/.*\/(.*).htm$/)[1]);
+    pageID = pageID.toLowerCase().replace(/%20| |\./g,'-')
+    if ( $(pageID).length > 0) {
+      $(pageID).addClass('active');
+      // keep the current page visible by centering it in the scrollable sidebar
+      const sb = document.getElementById('sidebar');
+      const el = $(pageID)[0];
+      if (sb && el) {
+        const top = el.getBoundingClientRect().top - sb.getBoundingClientRect().top + sb.scrollTop;
+        sb.scrollTop = top - (sb.clientHeight - el.offsetHeight) / 2;
+      }
+    }
+  </script>
+  <script src="/pagefind/pagefind-ui.js"></script>
+  <script>
+    new PagefindUI({ element: "#search", showSubResults: true });
+  </script>
+</body>
+
+</html>

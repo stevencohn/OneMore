@@ -128,7 +128,9 @@
         </div>
         <div class="offcanvas-body">
           <ul class="navbar-nav">
-            <li><a id="setup" href="Setup.htm">Setup</a></li>
+            <li><a id="overview" href="Overview.htm">Overview</a></li>
+<li class="toc-divider" role="separator"></li>
+<li><a id="setup" href="Setup.htm">Setup</a></li>
 <li><a id="building-the-installer" href="Building The Installer.htm">Building The Installer</a></li>
 <li><a id="debugging-onemore" href="Debugging OneMore.htm">Debugging OneMore</a></li>
 <li><a id="experimental-features" href="Experimental Features.htm">Experimental Features</a></li>
@@ -139,6 +141,8 @@
 <li><a id="nuget-dependencies" href="Nuget Dependencies.htm">Nuget Dependencies</a></li>
 <li><a id="scripts" href="Scripts.htm">Scripts</a></li>
 <li><a id="references" href="References.htm">References</a></li>
+<li class="toc-divider" role="separator"></li>
+<li><a id="command-history" href="Command History.htm">Command History</a></li>
 <li><a id="design---command-framework" href="Design - Command Framework.htm">Design - Command Framework</a></li>
 <li><a id="design---command-service" href="Design - Command Service.htm">Design - Command Service</a></li>
 <li><a id="design---com-layer" href="Design - COM Layer.htm">Design - COM Layer</a></li>
@@ -152,6 +156,7 @@
 <li><a id="design---theming" href="Design - Theming.htm">Design - Theming</a></li>
 <li><a id="design---ui-layer" href="Design - UI Layer.htm">Design - UI Layer</a></li>
 <li><a id="design---window-layouts" href="Design - Window Layouts.htm">Design - Window Layouts</a></li>
+<li class="toc-divider" role="separator"></li>
 <li><a id="technote---colors" href="TechNote - Colors.htm">TechNote - Colors</a></li>
 <li><a id="technote---com-registration" href="TechNote - COM Registration.htm">TechNote - COM Registration</a></li>
 <li><a id="technote---com-surrogate" href="TechNote - COM Surrogate.htm">TechNote - COM Surrogate</a></li>
@@ -171,37 +176,37 @@
     <!-- Page Content -->
     <div id="content">
       <DIV style="DIRECTION: ltr">
-<DIV style="WIDTH: 8.356in; MARGIN-TOP: 0in; DIRECTION: ltr; MARGIN-LEFT: 0in">
-<DIV style="WIDTH: 2.33in; MARGIN-TOP: 0in; DIRECTION: ltr; MARGIN-LEFT: 0in">
+<DIV style="WIDTH: 8.993in; MARGIN-TOP: 0in; DIRECTION: ltr; MARGIN-LEFT: 0in">
+<DIV style="WIDTH: 2.347in; MARGIN-TOP: 0in; DIRECTION: ltr; MARGIN-LEFT: 0in">
 <P style='FONT-SIZE: 20pt; FONT-FAMILY: "Calibri Light"; COLOR: #464646; MARGIN: 0in'>Logging Options</P></DIV>
-<DIV style="WIDTH: 2.686in; MARGIN-TOP: 0.042in; DIRECTION: ltr; MARGIN-LEFT: 0in">
+<DIV style="WIDTH: 2.721in; MARGIN-TOP: 0.038in; DIRECTION: ltr; MARGIN-LEFT: 0in">
 <P style="FONT-SIZE: 10pt; FONT-FAMILY: Calibri; COLOR: #767676; MARGIN: 0in">November 1, 2023</P>
-<P style="FONT-SIZE: 10pt; FONT-FAMILY: Calibri; COLOR: #767676; MARGIN: 0in">Last updated on June 11, 2026</P></DIV>
-<DIV style="WIDTH: 8.356in; MARGIN-TOP: 0.427in; DIRECTION: ltr; MARGIN-LEFT: 0in">
-<P lang=yo style="COLOR: black; MARGIN: 0in"><SPAN style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri">OneMore writes a log file to </SPAN><SPAN style='FONT-SIZE: 9pt; FONT-FAMILY: "Lucida Console"; BACKGROUND: #ecf5ff'>%TEMP%\OneMore.log</SPAN><SPAN style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri"> - this might be </SPAN><SPAN style='FONT-SIZE: 9pt; FONT-FAMILY: "Lucida Console"; BACKGROUND: #ecf5ff'>%TMP%\OneMore.log</SPAN><SPAN style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri"> on your system. You can easily get to this from the hyperlink on the OneMore About dialog, presuming OneMore is working enough so you can get there. But often, errors will be written to this log file. It's a good diagnostic tool when developing OneMore but can also be helpful when reporting a bug.</SPAN></P>
-<P lang=yo style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri; COLOR: black; MARGIN: 0in">&nbsp;</P>
-<P lang=yo style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri; COLOR: black; MARGIN: 0in">The log file is designed to be as streamlined as possible. It generates a header when OneNote starts up and it indicates when OneNote shuts down. Each line in the log file is prefaced with the managed threadpool threadID and a timestamp.</P>
-<P lang=yo style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri; COLOR: black; MARGIN: 0in">&nbsp;</P>
-<P lang=yo style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri; COLOR: black; MARGIN: 0in">The Settings General sheet includes a checkbox that enables verbose logging. This writes additional detailed logging in some cases.</P>
-<P lang=yo style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri; COLOR: black; MARGIN: 0in">&nbsp;</P>
-<P lang=yo style="COLOR: black; MARGIN: 0in"><SPAN style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri">The logging option is saved in your personal settings file at </SPAN><SPAN style='FONT-SIZE: 9pt; FONT-FAMILY: "Lucida Console"; BACKGROUND: #ecf5ff'>%APPDATA%\OneMore\Settings.xml</SPAN><SPAN style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri"> as shown here.</SPAN></P>
-<P lang=yo style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri; COLOR: black; MARGIN: 0in">&nbsp;</P>
-<P lang=yo style='FONT-SIZE: 9.5pt; FONT-FAMILY: "Lucida Console"; MARGIN: 0in'><SPAN style="COLOR: #2e75b5">&lt;?</SPAN><SPAN style="COLOR: #7d180d">xml </SPAN><SPAN style="COLOR: #e30303">version</SPAN><SPAN style="COLOR: #2e75b5">=</SPAN><SPAN style="COLOR: black">"</SPAN><SPAN style="COLOR: #2e75b5">1.0</SPAN><SPAN style="COLOR: black">" </SPAN><SPAN style="COLOR: #e30303">encoding</SPAN><SPAN style="COLOR: #2e75b5">=</SPAN><SPAN style="COLOR: black">"</SPAN><SPAN style="COLOR: #2e75b5">utf-8</SPAN><SPAN style="COLOR: black">"</SPAN><SPAN style="COLOR: #2e75b5">?&gt;</SPAN></P>
-<P lang=yo style='FONT-SIZE: 9.5pt; FONT-FAMILY: "Lucida Console"; MARGIN: 0in'><SPAN style="COLOR: #2e75b5">&lt;</SPAN><SPAN style="COLOR: #7d180d">settings</SPAN><SPAN style="COLOR: #2e75b5">&gt;</SPAN></P>
-<P lang=yo style='FONT-SIZE: 9.5pt; FONT-FAMILY: "Lucida Console"; MARGIN: 0in'><SPAN style="COLOR: black"><SPAN style="mso-spacerun: yes">&nbsp; </SPAN></SPAN><SPAN style="COLOR: #2e75b5">&lt;</SPAN><SPAN style="COLOR: #7d180d">GeneralSheet</SPAN><SPAN style="COLOR: #2e75b5">&gt;</SPAN></P>
-<P lang=yo style='FONT-SIZE: 9.5pt; FONT-FAMILY: "Lucida Console"; MARGIN: 0in'><SPAN style="COLOR: black"><SPAN style="mso-spacerun: yes">&nbsp;&nbsp;&nbsp; </SPAN></SPAN><SPAN style="COLOR: #2e75b5">&lt;</SPAN><SPAN style="COLOR: #7d180d">language</SPAN><SPAN style="COLOR: #2e75b5">&gt;</SPAN><SPAN style="COLOR: black">en-US&lt;/</SPAN><SPAN style="COLOR: #7d180d">language</SPAN>&gt;</P>
-<P lang=yo style='FONT-SIZE: 9.5pt; FONT-FAMILY: "Lucida Console"; MARGIN: 0in'><SPAN style="COLOR: black"><SPAN style="mso-spacerun: yes">&nbsp;&nbsp;&nbsp; </SPAN></SPAN><SPAN style="BACKGROUND: #ffff99; COLOR: #2e75b5">&lt;</SPAN><SPAN style="BACKGROUND: #ffff99; COLOR: #7d180d">logging</SPAN><SPAN style="BACKGROUND: #ffff99; COLOR: #2e75b5">&gt;</SPAN><SPAN style="BACKGROUND: #ffff99; COLOR: black">verbose&lt;/</SPAN><SPAN style="BACKGROUND: #ffff99; COLOR: #7d180d">logging</SPAN><SPAN style="BACKGROUND: #ffff99">&gt;</SPAN></P>
-<P lang=yo style='FONT-SIZE: 9.5pt; FONT-FAMILY: "Lucida Console"; MARGIN: 0in'><SPAN style="COLOR: black"><SPAN style="mso-spacerun: yes">&nbsp; </SPAN>&lt;/</SPAN><SPAN style="COLOR: #7d180d">GeneralSheet</SPAN>&gt;</P>
-<P lang=yo style='FONT-SIZE: 9.5pt; FONT-FAMILY: "Lucida Console"; COLOR: black; MARGIN: 0in'><SPAN style="mso-spacerun: yes">&nbsp; </SPAN>...</P>
-<P lang=yo style='FONT-SIZE: 9.5pt; FONT-FAMILY: "Lucida Console"; MARGIN: 0in'><SPAN style="COLOR: black">&lt;/</SPAN><SPAN style="COLOR: #7d180d">settings</SPAN><SPAN style="COLOR: black">&gt;</SPAN></P>
-<P lang=yo style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
-<P lang=yo style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri; MARGIN: 0in">Another valid option here is "debug" but that needs to be set manually in the Settings.xml file. There is no UI to enable/disable debug logging. Debug logging also enables verbose logging. If debug logging is set, the <SPAN style="FONT-STYLE: italic">enable verbose logging</SPAN> option in the Settings dialog is disabled.</P>
-<P lang=yo style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
-<P lang=yo style="FONT-SIZE: 11.5pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
-<P><CITE lang=yo style="FONT-SIZE: 9pt; FONT-FAMILY: Calibri; COLOR: #595959; MARGIN: 0in">#omwiki #omdeveloper</CITE></P>
-<P><CITE lang=yo style="FONT-SIZE: 9pt; FONT-FAMILY: Calibri; COLOR: #595959; MARGIN: 0in">&nbsp;</CITE></P>
-<P><CITE lang=yo style="FONT-SIZE: 10pt; FONT-FAMILY: Calibri; COLOR: #595959; MARGIN: 0in">© 2020 Steven M Cohn. All rights reserved.</CITE></P>
-<P><CITE lang=yo style="FONT-SIZE: 10pt; FONT-FAMILY: Calibri; COLOR: #595959; MARGIN: 0in">Please consider a <A href="https://github.com/sponsors/stevencohn">sponsorship or one-time donation</A> to support ongoing development</CITE></P></DIV></DIV></DIV>
+<P style="FONT-SIZE: 10pt; FONT-FAMILY: Calibri; COLOR: #767676; MARGIN: 0in">Last updated on November 16, 2026</P></DIV>
+<DIV style="WIDTH: 8.993in; MARGIN-TOP: 0.424in; DIRECTION: ltr; MARGIN-LEFT: 0in">
+<P lang=yo style="MARGIN: 0in"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black">OneMore writes a log file to </SPAN><SPAN style='FONT-SIZE: 10pt; FONT-FAMILY: "Lucida Console"; BACKGROUND: #ecf5ff; COLOR: #292929'>%TEMP%\OneMore.log</SPAN><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black"> - this might be </SPAN><SPAN style='FONT-SIZE: 10pt; FONT-FAMILY: "Lucida Console"; BACKGROUND: #ecf5ff; COLOR: #292929'>%TMP%\OneMore.log</SPAN><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black"> on your system. You can easily get to this from the hyperlink on the OneMore About dialog, presuming OneMore is working enough so you can get there. But often, errors will be written to this log file. It's a good diagnostic tool when developing OneMore but can also be helpful when reporting a bug.</SPAN></P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black; MARGIN: 0in">&nbsp;</P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black; MARGIN: 0in">The log file is designed to be as streamlined as possible. It generates a header when OneNote starts up and it indicates when OneNote shuts down. Each line in the log file is prefaced with the managed threadpool threadID and a timestamp.</P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black; MARGIN: 0in">&nbsp;</P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black; MARGIN: 0in">The Settings General sheet includes a checkbox that enables verbose logging. This writes additional detailed logging in some cases.</P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black; MARGIN: 0in">&nbsp;</P>
+<P lang=yo style="MARGIN: 0in"><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black">The logging option is saved in your personal settings file at </SPAN><SPAN style='FONT-SIZE: 10pt; FONT-FAMILY: "Lucida Console"; BACKGROUND: #ecf5ff; COLOR: #292929'>%APPDATA%\OneMore\Settings.xml</SPAN><SPAN style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black"> as shown here.</SPAN></P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; COLOR: black; MARGIN: 0in">&nbsp;</P>
+<P><CODE lang=yo style='FONT-SIZE: 10pt; FONT-FAMILY: "Lucida Console"; MARGIN: 0in'><SPAN style="COLOR: #2e75b5">&lt;?</SPAN><SPAN style="COLOR: #7d180d">xml </SPAN><SPAN style="COLOR: #e30303">version</SPAN><SPAN style="COLOR: #2e75b5">=</SPAN><SPAN style="COLOR: black">"</SPAN><SPAN style="COLOR: #2e75b5">1.0</SPAN><SPAN style="COLOR: black">" </SPAN><SPAN style="COLOR: #e30303">encoding</SPAN><SPAN style="COLOR: #2e75b5">=</SPAN><SPAN style="COLOR: black">"</SPAN><SPAN style="COLOR: #2e75b5">utf-8</SPAN><SPAN style="COLOR: black">"</SPAN><SPAN style="COLOR: #2e75b5">?&gt;</SPAN></CODE></P>
+<P><CODE lang=yo style='FONT-SIZE: 10pt; FONT-FAMILY: "Lucida Console"; MARGIN: 0in'><SPAN style="COLOR: #2e75b5">&lt;</SPAN><SPAN style="COLOR: #7d180d">settings</SPAN><SPAN style="COLOR: #2e75b5">&gt;</SPAN></CODE></P>
+<P><CODE lang=yo style='FONT-SIZE: 10pt; FONT-FAMILY: "Lucida Console"; MARGIN: 0in'><SPAN style="COLOR: black"><SPAN style="mso-spacerun: yes">&nbsp; </SPAN></SPAN><SPAN style="COLOR: #2e75b5">&lt;</SPAN><SPAN style="COLOR: #7d180d">GeneralSheet</SPAN><SPAN style="COLOR: #2e75b5">&gt;</SPAN></CODE></P>
+<P><CODE lang=yo style='FONT-SIZE: 10pt; FONT-FAMILY: "Lucida Console"; MARGIN: 0in'><SPAN style="COLOR: black"><SPAN style="mso-spacerun: yes">&nbsp;&nbsp;&nbsp; </SPAN></SPAN><SPAN style="COLOR: #2e75b5">&lt;</SPAN><SPAN style="COLOR: #7d180d">language</SPAN><SPAN style="COLOR: #2e75b5">&gt;</SPAN><SPAN style="COLOR: black">en-US&lt;/</SPAN><SPAN style="COLOR: #7d180d">language</SPAN><SPAN style="COLOR: #292929">&gt;</SPAN></CODE></P>
+<P><CODE lang=yo style='FONT-SIZE: 10pt; FONT-FAMILY: "Lucida Console"; MARGIN: 0in'><SPAN style="COLOR: black"><SPAN style="mso-spacerun: yes">&nbsp;&nbsp;&nbsp; </SPAN></SPAN><SPAN style="BACKGROUND: #ffff99; COLOR: #2e75b5">&lt;</SPAN><SPAN style="BACKGROUND: #ffff99; COLOR: #7d180d">logging</SPAN><SPAN style="BACKGROUND: #ffff99; COLOR: #2e75b5">&gt;</SPAN><SPAN style="BACKGROUND: #ffff99; COLOR: black">verbose&lt;/</SPAN><SPAN style="BACKGROUND: #ffff99; COLOR: #7d180d">logging</SPAN><SPAN style="BACKGROUND: #ffff99; COLOR: #292929">&gt;</SPAN></CODE></P>
+<P><CODE lang=yo style='FONT-SIZE: 10pt; FONT-FAMILY: "Lucida Console"; MARGIN: 0in'><SPAN style="COLOR: black"><SPAN style="mso-spacerun: yes">&nbsp; </SPAN>&lt;/</SPAN><SPAN style="COLOR: #7d180d">GeneralSheet</SPAN><SPAN style="COLOR: #292929">&gt;</SPAN></CODE></P>
+<P><CODE lang=yo style='FONT-SIZE: 10pt; FONT-FAMILY: "Lucida Console"; COLOR: #292929; MARGIN: 0in'><SPAN style="mso-spacerun: yes">&nbsp; </SPAN>...</CODE></P>
+<P><CODE lang=yo style='FONT-SIZE: 10pt; FONT-FAMILY: "Lucida Console"; MARGIN: 0in'><SPAN style="COLOR: black">&lt;/</SPAN><SPAN style="COLOR: #7d180d">settings</SPAN><SPAN style="COLOR: black">&gt;</SPAN></CODE></P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">Another valid option here is "debug" but that needs to be set manually in the Settings.xml file. There is no UI to enable/disable debug logging. Debug logging also enables verbose logging. If debug logging is set, the <SPAN style="FONT-STYLE: italic">enable verbose logging</SPAN> option in the Settings dialog is disabled.</P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
+<P lang=yo style="FONT-SIZE: 12pt; FONT-FAMILY: Calibri; MARGIN: 0in">&nbsp;</P>
+<P><CITE lang=yo style='FONT-SIZE: 9.5pt; FONT-FAMILY: "Calibri Light"; COLOR: #595959; MARGIN: 0in'>#omwiki #omdeveloper</CITE></P>
+<P><CITE lang=yo style='FONT-SIZE: 9.5pt; FONT-FAMILY: "Calibri Light"; COLOR: #595959; MARGIN: 0in'>&nbsp;</CITE></P>
+<P><CITE lang=yo style='FONT-SIZE: 9.5pt; FONT-FAMILY: "Calibri Light"; COLOR: #595959; MARGIN: 0in'>© 2020 Steven M Cohn. All rights reserved.</CITE></P>
+<P><CITE lang=yo style='FONT-SIZE: 9.5pt; FONT-FAMILY: "Calibri Light"; COLOR: #595959; MARGIN: 0in'>Please consider a <A href="https://github.com/sponsors/stevencohn">sponsorship or one-time donation</A> to support ongoing development</CITE></P></DIV></DIV></DIV>
 <DIV>
 <P style="MARGIN: 0in">&nbsp;</P>
 <P style="FONT-SIZE: 9pt; FONT-FAMILY: Arial; COLOR: #969696; DIRECTION: ltr; TEXT-ALIGN: left; MARGIN: 0in">Created with OneNote.</P></DIV>
@@ -212,7 +217,16 @@
     $('#developers-section').addClass('active');
     let pageID = '#' + decodeURIComponent(window.location.pathname.match(/.*\/(.*).htm$/)[1]);
     pageID = pageID.toLowerCase().replace(/%20| |\./g,'-')
-    if ( $(pageID).length > 0) { $(pageID).addClass('active'); }
+    if ( $(pageID).length > 0) {
+      $(pageID).addClass('active');
+      // keep the current page visible by centering it in the scrollable sidebar
+      const sb = document.getElementById('sidebar');
+      const el = $(pageID)[0];
+      if (sb && el) {
+        const top = el.getBoundingClientRect().top - sb.getBoundingClientRect().top + sb.scrollTop;
+        sb.scrollTop = top - (sb.clientHeight - el.offsetHeight) / 2;
+      }
+    }
   </script>
   <script src="/pagefind/pagefind-ui.js"></script>
   <script>
