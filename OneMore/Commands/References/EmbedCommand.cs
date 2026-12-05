@@ -28,6 +28,7 @@ namespace River.OneMoreAddIn.Commands
 	/// A Refresh link in the upper right of the cell allows the user to resync changes.
 	/// The source page (and optional objectId for paragraph linking) is identified either
 	/// from a OneNote URI on the clipboard or via the SelectLocation dialog.
+	/// A paragraph reference may optionally embed only that paragraph's sub-paragraphs.
 	/// Begin/end tag strings may be used to embed only a slice of the source page.
 	/// Tags are matched independently within each Outline on the source page; an outline
 	/// may contain multiple begin/end blocks, all of which are embedded, and a begin tag
@@ -66,6 +67,7 @@ namespace River.OneMoreAddIn.Commands
 			public string EndTag;
 			public EmbedFormat Format;
 			public EmbedStyle Style;
+			public bool SubParagraphsOnly;
 		}
 
 
@@ -147,6 +149,7 @@ namespace River.OneMoreAddIn.Commands
 					&& int.TryParse(args[7] as string, out var si)
 					? (EmbedStyle)si
 					: EmbedStyle.Normal;
+				var subParagraphsOnly = args.Length > 8 && args[8] as string == "1";
 
 				// refresh can take a while; ignore further Refresh clicks while one is running
 				using var guard = EnterOnce();
@@ -156,7 +159,9 @@ namespace River.OneMoreAddIn.Commands
 					return;
 				}
 
-				await UpdateContent(sourceId, objectId, linkId, beginTag, endTag, format, style);
+				await UpdateContent(
+					sourceId, objectId, linkId, beginTag, endTag, format, style, subParagraphsOnly);
+
 				IsCancelled = true;
 				return;
 			}
@@ -252,7 +257,7 @@ namespace River.OneMoreAddIn.Commands
 
 			if (!ShowEmbedDialog(sourcePath, targetPath,
 				out var beginTag, out var endTag,
-				out var format, out var style, out var indent,
+				out var format, out var style, out var indent, out var subParagraphsOnly,
 				out var overrideObjectId, out var overrideSourceId,
 				bookmark.Text, clipboardSourceId, clipboardSourcePath,
 				clipboardObjectId, clipboardPreviewText))
@@ -289,7 +294,7 @@ namespace River.OneMoreAddIn.Commands
 			{
 				await Embed(effectiveSourceId, effectiveObjectId,
 					effectiveBeginTag, effectiveEndTag,
-					format, style, indent, container);
+					format, style, indent, subParagraphsOnly, container);
 			}
 		}
 
@@ -343,7 +348,7 @@ namespace River.OneMoreAddIn.Commands
 
 			if (!ShowEmbedDialog(sourcePath, targetPath,
 				out var beginTag, out var endTag, out var format, out var style, out var indent,
-				out _, out var overrideSourceId,
+				out var subParagraphsOnly, out _, out var overrideSourceId,
 				bookmarkText, isBookmark: false))
 			{
 				return;
@@ -358,7 +363,7 @@ namespace River.OneMoreAddIn.Commands
 				await Embed(effectiveSourceId, effectiveObjectId,
 					string.IsNullOrEmpty(effectiveObjectId) ? beginTag : string.Empty,
 					string.IsNullOrEmpty(effectiveObjectId) ? endTag : string.Empty,
-					format, style, indent, container);
+					format, style, indent, subParagraphsOnly, container);
 			}
 		}
 
@@ -402,7 +407,7 @@ namespace River.OneMoreAddIn.Commands
 
 			if (!ShowEmbedDialog(sourcePath, targetPath,
 				out var beginTag, out var endTag, out var format, out var style, out var indent,
-				out _, out var overrideSourceId))
+				out var subParagraphsOnly, out _, out var overrideSourceId))
 			{
 				return;
 			}
@@ -413,7 +418,8 @@ namespace River.OneMoreAddIn.Commands
 			// Phase 2: post-dialog — fresh instance for source extraction and page update.
 			await using (one = new OneNote())
 			{
-				await Embed(effectiveSourceId, effectiveObjectId, beginTag, endTag, format, style, indent, container);
+				await Embed(effectiveSourceId, effectiveObjectId, beginTag, endTag,
+					format, style, indent, subParagraphsOnly, container);
 			}
 		}
 
@@ -513,6 +519,7 @@ namespace River.OneMoreAddIn.Commands
 			out string beginTag, out string endTag,
 			out EmbedFormat format, out EmbedStyle style,
 			out bool indent,
+			out bool subParagraphsOnly,
 			out string overrideObjectId,
 			out string overrideSourceId,
 			string bookmarkText = null,
@@ -534,6 +541,7 @@ namespace River.OneMoreAddIn.Commands
 				format = default;
 				style = default;
 				indent = false;
+				subParagraphsOnly = false;
 				overrideObjectId = null;
 				overrideSourceId = null;
 				return false;
@@ -544,6 +552,7 @@ namespace River.OneMoreAddIn.Commands
 			format = dialog.Format;
 			style = dialog.Style;
 			indent = dialog.Indent;
+			subParagraphsOnly = dialog.SubParagraphsOnly;
 			overrideObjectId = dialog.OverrideObjectId;
 			overrideSourceId = dialog.OverrideSourceId;
 			return true;
@@ -554,10 +563,12 @@ namespace River.OneMoreAddIn.Commands
 			string sourceId, string objectId,
 			string beginTag, string endTag,
 			EmbedFormat format, EmbedStyle style,
-			bool indent,
+			bool indent, bool subParagraphsOnly,
 			XElement container)
 		{
-			var source = await GetSource(sourceId, objectId, null, beginTag, endTag);
+			var source = await GetSource(
+				sourceId, objectId, null, beginTag, endTag, subParagraphsOnly);
+
 			if (source is null || !source.Snippets.Any())
 			{
 				return;
@@ -580,7 +591,8 @@ namespace River.OneMoreAddIn.Commands
 
 			try
 			{
-				await FillCell(table[0][0], source, beginTag, endTag, format, style);
+				await FillCell(
+					table[0][0], source, beginTag, endTag, format, style, subParagraphsOnly);
 			}
 			catch (Exception exc)
 			{
@@ -612,7 +624,7 @@ namespace River.OneMoreAddIn.Commands
 		private async Task FillCell(
 			TableCell cell, SourceInfo source,
 			string beginTag, string endTag,
-			EmbedFormat format, EmbedStyle style)
+			EmbedFormat format, EmbedStyle style, bool subParagraphsOnly)
 		{
 			var link = await one.GetHyperlinkWithRetry(source.Page.PageId,
 				source.XmlObjectId ?? string.Empty);
@@ -628,7 +640,7 @@ namespace River.OneMoreAddIn.Commands
 			var mapper = new TagMapper(page);
 			mapper.MergeTagDefsFrom(source.Page);
 
-			var quickmap = page.MergeQuickStyles(source.Page);
+			var quickmap = page.MergeQuickStyles(source.Page, inlineHeadings: true);
 			var citationIndex = page.GetQuickStyle(Styles.StandardStyles.Citation).Index;
 
 			var encodedSourceId = Uri.EscapeDataString(source.Page.PageId);
@@ -641,7 +653,7 @@ namespace River.OneMoreAddIn.Commands
 				$"onemore://EmbedCommand/refresh/{encodedSourceId}/" +
 				$"{encodedObjectId}/{encodedLinkId}/" +
 				$"{encodedBeginTag}/{encodedEndTag}/" +
-				$"{(int)format}/{(int)style}";
+				$"{(int)format}/{(int)style}/{(subParagraphsOnly ? 1 : 0)}";
 
 			var from = string.Format(Resx.EmbedCommand_EmbeddedFrom, source.Page.Title);
 
@@ -677,7 +689,7 @@ namespace River.OneMoreAddIn.Commands
 
 		private async Task<SourceInfo> GetSource(
 			string sourceId, string objectId, string linkId,
-			string beginTag, string endTag)
+			string beginTag, string endTag, bool subParagraphsOnly)
 		{
 			var source = await one.GetPage(sourceId, OneNote.PageDetail.BinaryData);
 			if (source is null)
@@ -731,9 +743,24 @@ namespace River.OneMoreAddIn.Commands
 				var oeOutlineRoot = oe.Ancestors(sns + "Outline").FirstOrDefault()
 					?? source.BodyOutlines.FirstOrDefault();
 
+				IEnumerable<XElement> paragraphs;
+				if (subParagraphsOnly)
+				{
+					paragraphs = ExtractSubParagraphs(sns, oe);
+					if (!paragraphs.Any())
+					{
+						ShowError(Resx.EmbedCommand_NoSubParagraphs);
+						return null;
+					}
+				}
+				else
+				{
+					paragraphs = new[] { new XElement(ns + "OEChildren", new XElement(oe)) };
+				}
+
 				return new SourceInfo
 				{
-					Snippets = new[] { new XElement(ns + "OEChildren", new XElement(oe)) },
+					Snippets = paragraphs,
 					SourceId = sourceId,
 					Page = source,
 					Outline = oeOutlineRoot != null ? new Outline(oeOutlineRoot) : null,
@@ -815,6 +842,19 @@ namespace River.OneMoreAddIn.Commands
 				Page = source,
 				Outline = firstOutline
 			};
+		}
+
+
+		/// <summary>
+		/// Gets copies of the sub-paragraphs indented under the given paragraph, omitting
+		/// the paragraph itself. The result is empty if the paragraph has no sub-paragraphs.
+		/// </summary>
+		internal static IEnumerable<XElement> ExtractSubParagraphs(XNamespace ns, XElement oe)
+		{
+			return oe.Elements(ns + "OEChildren")
+				.Where(e => e.Elements(ns + "OE").Any())
+				.Select(e => new XElement(e))
+				.ToList();
 		}
 
 
@@ -1231,11 +1271,15 @@ namespace River.OneMoreAddIn.Commands
 
 					try
 					{
-						var source = await GetSource(p.SourceId, p.ObjectId, p.LinkId, p.BeginTag, p.EndTag);
+						var source = await GetSource(p.SourceId, p.ObjectId, p.LinkId,
+							p.BeginTag, p.EndTag, p.SubParagraphsOnly);
+
 						if (source is null || !source.Snippets.Any()) { continue; }
 
 						var table = new Table(tableRoot);
-						await FillCell(table[0][0], source, p.BeginTag, p.EndTag, p.Format, p.Style);
+						await FillCell(table[0][0], source,
+							p.BeginTag, p.EndTag, p.Format, p.Style, p.SubParagraphsOnly);
+
 						updated = true;
 					}
 					catch (Exception exc)
@@ -1289,7 +1333,9 @@ namespace River.OneMoreAddIn.Commands
 				BeginTag = Decode(parts[3]),
 				EndTag   = Decode(parts[4]),
 				Format   = int.TryParse(parts[5], out var fi) ? (EmbedFormat)fi : EmbedFormat.Formatted,
-				Style    = int.TryParse(parts[6], out var si) ? (EmbedStyle)si : EmbedStyle.Normal
+				Style    = int.TryParse(parts[6], out var si) ? (EmbedStyle)si : EmbedStyle.Normal,
+				// absent from links created before this option existed
+				SubParagraphsOnly = parts.Length > 7 && parts[7] == "1"
 			};
 		}
 
@@ -1297,7 +1343,7 @@ namespace River.OneMoreAddIn.Commands
 		private async Task UpdateContent(
 			string sourceId, string objectId, string linkId,
 			string beginTag, string endTag,
-			EmbedFormat format, EmbedStyle style)
+			EmbedFormat format, EmbedStyle style, bool subParagraphsOnly)
 		{
 			await using (one = new OneNote(out page, out ns))
 			{
@@ -1326,13 +1372,16 @@ namespace River.OneMoreAddIn.Commands
 
 					// several embeds may share one source page (e.g. different paragraphs);
 					// only refresh the embed whose own Refresh link was clicked
-					if (!IsClickedEmbed(tableRoot, objectId, beginTag, endTag, format, style))
+					if (!IsClickedEmbed(
+						tableRoot, objectId, beginTag, endTag, format, style, subParagraphsOnly))
 					{
 						continue;
 					}
 
 					var currentSourceId = meta.Attribute("content").Value;
-					var source = await GetSource(currentSourceId, objectId, linkId, beginTag, endTag);
+					var source = await GetSource(
+						currentSourceId, objectId, linkId, beginTag, endTag, subParagraphsOnly);
+
 					if (source is null || !source.Snippets.Any())
 					{
 						ShowError(Resx.EmbedCommand_NoSource);
@@ -1340,7 +1389,8 @@ namespace River.OneMoreAddIn.Commands
 					}
 
 					var table = new Table(tableRoot);
-					await FillCell(table[0][0], source, beginTag, endTag, format, style);
+					await FillCell(
+						table[0][0], source, beginTag, endTag, format, style, subParagraphsOnly);
 
 					updated = true;
 				}
@@ -1360,7 +1410,7 @@ namespace River.OneMoreAddIn.Commands
 		/// </summary>
 		private bool IsClickedEmbed(
 			XElement tableRoot, string objectId, string beginTag, string endTag,
-			EmbedFormat format, EmbedStyle style)
+			EmbedFormat format, EmbedStyle style, bool subParagraphsOnly)
 		{
 			var url = FindRefreshUrl(tableRoot);
 			var p = url is null ? null : ParseRefreshUrl(url);
@@ -1373,7 +1423,8 @@ namespace River.OneMoreAddIn.Commands
 				&& p.BeginTag == beginTag
 				&& p.EndTag == endTag
 				&& p.Format == format
-				&& p.Style == style;
+				&& p.Style == style
+				&& p.SubParagraphsOnly == subParagraphsOnly;
 		}
 	}
 }

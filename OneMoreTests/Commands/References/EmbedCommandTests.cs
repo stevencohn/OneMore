@@ -25,6 +25,8 @@ namespace River.OneMoreAddIn.Tests.Commands.References
 	 *     other text
 	 *   ExtractTaggedContent — returns OEChildren blocks for the OEs between two tags,
 	 *     scanning a single outline's paragraphs for one or more begin/end blocks
+	 *   ExtractSubParagraphs — returns the OEChildren indented under a paragraph, omitting
+	 *     the paragraph itself
 	 *
 	 * Manual integration tests (require OneNote):
 	 *   1. Copy Link to Page for a source page; invoke Embed Page command.
@@ -37,6 +39,15 @@ namespace River.OneMoreAddIn.Tests.Commands.References
 	 *      page; confirm all blocks are embedded, in outline and document order, and
 	 *      that an outline with a begin tag but no matching end tag embeds through the
 	 *      end of that outline.
+	 *   7. Copy Link to Paragraph on a heading with indented content; embed with "Include
+	 *      only sub-paragraphs" checked. Confirm the heading is omitted. Repeat using a
+	 *      bookmark.
+	 *   8. Edit the indented content; click Refresh — confirm it updates and the heading
+	 *      is still omitted.
+	 *   9. Embed the same paragraph with and without the option; confirm each Refresh link
+	 *      updates only its own embed.
+	 *  10. Confirm the option is disabled for page-level sources, and that a paragraph
+	 *      without sub-paragraphs reports an error and inserts nothing.
 	 */
 
 	[TestClass]
@@ -260,6 +271,49 @@ namespace River.OneMoreAddIn.Tests.Commands.References
 			var result = EmbedCommand.ExtractTaggedContent(Ns, oeChildren, "START", "END");
 
 			Assert.IsNull(result);
+		}
+
+
+		// ========================================================================================
+		// ExtractSubParagraphs
+
+		[TestMethod]
+		public void ExtractSubParagraphs_OmitsParentAndKeepsNestedLevels()
+		{
+			var children = MakeOeChildren("a", "b");
+			children.Elements(Ns + "OE").First().Add(MakeOeChildren("a1"));
+			var heading = MakeOes("Heading")[0];
+			heading.Add(children);
+
+			var result = EmbedCommand.ExtractSubParagraphs(Ns, heading).ToList();
+
+			Assert.AreEqual(1, result.Count);
+			var texts = result[0].Descendants(Ns + "T").Select(t => t.Value).ToList();
+			CollectionAssert.AreEqual(new[] { "a", "a1", "b" }, texts);
+		}
+
+
+		[TestMethod]
+		public void ExtractSubParagraphs_ReturnsCopies()
+		{
+			var heading = MakeOes("Heading")[0];
+			heading.Add(MakeOeChildren("a"));
+
+			var result = EmbedCommand.ExtractSubParagraphs(Ns, heading).Single();
+
+			Assert.AreNotSame(heading.Element(Ns + "OEChildren"), result);
+			Assert.IsNull(result.Parent);
+		}
+
+
+		[TestMethod]
+		public void ExtractSubParagraphs_NoChildren_ReturnsEmpty()
+		{
+			var oe = MakeOes("Heading")[0];
+
+			var result = EmbedCommand.ExtractSubParagraphs(Ns, oe);
+
+			Assert.IsFalse(result.Any());
 		}
 
 

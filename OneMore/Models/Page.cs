@@ -277,6 +277,7 @@ namespace River.OneMoreAddIn.Models
 
 		/// <summary>
 		/// Apply the given quick style mappings to all descendents of the specified outline.
+		/// Each reference is rewritten only once so a new index is never mapped a second time.
 		/// </summary>
 		/// <param name="mapping"></param>
 		/// <param name="outline"></param>
@@ -285,24 +286,25 @@ namespace River.OneMoreAddIn.Models
 			Justification = "false positive")]
 		public void ApplyStyleMapping(List<QuickStyleMapping> mapping, XElement outline)
 		{
-			// reverse sort the styles so logic doesn't overwrite subsequent index references
-			foreach (var map in mapping.OrderByDescending(s => s.Style.Index))
+			var lookup = new Dictionary<string, QuickStyleMapping>();
+			foreach (var map in mapping)
 			{
-				if (map.OriginalIndex != map.Style.Index.ToString())
+				lookup[map.OriginalIndex] = map;
+			}
+
+			foreach (var element in outline.Descendants())
+			{
+				var attribute = element.Attribute("quickStyleIndex");
+				if (attribute is null || !lookup.TryGetValue(attribute.Value, out var map))
 				{
-					// apply new index to child outline elements
-					var elements = outline.Descendants()
-						.Where(e => e.Attribute("quickStyleIndex")?.Value == map.OriginalIndex);
+					continue;
+				}
 
-					if (elements.Any())
-					{
-						var index = map.Style.Index.ToString();
+				attribute.Value = map.Style.Index.ToString();
 
-						foreach (var element in elements)
-						{
-							element.Attribute("quickStyleIndex").Value = index;
-						}
-					}
+				if (map.IsInline && element.Name.LocalName == "OE")
+				{
+					map.ApplyInlineStyle(element);
 				}
 			}
 		}
@@ -738,11 +740,18 @@ The fix is to ignore multiple active media elements.
 		/// Merges the given quick styles from a source page with the quick styles on the
 		/// current page, adjusting index values to avoid collisions with pre-existing styles
 		/// </summary>
-		/// <param name="quickmap">
-		/// The quick style mappings from the source page to merge into this page. The index
-		/// values of the Style property are updated for each quick style
+		/// <param name="sourcePage">The page whose quick styles are merged into this page</param>
+		/// <param name="inlineHeadings">
+		/// True to map a heading that differs from this page's heading of the same name onto
+		/// that heading, preserving the source appearance as inline paragraph styling. OneNote
+		/// does not retain a second definition of the same heading.
 		/// </param>
-		public List<QuickStyleMapping> MergeQuickStyles(Page sourcePage)
+		/// <returns>
+		/// A mapping for each quick style of the source page. The index of the Style property
+		/// is the index of the corresponding quick style on this page
+		/// </returns>
+		public List<QuickStyleMapping> MergeQuickStyles(
+			Page sourcePage, bool inlineHeadings = false)
 		{
 			var sourcemap = sourcePage.GetQuickStyleMap();
 			var map = GetQuickStyleMap();
@@ -751,26 +760,43 @@ The fix is to ignore multiple active media elements.
 
 			foreach (var source in sourcemap)
 			{
+				// O(n) is OK here; there should only be a few
 				var quick = map.Find(q => q.Style.Equals(source.Style));
-				if (quick is null)
+				if (quick is not null)
 				{
-					// no match so add it and set index to maxIndex+1
-					// O(n) is OK here; there should only be a few
-					source.Style.Index = index++;
-
-					source.Element = new XElement(source.Element);
-					source.Element.Attribute("index").Value = source.Style.Index.ToString();
-
-					map.Add(source);
-					AddQuickStyleDef(source.Element);
+					source.Style.Index = quick.Style.Index;
+					continue;
 				}
 
-				// else if found then the index may differ but keep it so it can be mapped
-				// to content later...
+				if (inlineHeadings && HeadingName.IsMatch(source.Style.Name))
+				{
+					var heading = map.Find(q => q.Style.Name.Equals(
+						source.Style.Name, StringComparison.OrdinalIgnoreCase));
+
+					if (heading is not null)
+					{
+						source.Style.Index = heading.Style.Index;
+						source.IsInline = true;
+						continue;
+					}
+				}
+
+				// no match so add it and set index to maxIndex+1
+				source.Style.Index = index++;
+
+				source.Element = new XElement(source.Element);
+				source.Element.Attribute("index").Value = source.Style.Index.ToString();
+
+				map.Add(source);
+				AddQuickStyleDef(source.Element);
 			}
 
-			return map;
+			return sourcemap;
 		}
+
+
+		private static readonly Regex HeadingName =
+			new(@"^h[1-6]$", RegexOptions.IgnoreCase | RegexOptions.Compiled);
 
 
 		/// <summary>

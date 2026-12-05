@@ -1707,6 +1707,10 @@ Last Column Font</value>
     <value>The source content is no longer available</value>
     <comment>message box</comment>
   </data>
+  <data name="EmbedCommand_NoSubParagraphs" xml:space="preserve">
+    <value>The referenced paragraph has no sub-paragraphs</value>
+    <comment>message box</comment>
+  </data>
   <data name="EmbedCommand_Select" xml:space="preserve">
     <value>Select Page</value>
     <comment>quickdialog title</comment>
@@ -1770,6 +1774,10 @@ Citation</value>
   <data name="EmbedDialog_styleLabel.Text" xml:space="preserve">
     <value>Text style:</value>
     <comment>label</comment>
+  </data>
+  <data name="EmbedDialog_subParagraphsCheck.Text" xml:space="preserve">
+    <value>Include only sub-paragraphs</value>
+    <comment>checkbox</comment>
   </data>
   <data name="EmbedDialog_Title" xml:space="preserve">
     <value>Embed Options</value>

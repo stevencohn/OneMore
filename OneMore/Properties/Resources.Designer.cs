@@ -3706,6 +3706,15 @@ namespace River.OneMoreAddIn.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The referenced paragraph has no sub-paragraphs.
+        /// </summary>
+        internal static string EmbedCommand_NoSubParagraphs {
+            get {
+                return ResourceManager.GetString("EmbedCommand_NoSubParagraphs", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Select Page.
         /// </summary>
         internal static string EmbedCommand_Select {
@@ -3841,6 +3850,15 @@ namespace River.OneMoreAddIn.Properties {
         internal static string EmbedDialog_styleLabel_Text {
             get {
                 return ResourceManager.GetString("EmbedDialog_styleLabel.Text", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Include only sub-paragraphs.
+        /// </summary>
+        internal static string EmbedDialog_subParagraphsCheck_Text {
+            get {
+                return ResourceManager.GetString("EmbedDialog_subParagraphsCheck.Text", resourceCulture);
             }
         }
         

@@ -159,6 +159,13 @@ namespace River.OneMoreAddIn.Commands
 				return;
 			}
 
+			// remap this source page's quick styles onto the destination page BEFORE
+			// extracting its fragments, so paragraph quickStyleIndex references point at
+			// the destination's own style list, and so the destination index stamped on
+			// rewritten titles is not itself remapped
+			var map = dest.MergeQuickStyles(source);
+			dest.ApplyStyleMapping(map, source.Root);
+
 			var breadcrumb = BuildBreadcrumb(one, context);
 			var fragments = new List<XElement>();
 
@@ -181,16 +188,10 @@ namespace River.OneMoreAddIn.Commands
 				return;
 			}
 
-			// remap this source page's quick styles onto the destination page BEFORE
-			// appending any of its fragments, so paragraph quickStyleIndex references
-			// point at the destination's own style list rather than the source's
-			var map = dest.MergeQuickStyles(source);
-
 			foreach (var fragment in fragments)
 			{
 				fragment.Attributes("objectID").Remove();
 				fragment.Descendants().Attributes("objectID").Remove();
-				dest.ApplyStyleMapping(map, fragment);
 			}
 
 			// visually separate each collated TOC, matching the single Horizontal Line

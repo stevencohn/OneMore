@@ -58,6 +58,9 @@ namespace River.OneMoreAddIn.Commands
 				SetNote(null, null);
 			}
 
+			// only a paragraph reference has sub-paragraphs that can be isolated
+			subParagraphsCheck.Enabled = bookmarkText != null;
+
 			if (NeedsLocalizing())
 			{
 				Text = Resx.EmbedDialog_Title;
@@ -75,6 +78,7 @@ namespace River.OneMoreAddIn.Commands
 					"styleLabel",
 					"styleBox",
 					"indentCheck",
+					"subParagraphsCheck",
 					"okButton=word_OK",
 					"cancelButton=word_Cancel"
 				});
@@ -112,6 +116,9 @@ namespace River.OneMoreAddIn.Commands
 
 
 		public EmbedStyle Style => (EmbedStyle)styleBox.SelectedIndex;
+
+
+		public bool SubParagraphsOnly => subParagraphsCheck.Enabled && subParagraphsCheck.Checked;
 
 
 		// At 96 DPI the fixed-size (non-AutoSize) value labels are scaled twice, leaving them
@@ -226,6 +233,7 @@ namespace River.OneMoreAddIn.Commands
 				bookmarkTextLabel.Text = FormatPreview(text);
 				bookmarkTextLabel.Visible = true;
 				useClipboardLink.Visible = false;
+				subParagraphsCheck.Enabled = true;
 
 				beginTagLabel.Visible = false;
 				beginTagBox.Visible = false;
@@ -240,6 +248,7 @@ namespace River.OneMoreAddIn.Commands
 				bookmarkLabel.Visible = false;
 				bookmarkTextLabel.Visible = false;
 				useClipboardLink.Visible = false;
+				subParagraphsCheck.Enabled = false;
 
 				beginTagLabel.Visible = true;
 				beginTagBox.Visible = true;
