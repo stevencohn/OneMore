@@ -110,6 +110,12 @@ arrival order via `CardModel.Ordinal`); it is applied once when a search complet
 spaces), `\*` all notebooks. It is parsed by `TitleQueryParser.ExtractNotebook`, stripped from the
 text that is matched, and dispatched in `SearchDialog.Search` (`SearchEngine.SearchNotebooks` for names).
 
+**Search history.** `findBox` is a combo box holding the last 8 search terms, newest first, saved
+as the `queries` element of the `SearchDialog` settings collection, separate from the histories of
+Search and Replace and Search Titles. `SaveState` records a term once a search starts with a valid
+pattern. Each entry also records Match case, Regex, TOC, OCR and Emoji, which `SelectedQuery`
+restores; scope, date filter and sort are left alone.
+
 ### `SearchServices`
 
 Handles the actual page copy/move operations triggered by `SearchCommand`:
