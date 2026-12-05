@@ -48,6 +48,7 @@ namespace River.OneMoreAddIn.Commands
 			this.styleLabel = new River.OneMoreAddIn.UI.MoreLabel();
 			this.styleBox = new River.OneMoreAddIn.UI.MoreComboBox();
 			this.indentCheck = new River.OneMoreAddIn.UI.MoreCheckBox();
+			this.subParagraphsCheck = new River.OneMoreAddIn.UI.MoreCheckBox();
 			this.okButton = new River.OneMoreAddIn.UI.MoreButton();
 			this.cancelButton = new River.OneMoreAddIn.UI.MoreButton();
 			this.noteLabel = new River.OneMoreAddIn.UI.MoreLabel();
@@ -206,7 +207,7 @@ namespace River.OneMoreAddIn.Commands
 			//
 			this.formatLabel.AutoSize = true;
 			this.formatLabel.ForeColor = System.Drawing.SystemColors.ControlText;
-			this.formatLabel.Location = new System.Drawing.Point(15, 256);
+			this.formatLabel.Location = new System.Drawing.Point(15, 290);
 			this.formatLabel.Name = "formatLabel";
 			this.formatLabel.Size = new System.Drawing.Size(60, 20);
 			this.formatLabel.TabIndex = 8;
@@ -219,7 +220,7 @@ namespace River.OneMoreAddIn.Commands
 			this.formattedRadio.Checked = true;
 			this.formattedRadio.Cursor = System.Windows.Forms.Cursors.Hand;
 			this.formattedRadio.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-			this.formattedRadio.Location = new System.Drawing.Point(130, 254);
+			this.formattedRadio.Location = new System.Drawing.Point(130, 288);
 			this.formattedRadio.Name = "formattedRadio";
 			this.formattedRadio.Size = new System.Drawing.Size(230, 25);
 			this.formattedRadio.TabIndex = 9;
@@ -232,7 +233,7 @@ namespace River.OneMoreAddIn.Commands
 			// 
 			this.plaintextRadio.Cursor = System.Windows.Forms.Cursors.Hand;
 			this.plaintextRadio.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-			this.plaintextRadio.Location = new System.Drawing.Point(130, 288);
+			this.plaintextRadio.Location = new System.Drawing.Point(130, 322);
 			this.plaintextRadio.Name = "plaintextRadio";
 			this.plaintextRadio.Size = new System.Drawing.Size(150, 25);
 			this.plaintextRadio.TabIndex = 10;
@@ -244,7 +245,7 @@ namespace River.OneMoreAddIn.Commands
 			// 
 			this.stylePanel.Controls.Add(this.styleLabel);
 			this.stylePanel.Controls.Add(this.styleBox);
-			this.stylePanel.Location = new System.Drawing.Point(156, 319);
+			this.stylePanel.Location = new System.Drawing.Point(156, 353);
 			this.stylePanel.Name = "stylePanel";
 			this.stylePanel.Size = new System.Drawing.Size(394, 38);
 			this.stylePanel.TabIndex = 11;
@@ -294,6 +295,21 @@ namespace River.OneMoreAddIn.Commands
 			this.indentCheck.ThemedFore = null;
 			this.indentCheck.UseVisualStyleBackColor = true;
 			// 
+			// subParagraphsCheck
+			// 
+			this.subParagraphsCheck.AutoSize = true;
+			this.subParagraphsCheck.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(231)))), ((int)(((byte)(231)))), ((int)(((byte)(231)))));
+			this.subParagraphsCheck.Cursor = System.Windows.Forms.Cursors.Hand;
+			this.subParagraphsCheck.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+			this.subParagraphsCheck.Location = new System.Drawing.Point(130, 240);
+			this.subParagraphsCheck.Name = "subParagraphsCheck";
+			this.subParagraphsCheck.StylizeImage = false;
+			this.subParagraphsCheck.TabIndex = 15;
+			this.subParagraphsCheck.Text = "Include only sub-paragraphs";
+			this.subParagraphsCheck.ThemedBack = null;
+			this.subParagraphsCheck.ThemedFore = null;
+			this.subParagraphsCheck.UseVisualStyleBackColor = true;
+			// 
 			// okButton
 			// 
 			this.okButton.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
@@ -301,12 +317,12 @@ namespace River.OneMoreAddIn.Commands
 			this.okButton.DialogResult = System.Windows.Forms.DialogResult.OK;
 			this.okButton.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
 			this.okButton.ImageOver = null;
-			this.okButton.Location = new System.Drawing.Point(411, 392);
+			this.okButton.Location = new System.Drawing.Point(411, 426);
 			this.okButton.Name = "okButton";
 			this.okButton.ShowBorder = true;
 			this.okButton.Size = new System.Drawing.Size(112, 35);
 			this.okButton.StylizeImage = false;
-			this.okButton.TabIndex = 15;
+			this.okButton.TabIndex = 16;
 			this.okButton.Text = "OK";
 			this.okButton.ThemedBack = null;
 			this.okButton.ThemedFore = null;
@@ -319,12 +335,12 @@ namespace River.OneMoreAddIn.Commands
 			this.cancelButton.DialogResult = System.Windows.Forms.DialogResult.Cancel;
 			this.cancelButton.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
 			this.cancelButton.ImageOver = null;
-			this.cancelButton.Location = new System.Drawing.Point(533, 392);
+			this.cancelButton.Location = new System.Drawing.Point(533, 426);
 			this.cancelButton.Name = "cancelButton";
 			this.cancelButton.ShowBorder = true;
 			this.cancelButton.Size = new System.Drawing.Size(112, 35);
 			this.cancelButton.StylizeImage = false;
-			this.cancelButton.TabIndex = 16;
+			this.cancelButton.TabIndex = 17;
 			this.cancelButton.Text = "Cancel";
 			this.cancelButton.ThemedBack = null;
 			this.cancelButton.ThemedFore = null;
@@ -337,7 +353,7 @@ namespace River.OneMoreAddIn.Commands
 			this.noteLabel.Location = new System.Drawing.Point(133, 162);
 			this.noteLabel.Name = "noteLabel";
 			this.noteLabel.Size = new System.Drawing.Size(512, 20);
-			this.noteLabel.TabIndex = 17;
+			this.noteLabel.TabIndex = 21;
 			this.noteLabel.Text = "Full page";
 			this.noteLabel.ThemedBack = null;
 			this.noteLabel.ThemedFore = null;
@@ -349,13 +365,14 @@ namespace River.OneMoreAddIn.Commands
 			this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
 			this.BackColor = System.Drawing.SystemColors.ControlLight;
 			this.CancelButton = this.cancelButton;
-			this.ClientSize = new System.Drawing.Size(660, 442);
+			this.ClientSize = new System.Drawing.Size(660, 476);
 			this.Controls.Add(this.noteLabel);
 			this.Controls.Add(this.useClipboardLink);
 			this.Controls.Add(this.bookmarkTextLabel);
 			this.Controls.Add(this.bookmarkLabel);
 			this.Controls.Add(this.cancelButton);
 			this.Controls.Add(this.okButton);
+			this.Controls.Add(this.subParagraphsCheck);
 			this.Controls.Add(this.indentCheck);
 			this.Controls.Add(this.stylePanel);
 			this.Controls.Add(this.plaintextRadio);
@@ -402,6 +419,7 @@ namespace River.OneMoreAddIn.Commands
 		private UI.MoreLabel styleLabel;
 		private UI.MoreComboBox styleBox;
 		private UI.MoreCheckBox indentCheck;
+		private UI.MoreCheckBox subParagraphsCheck;
 		private UI.MoreButton okButton;
 		private UI.MoreButton cancelButton;
 		private MoreLabel noteLabel;
