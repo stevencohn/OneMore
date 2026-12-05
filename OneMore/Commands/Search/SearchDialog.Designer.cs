@@ -38,7 +38,7 @@
 			this.moveButton = new River.OneMoreAddIn.UI.MoreButton();
 			this.copyButton = new River.OneMoreAddIn.UI.MoreButton();
 			this.findLabel = new River.OneMoreAddIn.UI.MoreLabel();
-			this.findBox = new River.OneMoreAddIn.UI.MoreTextBox();
+			this.findBox = new River.OneMoreAddIn.UI.MoreComboBox();
 			this.searchButton = new River.OneMoreAddIn.UI.MoreButton();
 			this.resultsView = new River.OneMoreAddIn.Commands.SearchResultsCardView();
 			this.morePanel1 = new River.OneMoreAddIn.UI.MorePanel();
@@ -182,15 +182,15 @@
 			// 
 			this.findBox.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-			this.findBox.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+			this.findBox.FormattingEnabled = true;
 			this.findBox.Location = new System.Drawing.Point(58, 9);
 			this.findBox.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
 			this.findBox.Name = "findBox";
-			this.findBox.ProcessEnterKey = false;
 			this.findBox.Size = new System.Drawing.Size(761, 26);
 			this.findBox.TabIndex = 1;
 			this.findBox.ThemedBack = null;
 			this.findBox.ThemedFore = null;
+			this.findBox.SelectedIndexChanged += new System.EventHandler(this.SelectedQuery);
 			this.findBox.TextChanged += new System.EventHandler(this.ChangedText);
 			this.findBox.KeyDown += new System.Windows.Forms.KeyEventHandler(this.SearchOnKeydown);
 			// 
@@ -690,7 +690,7 @@
 		private UI.MoreButton moveButton;
 		private UI.MoreButton copyButton;
 		private UI.MoreLabel findLabel;
-		private UI.MoreTextBox findBox;
+		private UI.MoreComboBox findBox;
 		private UI.MoreButton searchButton;
 		private SearchResultsCardView resultsView;
 		private UI.MorePanel morePanel1;

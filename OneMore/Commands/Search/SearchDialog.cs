@@ -12,6 +12,7 @@ namespace River.OneMoreAddIn.Commands
 	using System.Threading;
 	using System.Threading.Tasks;
 	using System.Windows.Forms;
+	using System.Xml.Linq;
 	using River.OneMoreAddIn.Settings;
 	using River.OneMoreAddIn.TextIndex;
 	using River.OneMoreAddIn.UI;
@@ -28,8 +29,11 @@ namespace River.OneMoreAddIn.Commands
 		}
 
 
+		private const int MaxQueries = 8;
+
 		private CancellationTokenSource source;
 		private SearchErrorControl errorControl;
+		private XElement queries;
 		private Regex lastFinder;
 
 		// pages visited by navigating to hits, traversed by the back/forward buttons
@@ -202,6 +206,34 @@ namespace River.OneMoreAddIn.Commands
 			{
 				scopeBox.SelectedIndex = index;
 			}
+
+			queries = settings.Get<XElement>("queries");
+			ShowQueries();
+		}
+
+
+		// fills the drop-down of the find box with the remembered searches, newest first
+		private void ShowQueries()
+		{
+			if (queries is null)
+			{
+				return;
+			}
+
+			// clearing the items of a combo box also clears its text, so put the text back; this
+			// happens as a search starts, so ChangedText must not re-enable the search button
+			findBox.TextChanged -= ChangedText;
+
+			var text = findBox.Text;
+			findBox.Items.Clear();
+			foreach (var query in queries.Elements())
+			{
+				findBox.Items.Add(query.Value);
+			}
+
+			findBox.Text = text;
+
+			findBox.TextChanged += ChangedText;
 		}
 
 
@@ -228,8 +260,67 @@ namespace River.OneMoreAddIn.Commands
 				settings.Add("scope", scope);
 			}
 
+			RememberQuery();
+			settings.Add("queries", queries);
+
 			provider.SetCollection(settings);
 			provider.Save();
+
+			ShowQueries();
+		}
+
+
+		// moves the current search term and its options to the top of the history
+		private void RememberQuery()
+		{
+			queries ??= new XElement("queries");
+
+			var text = findBox.Text;
+			queries.Elements().FirstOrDefault(e => e.Value == text)?.Remove();
+
+			while (queries.Elements().Count() >= MaxQueries)
+			{
+				queries.Elements().Last().Remove();
+			}
+
+			queries.AddFirst(new XElement("query",
+				new XAttribute("matchCase", matchBox.Checked),
+				new XAttribute("regex", regBox.Checked),
+				new XAttribute("toc", includeTocBox.Checked),
+				new XAttribute("ocr", ocrBox.Checked),
+				new XAttribute("emoji", emojiBox.Checked),
+				text));
+		}
+
+
+		// restores the options that were used with the search term picked from the history
+		private void SelectedQuery(object sender, EventArgs e)
+		{
+			if (queries is null || findBox.SelectedIndex < 0)
+			{
+				return;
+			}
+
+			var query = queries.Elements().ElementAtOrDefault(findBox.SelectedIndex);
+			if (query is null)
+			{
+				return;
+			}
+
+			foreach (var (box, name) in new (CheckBox, string)[]
+			{
+				(matchBox, "matchCase"),
+				(regBox, "regex"),
+				(includeTocBox, "toc"),
+				(ocrBox, "ocr"),
+				(emojiBox, "emoji")
+			})
+			{
+				if (bool.TryParse(query.Attribute(name)?.Value, out var check))
+				{
+					box.Checked = check;
+				}
+			}
 		}
 
 
@@ -411,6 +502,13 @@ namespace River.OneMoreAddIn.Commands
 		{
 			if (keyData == Keys.Escape)
 			{
+				// the first Escape only closes the history list
+				if (findBox.DroppedDown)
+				{
+					findBox.DroppedDown = false;
+					return true;
+				}
+
 				Nevermind(this, EventArgs.Empty);
 				return true;
 			}

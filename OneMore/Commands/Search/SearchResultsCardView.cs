@@ -766,8 +766,10 @@ namespace River.OneMoreAddIn.Commands
 			hasKeyboardFocus = true;
 
 			// Tabbing into an empty selection selects the first navigable item so the
-			// keyboard-selection indicator is visible as soon as focus arrives.
-			if (selectedCard < 0 && cards.Count > 0)
+			// keyboard-selection indicator is visible as soon as focus arrives. Not when focus
+			// arrives by mouse: selecting the first item scrolls back to the top between the
+			// button press and the click, so the click would land on a different item.
+			if (selectedCard < 0 && cards.Count > 0 && MouseButtons == MouseButtons.None)
 			{
 				SelectFirst();
 			}
