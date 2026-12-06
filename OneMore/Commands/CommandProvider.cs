@@ -68,7 +68,13 @@ namespace River.OneMoreAddIn
 				var nam = method.Name.Substring(0, method.Name.Length - 3);
 
 				// translate to display name
-				var name = Resources.ResourceManager.GetString($"rib{nam}Button_Label", AddIn.Culture);
+				// prefer the menu item label, e.g. "Resize and Adjust" over split-button "Images"
+				var name = Resources.ResourceManager.GetString($"rib{nam}MenuButton_Label", AddIn.Culture);
+				if (string.IsNullOrEmpty(name))
+				{
+					name = Resources.ResourceManager.GetString($"rib{nam}Button_Label", AddIn.Culture);
+				}
+
 				if (string.IsNullOrEmpty(name))
 				{
 					name = Resources.ResourceManager.GetString($"om{name}Button_Label", AddIn.Culture);
