@@ -1706,6 +1706,10 @@
     <value>源内容不再可用</value>
     <comment>message box</comment>
   </data>
+  <data name="EmbedCommand_NoSubParagraphs" xml:space="preserve">
+    <value>引用的段落没有子段落</value>
+    <comment>message box</comment>
+  </data>
   <data name="EmbedCommand_Select" xml:space="preserve">
     <value>选择页面</value>
     <comment>quickdialog title</comment>
@@ -1769,6 +1773,10 @@
   <data name="EmbedDialog_styleLabel.Text" xml:space="preserve">
     <value>文字样式：</value>
     <comment>label</comment>
+  </data>
+  <data name="EmbedDialog_subParagraphsCheck.Text" xml:space="preserve">
+    <value>仅包含子段落</value>
+    <comment>checkbox</comment>
   </data>
   <data name="EmbedDialog_Title" xml:space="preserve">
     <value>嵌入选项</value>

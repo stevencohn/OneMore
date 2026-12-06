@@ -1702,6 +1702,10 @@ Czcionka ostatniej kolumny</value>
     <value>Treść źródłowa nie jest już dostępna</value>
     <comment>message box</comment>
   </data>
+  <data name="EmbedCommand_NoSubParagraphs" xml:space="preserve">
+    <value>Wspomniany akapit nie zawiera podpunktów</value>
+    <comment>message box</comment>
+  </data>
   <data name="EmbedCommand_Select" xml:space="preserve">
     <value>Wybierz opcję Strona</value>
     <comment>quickdialog title</comment>
@@ -1765,6 +1769,10 @@ Cytat</value>
   <data name="EmbedDialog_styleLabel.Text" xml:space="preserve">
     <value>Styl tekstu:</value>
     <comment>label</comment>
+  </data>
+  <data name="EmbedDialog_subParagraphsCheck.Text" xml:space="preserve">
+    <value>Uwzględnij tylko akapity</value>
+    <comment>checkbox</comment>
   </data>
   <data name="EmbedDialog_Title" xml:space="preserve">
     <value>Opcje osadzania</value>

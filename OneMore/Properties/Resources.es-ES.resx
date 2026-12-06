@@ -1697,6 +1697,10 @@ Fuente de la última columna</value>
     <value>El contenido fuente ya no está disponible.</value>
     <comment>message box</comment>
   </data>
+  <data name="EmbedCommand_NoSubParagraphs" xml:space="preserve">
+    <value>El párrafo referenciado no tiene subpárrafos.</value>
+    <comment>message box</comment>
+  </data>
   <data name="EmbedCommand_Select" xml:space="preserve">
     <value>Seleccionar página</value>
     <comment>quickdialog title</comment>
@@ -1760,6 +1764,10 @@ Citación</value>
   <data name="EmbedDialog_styleLabel.Text" xml:space="preserve">
     <value>Estilo de texto:</value>
     <comment>label</comment>
+  </data>
+  <data name="EmbedDialog_subParagraphsCheck.Text" xml:space="preserve">
+    <value>Incluir sólo subpárrafos</value>
+    <comment>checkbox</comment>
   </data>
   <data name="EmbedDialog_Title" xml:space="preserve">
     <value>Opciones de inserción</value>

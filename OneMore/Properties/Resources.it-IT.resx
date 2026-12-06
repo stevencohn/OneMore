@@ -1703,6 +1703,10 @@ Carattere dell'ultima colonna</value>
     <value>Il contenuto originale non è più disponibile</value>
     <comment>message box</comment>
   </data>
+  <data name="EmbedCommand_NoSubParagraphs" xml:space="preserve">
+    <value>Il paragrafo di riferimento non ha sottoparagrafi</value>
+    <comment>message box</comment>
+  </data>
   <data name="EmbedCommand_Select" xml:space="preserve">
     <value>Seleziona Pagina</value>
     <comment>quickdialog title</comment>
@@ -1766,6 +1770,10 @@ Citazione</value>
   <data name="EmbedDialog_styleLabel.Text" xml:space="preserve">
     <value>Stile del testo:</value>
     <comment>label</comment>
+  </data>
+  <data name="EmbedDialog_subParagraphsCheck.Text" xml:space="preserve">
+    <value>Includere solo i sottoparagrafi</value>
+    <comment>checkbox</comment>
   </data>
   <data name="EmbedDialog_Title" xml:space="preserve">
     <value>Opzioni di incorporamento</value>
