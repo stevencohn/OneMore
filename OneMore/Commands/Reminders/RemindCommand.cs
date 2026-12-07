@@ -87,13 +87,18 @@ namespace River.OneMoreAddIn.Commands
 			page = await one.GetPage(pageId);
 			ns = page.Namespace;
 
-			var paragraph = page.Root.Descendants(ns + "OE")
-				.FirstOrDefault(e => e.Attribute("objectID").Value == objectId);
+			var paragraph = FindParagraph(one, objectId);
+			if (paragraph is null)
+			{
+				logger.WriteLine($"reminder paragraph {objectId} not found on page {pageId}");
+				ShowError(Resx.RemindCommand_noReminder);
+				return;
+			}
 
 			var reminder = await GetReminder(one, paragraph);
 			if (reminder is null)
 			{
-				// TODO: message?
+				ShowError(Resx.RemindCommand_noReminder);
 				return;
 			}
 
@@ -122,9 +127,35 @@ namespace River.OneMoreAddIn.Commands
 		}
 
 
+		private XElement FindParagraph(OneNote one, string objectId)
+		{
+			var paragraph = page.Root.Descendants(ns + "OE")
+				.FirstOrDefault(e => e.Attribute("objectID")?.Value == objectId);
+
+			if (paragraph is not null)
+			{
+				return paragraph;
+			}
+
+			// objectID is no longer valid; fall back to the reminder's stable anchor
+			var reminders = new ReminderSerializer().LoadReminders(page);
+			var reminder = reminders.Find(r => r.ObjectId == objectId);
+			if (reminder is null)
+			{
+				return null;
+			}
+
+			return new ReminderLocator(one, page, reminders).Locate(reminder);
+		}
+
+
 		private async Task<Reminder> GetReminder(OneNote one, XElement paragraph)
 		{
-			var objectID = paragraph.Attribute("objectID").Value;
+			var objectID = paragraph.Attribute("objectID")?.Value;
+			if (string.IsNullOrEmpty(objectID))
+			{
+				return null;
+			}
 
 			var reminders = new ReminderSerializer().LoadReminders(page);
 			var locator = new ReminderLocator(one, page, reminders);
@@ -143,13 +174,16 @@ namespace River.OneMoreAddIn.Commands
 					if (tag is not null)
 					{
 						// synchronize reminder with tag
-						if (tag.Attribute("completed").Value == "true" &&
+						if (tag.Attribute("completed")?.Value == "true" &&
 							reminder.Status != ReminderStatus.Completed)
 						{
 							reminder.Status = ReminderStatus.Completed;
 							reminder.Percent = 100;
-							reminder.Completed = DateTime
-								.Parse(tag.Attribute("completionDate").Value, AddIn.Locale);
+
+							var completionDate = tag.Attribute("completionDate")?.Value;
+							reminder.Completed = string.IsNullOrEmpty(completionDate)
+								? DateTime.UtcNow
+								: DateTime.Parse(completionDate, AddIn.Locale);
 						}
 
 						if (string.IsNullOrEmpty(reminder.ObjectUri))
