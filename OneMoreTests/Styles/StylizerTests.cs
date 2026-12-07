@@ -111,5 +111,25 @@ namespace River.OneMoreAddIn.Tests.Styles
 
 			Assert.AreEqual(MathML, cdata.Value);
 		}
+
+
+		// issue 2980: QuickPalette with no selection passed a null style to Stylizer
+
+		[TestMethod]
+		public void CollectFromSelection_NothingSelected_ReturnsNull()
+		{
+			XNamespace ns = "http://schemas.microsoft.com/office/onenote/2013/onenote";
+
+			var root = new XElement(ns + "Page",
+				new XAttribute(XNamespace.Xmlns + "one", ns.NamespaceName),
+				new XElement(ns + "Outline",
+					new XElement(ns + "OEChildren",
+						new XElement(ns + "OE",
+							new XElement(ns + "T", new XCData("plain"))))));
+
+			var analyzer = new StyleAnalyzer(root);
+
+			Assert.IsNull(analyzer.CollectFromSelection());
+		}
 	}
 }
