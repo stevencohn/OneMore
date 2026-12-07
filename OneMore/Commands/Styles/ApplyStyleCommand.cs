@@ -107,6 +107,13 @@ namespace River.OneMoreAddIn.Commands
 				}
 			}
 
+			if (actual is null)
+			{
+				// merging found nothing selected
+				logger.WriteLine("no selection; style not applied");
+				return;
+			}
+
 			stylizer = new Stylizer(actual);
 
 			bool success = actual.StyleType == StyleType.Character
