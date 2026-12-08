@@ -117,7 +117,7 @@ namespace River.OneMoreAddIn.Models
 		public IEnumerable<XElement> BodyOutlines => Root
 			.Elements(Namespace + "Outline")
 			.Where(e => !e.Elements(Namespace + "Meta")
-				.Any(m => m.Attribute("name").Value.Equals(MetaNames.TaggingBank)));
+				.Any(m => m.Attribute("name")?.Value.Equals(MetaNames.TaggingBank) == true));
 
 
 		public bool IsValid => Root is not null;

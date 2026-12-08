@@ -51,6 +51,7 @@ namespace River.OneMoreAddIn.Commands
 
 			var selected = page.BodyOutlines
 				.Where(e => e.Attribute("selected") is XAttribute a && (a.Value == "all" || a.Value == "partial"))
+				.Where(e => HasGeometry(e, ns))
 				.ToList();
 
 			if (selected.Count > 1)
@@ -84,11 +85,22 @@ namespace River.OneMoreAddIn.Commands
 		}
 
 
+		/// <summary>
+		/// Determines whether the outline has both Position and Size elements; OneNote
+		/// can return outlines missing one of them, which cannot be arranged.
+		/// </summary>
+		internal static bool HasGeometry(XElement outline, XNamespace ns)
+		{
+			return outline.Element(ns + "Position") is not null
+				&& outline.Element(ns + "Size") is not null;
+		}
+
+
 		private void FindTopMargin()
 		{
 			// consider tagging bank
 			var bank = page.Root.Elements(ns + "Outline").Elements(ns + "Meta")
-				.Where(e => e.Attribute("name").Value.Equals(MetaNames.TaggingBank))
+				.Where(e => e.Attribute("name")?.Value.Equals(MetaNames.TaggingBank) == true)
 				.Select(e => e.Parent)
 				.FirstOrDefault();
 
@@ -98,8 +110,10 @@ namespace River.OneMoreAddIn.Commands
 			}
 			else
 			{
-				bank.Element(ns + "Position").GetAttributeValue("y", out var y, 0.0);
-				bank.Element(ns + "Size").GetAttributeValue("height", out var h, 0.0);
+				var y = 0.0;
+				var h = 0.0;
+				bank.Element(ns + "Position")?.GetAttributeValue("y", out y, 0.0);
+				bank.Element(ns + "Size")?.GetAttributeValue("height", out h, 0.0);
 				topMargin = Math.Max(y + h + 10, TopMargin);
 			}
 		}
@@ -311,7 +325,20 @@ namespace River.OneMoreAddIn.Commands
 		// after Update for some reason.
 		private IEnumerable<XElement> CollectContainers(Page page, XNamespace ns)
 		{
-			var outlines = page.BodyOutlines.ToList();
+			var outlines = new List<XElement>();
+			foreach (var outline in page.BodyOutlines)
+			{
+				if (HasGeometry(outline, ns))
+				{
+					outlines.Add(outline);
+				}
+				else
+				{
+					logger.WriteLine(
+						$"skipping outline {outline.Attribute("objectID")?.Value} without Position or Size");
+				}
+			}
+
 			if (outlines.Count < 2)
 			{
 				// zero or one Outline; don't leave the page entirely empty
