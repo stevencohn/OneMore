@@ -241,7 +241,13 @@ namespace River.OneMoreAddIn.Commands
 		private bool ResizeOne(XElement element)
 		{
 			var wrapper = new OneImage(element);
-			using var image = wrapper.ReadImage();
+			using var image = wrapper.TryReadImage();
+			if (image is null)
+			{
+				logger.WriteLine("image data is missing or unreadable");
+				ShowError(Resx.AdjustImagesDialog_noImages);
+				return false;
+			}
 
 			if (presetOnly)
 			{
@@ -314,7 +320,12 @@ namespace River.OneMoreAddIn.Commands
 			foreach (var element in elements)
 			{
 				var wrapper = new OneImage(element);
-				using var image = wrapper.ReadImage();
+				using var image = wrapper.TryReadImage();
+				if (image is null)
+				{
+					logger.WriteLine("skipped image with missing or unreadable data");
+					continue;
+				}
 
 				var editor = dialog.GetImageEditor(image);
 				if (editor.IsReady || (editor.AutoSize && wrapper.IsSetByUser))
