@@ -72,6 +72,13 @@ namespace River.OneMoreAddIn.Commands
 
 				await using (var one = new OneNote(out var page, out _))
 				{
+					// page is null when there is no current page, e.g. an empty section
+					if (page is null)
+					{
+						logger.WriteLine("CompleteHashtagCommand.Execute: no current page");
+						return;
+					}
+
 					var raw = new PageEditor(page) { WordChars = "-" }.GetSelectedText();
 					word = raw.Trim().TrimStart('#');
 					windowHandle = one.WindowHandle;
@@ -173,6 +180,12 @@ namespace River.OneMoreAddIn.Commands
 		private async Task ApplyTag(string tag)
 		{
 			await using var one = new OneNote(out var page, out var ns);
+
+			if (page is null)
+			{
+				logger.WriteLine("CompleteHashtagCommand.ApplyTag: no current page");
+				return;
+			}
 
 			if (!ReplaceCaretWord(page, ns, tag))
 			{
