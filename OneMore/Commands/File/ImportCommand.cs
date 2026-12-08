@@ -37,6 +37,9 @@ namespace River.OneMoreAddIn.Commands
 		private const uint DefaultWidth = 600;
 		private const int MaxTimeout = 15;
 
+		// seconds allowed per PDF file; rasterizing pages is slow for large documents
+		private const int PdfTimeout = 60;
+
 		private ProgressDialog progress;
 
 
@@ -446,12 +449,12 @@ namespace River.OneMoreAddIn.Commands
 		private void ImportPdf(string filepath, bool append)
 		{
 			string[] files;
-			int timeout = MaxTimeout;
+			int timeout = PdfTimeout;
 
 			if (PathHelper.HasWildFileName(filepath))
 			{
 				files = Directory.GetFiles(Path.GetDirectoryName(filepath), Path.GetFileName(filepath));
-				timeout = 10 + (files.Length * 4);
+				timeout = 10 + (files.Length * PdfTimeout);
 			}
 			else
 			{
@@ -544,6 +547,7 @@ namespace River.OneMoreAddIn.Commands
 
 			if (token.IsCancellationRequested)
 			{
+				logger.WriteLine($"import cancelled before rasterizing; deleting page for {filepath}");
 				await using var one = new OneNote();
 				one.DeleteHierarchy(page.PageId);
 				return false;
@@ -553,8 +557,9 @@ namespace River.OneMoreAddIn.Commands
 			{
 				for (int i = 0; i < doc.PageCount; i++)
 				{
+					// do not Increment here; the progress bar is the timeout clock and
+					// advancing it per page would trigger a premature timeout
 					progress?.SetMessage($"Rasterizing image {i} of {doc.PageCount}");
-					progress?.Increment();
 
 					//logger.WriteLine($"rasterizing page {i}");
 					var pdfpage = doc.GetPage((uint)i);
@@ -588,6 +593,7 @@ namespace River.OneMoreAddIn.Commands
 
 			if (token.IsCancellationRequested)
 			{
+				logger.WriteLine($"import cancelled after rasterizing; deleting page for {filepath}");
 				await using var one = new OneNote();
 				one.DeleteHierarchy(page.PageId);
 				return false;
