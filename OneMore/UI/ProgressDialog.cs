@@ -40,6 +40,7 @@ namespace River.OneMoreAddIn.UI
 
 		private CancellationTokenSource source;
 		private bool positioned;
+		private Thread pendingThread;
 
 		// Func<p1, p2, Task> is the async equivalent of Action<p1, p2>
 		private readonly Func<ProgressDialog, CancellationToken, Task> execute;
@@ -167,7 +168,12 @@ namespace River.OneMoreAddIn.UI
 
 				thread.SetApartmentState(ApartmentState.STA);
 				thread.IsBackground = true;
-				thread.Start();
+
+				// don't start the thread until OnShown; the action calls SetMessage and
+				// Close which must not touch the form before its handle is created on
+				// this UI thread, otherwise handle creation races and Dispose can throw
+				// "Dispose() cannot be called while doing CreateHandle()"
+				pendingThread = thread;
 
 				var result = ShowDialog();
 
@@ -175,8 +181,14 @@ namespace River.OneMoreAddIn.UI
 				{
 					logger.WriteLine("clicked cancel");
 					source.Cancel();
-					thread.Abort();
+
+					if (thread.IsAlive)
+					{
+						thread.Abort();
+					}
 				}
+
+				pendingThread = null;
 
 				return result;
 			}
@@ -278,6 +290,14 @@ namespace River.OneMoreAddIn.UI
 		{
 			base.OnShown(e);
 
+			// the handle now exists on this thread so it is safe to start the timed action
+			var thread = pendingThread;
+			if (thread is not null)
+			{
+				pendingThread = null;
+				thread.Start();
+			}
+
 			if (execute != null)
 			{
 				await Task.Factory.StartNew(async () =>
@@ -336,6 +356,7 @@ namespace River.OneMoreAddIn.UI
 			if (progressBar.Value >= progressBar.Maximum)
 			{
 				timer.Stop();
+				logger.WriteLine($"progress timed out after {progressBar.Maximum} seconds");
 				source.Cancel();
 				DialogResult = DialogResult.Abort;
 			}
@@ -363,10 +384,44 @@ namespace River.OneMoreAddIn.UI
 		/// </summary>
 		public void Increment()
 		{
+			if (Marshaled(Increment))
+			{
+				return;
+			}
+
 			if (progressBar.Value < progressBar.Maximum)
 			{
 				progressBar.Value++;
 			}
+		}
+
+
+		// when called from a non-UI thread, defers the action to the UI thread if the
+		// handle exists, otherwise drops it; never touches the form off-thread
+		private bool Marshaled(Action action)
+		{
+			if (!InvokeRequired)
+			{
+				return false;
+			}
+
+			if (IsHandleCreated && !IsDisposed)
+			{
+				try
+				{
+					BeginInvoke(action);
+				}
+				catch (ObjectDisposedException)
+				{
+					// closing/closed
+				}
+				catch (InvalidOperationException)
+				{
+					// handle no longer valid
+				}
+			}
+
+			return true;
 		}
 
 
@@ -385,6 +440,11 @@ namespace River.OneMoreAddIn.UI
 		/// </summary>
 		public void SetMessage(string value)
 		{
+			if (Marshaled(() => SetMessage(value)))
+			{
+				return;
+			}
+
 			messageLabel.Text = value;
 			messageLabel.Refresh();
 		}
@@ -395,6 +455,11 @@ namespace River.OneMoreAddIn.UI
 		/// </summary>
 		public void SetHint(string value)
 		{
+			if (Marshaled(() => SetHint(value)))
+			{
+				return;
+			}
+
 			hintLabel.Text = value;
 			hintLabel.Left = messageLabel.Left;
 			hintLabel.Top = cancelButton.Top + ((cancelButton.Height - hintLabel.Height) / 2);
