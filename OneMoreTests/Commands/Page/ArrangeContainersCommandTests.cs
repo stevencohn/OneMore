@@ -40,5 +40,28 @@ namespace River.OneMoreAddIn.Tests.Commands.Page
 			Assert.IsFalse(ArrangeContainersCommand.HasGeometry(noSize, Ns));
 			Assert.IsFalse(ArrangeContainersCommand.HasGeometry(noPosition, Ns));
 		}
+
+
+		// ERR-231: ResizeContainerToPresetWidth must skip selected outlines without Size
+		[TestMethod]
+		public void SelectContainersSkipsOutlinesWithoutSize()
+		{
+			var withSize = new XElement(Ns + "Outline",
+				new XAttribute("selected", "all"),
+				new XElement(Ns + "Size", new XAttribute("width", "3"), new XAttribute("height", "4")));
+
+			var noSize = new XElement(Ns + "Outline",
+				new XAttribute("selected", "partial"),
+				new XElement(Ns + "Position", new XAttribute("x", "1"), new XAttribute("y", "2")));
+
+			var unselected = new XElement(Ns + "Outline",
+				new XElement(Ns + "Size", new XAttribute("width", "3"), new XAttribute("height", "4")));
+
+			var result = ResizeContainerToPresetWidthCommand.SelectContainers(
+				new[] { withSize, noSize, unselected }, Ns);
+
+			Assert.AreEqual(1, result.Count);
+			Assert.AreSame(withSize, result[0]);
+		}
 	}
 }
