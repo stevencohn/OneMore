@@ -60,12 +60,23 @@ namespace River.OneMoreAddIn.Commands
 		private async Task CropImage(OneNote one, XElement element)
 		{
 			var data = element.Element(ns + "Data");
+			var size = element.Element(ns + "Size");
+			if (string.IsNullOrEmpty(data?.Value) || size is null)
+			{
+				// selected image has no embedded bytes or size; cannot be cropped
+				logger.WriteLine(
+					$"cannot crop image, data:{data is not null} size:{size is not null} " +
+					$"attributes:[{string.Join(" ", element.Attributes())}]");
+
+				ShowError(Resx.CropImage_oneImage);
+				return;
+			}
+
 			var binhex = Convert.FromBase64String(data.Value);
 
 			using var stream = new MemoryStream(binhex, 0, binhex.Length);
 			using var image = Image.FromStream(stream);
 
-			var size = element.Element(ns + "Size");
 			size.GetAttributeValue("width", out float width, image.Width);
 			size.GetAttributeValue("height", out float height, image.Height);
 
