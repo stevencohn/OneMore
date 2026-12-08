@@ -5,7 +5,7 @@
 namespace River.OneMoreAddIn.Commands
 {
 	using River.OneMoreAddIn.Settings;
-	using System.Linq;
+	using System.Collections.Generic;
 	using System.Threading.Tasks;
 	using System.Xml.Linq;
 	using Resx = Properties.Resources;
@@ -25,13 +25,9 @@ namespace River.OneMoreAddIn.Commands
 
 			await using var one = new OneNote(out var page, out var ns);
 
-			var containers = page.BodyOutlines
-				.Where(e => 
-					e.Attribute("selected") is XAttribute a && 
-					(a.Value == "all" || a.Value == "partial"))
-				.ToList();
+			var containers = SelectContainers(page.BodyOutlines, ns);
 
-			if (!containers.Any())
+			if (containers.Count == 0)
 			{
 				ShowInfo(Resx.ArrangeContainersCommand_noContainers);
 				return;
@@ -63,6 +59,35 @@ namespace River.OneMoreAddIn.Commands
 			}
 
 			await one.Update(page);
+		}
+
+
+		/// <summary>
+		/// Selects the selected outlines that can be resized. OneNote can return outlines
+		/// without a Size element; those are logged and skipped.
+		/// </summary>
+		internal static List<XElement> SelectContainers(IEnumerable<XElement> outlines, XNamespace ns)
+		{
+			var containers = new List<XElement>();
+			foreach (var outline in outlines)
+			{
+				if (outline.Attribute("selected") is not XAttribute a ||
+					(a.Value != "all" && a.Value != "partial"))
+				{
+					continue;
+				}
+
+				if (outline.Element(ns + "Size") is null)
+				{
+					Logger.Current.WriteLine(
+						$"skipping outline {outline.Attribute("objectID")?.Value} without Size");
+					continue;
+				}
+
+				containers.Add(outline);
+			}
+
+			return containers;
 		}
 	}
 }
