@@ -142,6 +142,30 @@ namespace River.OneMoreAddIn.Models
 		}
 
 
+		/// <summary>
+		/// Reads the image like ReadImage but returns null instead of throwing when the
+		/// data is missing or cannot be decoded, e.g. an unsupported format or a placeholder.
+		/// </summary>
+		/// <returns>An Image or null</returns>
+		public Image TryReadImage()
+		{
+			var value = root.Element(ns + "Data")?.Value;
+			if (string.IsNullOrWhiteSpace(value))
+			{
+				return null;
+			}
+
+			try
+			{
+				return ReadImage();
+			}
+			catch (Exception exc) when (exc is ArgumentException || exc is FormatException)
+			{
+				return null;
+			}
+		}
+
+
 		public void WriteImage(Image image)
 		{
 			var bytes = (byte[])new ImageConverter().ConvertTo(image, typeof(byte[]));
