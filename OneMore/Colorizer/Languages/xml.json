@@ -18,7 +18,7 @@
       ]
     },
     {
-      "pattern": "^([^\\r\\n]*--[ \\r\\n\\t]*\\>)",
+      "pattern": "^((?:(?!<!--)[^\\r\\n])*?--[ \\r\\n\\t]*\\>)",
       "scope": "",
       "captures": [
         "HtmlComment"
