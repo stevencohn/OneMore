@@ -173,6 +173,7 @@ namespace River.OneMoreAddIn.Commands
 			var outputLines = new List<string>();
 			var syntheticIndexes = new HashSet<int>();
 			var inBlock = false;
+			var inList = false;
 
 			foreach (var line in lines)
 			{
@@ -182,21 +183,28 @@ namespace River.OneMoreAddIn.Commands
 				var isFootnoteDefinition = FootnoteDefinitionPattern.IsMatch(line);
 				var isBlank = line.Length == 0;
 
+				// an indented line directly following a list item is a continuation of
+				// that item's paragraph, not a lazy continuation to be isolated
+				var isListContinuation = inList && !isBlank && !isListItem && IsIndented(line);
+
 				if (inBlock && !isBlank && !isListItem && !isTableRow &&
-					!isBlockquote && !isFootnoteDefinition)
+					!isBlockquote && !isFootnoteDefinition && !isListContinuation)
 				{
 					syntheticIndexes.Add(outputLines.Count);
 					outputLines.Add(string.Empty);
 					inBlock = false;
+					inList = false;
 				}
 				else if (isBlank)
 				{
 					inBlock = false;
+					inList = false;
 				}
 
 				if (isListItem || isTableRow || isBlockquote || isFootnoteDefinition)
 				{
 					inBlock = true;
+					inList = isListItem;
 				}
 
 				outputLines.Add(line);
@@ -216,6 +224,12 @@ namespace River.OneMoreAddIn.Commands
 			}
 
 			return string.Join("\n", outputLines);
+		}
+
+
+		private static bool IsIndented(string line)
+		{
+			return line.Length > 0 && (line[0] == ' ' || line[0] == '\t');
 		}
 	}
 }
