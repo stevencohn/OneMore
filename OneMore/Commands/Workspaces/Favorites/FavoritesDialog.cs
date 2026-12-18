@@ -28,6 +28,7 @@ namespace River.OneMoreAddIn.Commands.Favorites
 
 
 		private const int FavoriteIndent = 20;
+		private const int WindowLookupTimeout = 4000;
 
 		private readonly IRibbonUI ribbon;
 		private FavoritesCollection collection;
@@ -124,16 +125,38 @@ namespace River.OneMoreAddIn.Commands.Favorites
 				return;
 			}
 
-			var favorites = collection.Folders.SelectMany(f => f.Items).Concat(collection.Items);
-			await OpenFavoriteWindows.Find(favorites, (found, current) =>
+			var favorites = collection.Folders.SelectMany(f => f.Items).Concat(collection.Items)
+				.ToList();
+
+			// The lookup makes COM calls into OneNote that can block indefinitely if OneNote is
+			// hung. Run it on a worker thread so the dialog stays responsive, and stop waiting
+			// after a while; highlighting is a courtesy and a late answer is still applied.
+			void Apply(Dictionary<int, IntPtr> found, IntPtr current)
 			{
-				if (!IsDisposed)
+				if (IsDisposed || !IsHandleCreated)
 				{
-					openWindows = found;
-					currentWindow = current;
-					listView.Invalidate();
+					return;
 				}
-			});
+
+				BeginInvoke(new Action(() =>
+				{
+					if (!IsDisposed)
+					{
+						openWindows = found;
+						currentWindow = current;
+						listView.Invalidate();
+					}
+				}));
+			}
+
+			var lookup = Task.Run(() => OpenFavoriteWindows.Find(favorites, Apply));
+
+			var finished = await Task.WhenAny(lookup, Task.Delay(WindowLookupTimeout));
+			if (finished != lookup)
+			{
+				Logger.Current.WriteLine(
+					$"favorites: OneNote did not report its windows within {WindowLookupTimeout}ms");
+			}
 		}
 
 
