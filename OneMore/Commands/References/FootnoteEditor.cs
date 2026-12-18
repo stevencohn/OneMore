@@ -34,14 +34,10 @@ namespace River.OneMoreAddIn
 		private XElement divider;
 
 
-		/// <summary>
-		/// Initialize a new instance of the editor with the given manager
-		/// </summary>
-		/// <param name="one">The OneNote application manager (abstraction)</param>
-		public FootnoteEditor(OneNote one)
+		private FootnoteEditor(OneNote one, Page page)
 		{
 			this.one = one;
-			page = Task.Run(async () => { return await one.GetPage(); }).Result;
+			this.page = page;
 
 			if (page is not null)
 			{
@@ -49,6 +45,18 @@ namespace River.OneMoreAddIn
 				PageNamespace.Set(ns);
 				dark = page.GetPageColor(out _, out _).GetBrightness() < 0.5;
 			}
+		}
+
+
+		/// <summary>
+		/// Creates a new instance of the editor with the given manager. The current page is read
+		/// on a worker thread so the caller is not blocked if OneNote is slow to respond.
+		/// </summary>
+		/// <param name="one">The OneNote application manager (abstraction)</param>
+		public static async Task<FootnoteEditor> Create(OneNote one)
+		{
+			var page = await Task.Run(() => one.GetPage());
+			return new FootnoteEditor(one, page);
 		}
 
 
@@ -148,7 +156,9 @@ namespace River.OneMoreAddIn
 				return false;
 			}
 
-			var container = outline.Elements(ns + "OEChildren").FirstOrDefault();
+			// an outline can have several sibling OEChildren; the footer belongs at the very
+			// bottom, so use the last one rather than the first
+			var container = outline.Elements(ns + "OEChildren").LastOrDefault();
 			if (container is null)
 			{
 				logger.WriteLine($"could not add footnote footer; no outline container");

@@ -39,16 +39,6 @@ namespace River.OneMoreAddIn.Commands
 					"cancelButton=word_Cancel"
 				});
 			}
-
-			Task.Run(async () =>
-			{
-				await using var one = new OneNote(out var page, out _);
-				if (page == null)
-				{
-					newChildButton.Enabled = false;
-					appendButton.Enabled = false;
-				}
-			}).Wait();
 		}
 
 
@@ -75,6 +65,34 @@ namespace River.OneMoreAddIn.Commands
 			if (Uri.IsWellFormedUriString(text, UriKind.Absolute))
 			{
 				addressBox.Text = text;
+			}
+
+			await DisableTargetsWithoutPage();
+		}
+
+
+		// Reading the current page calls into OneNote, which can block if OneNote is hung, so
+		// do it on a worker thread rather than in the constructor on the UI thread.
+		private async Task DisableTargetsWithoutPage()
+		{
+			try
+			{
+				var hasPage = await Task.Run(async () =>
+				{
+					await using var one = new OneNote(out var page, out _);
+					return page is not null;
+				});
+
+				if (!hasPage && !IsDisposed)
+				{
+					newChildButton.Enabled = false;
+					appendButton.Enabled = false;
+				}
+			}
+			catch (Exception exc)
+			{
+				// this is a courtesy and must never stop the dialog from opening
+				Logger.Current.WriteLine("could not determine whether a page is open", exc);
 			}
 		}
 

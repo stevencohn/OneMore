@@ -8,13 +8,14 @@ namespace River.OneMoreAddIn.Commands
 {
 	using System;
 	using System.Threading;
+	using System.Threading.Tasks;
 	using System.Windows.Forms;
 	using Resx = Properties.Resources;
 
 
 	internal partial class OpenFolderDialog : UI.MoreForm
 	{
-		private readonly string backupFolder;
+		private string backupFolder;
 
 
 		public OpenFolderDialog()
@@ -34,10 +35,35 @@ namespace River.OneMoreAddIn.Commands
 				});
 			}
 
-			using var one = new OneNote();
-			(backupFolder, _, _) = one.GetFolders();
-
 			pathBox.Text = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
+		}
+
+
+		protected override async void OnLoad(EventArgs e)
+		{
+			base.OnLoad(e);
+
+			// asking OneNote for its backup folder can block if OneNote is hung, so do it on a
+			// worker thread rather than in the constructor on the UI thread
+			try
+			{
+				backupFolder = await Task.Run(() =>
+				{
+					using var one = new OneNote();
+					var (backup, _, _) = one.GetFolders();
+					return backup;
+				});
+
+				if (!IsDisposed)
+				{
+					// the path may be in the backup folder, which is now known
+					ChangePath(this, EventArgs.Empty);
+				}
+			}
+			catch (Exception exc)
+			{
+				Logger.Current.WriteLine("could not determine the OneNote backup folder", exc);
+			}
 		}
 
 
