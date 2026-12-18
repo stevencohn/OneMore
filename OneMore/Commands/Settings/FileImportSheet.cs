@@ -49,9 +49,30 @@ namespace River.OneMoreAddIn.Settings
 			folderBox.Text = settings.Get<string>("quickImportFolder");
 
 			sectionID = settings.Get<string>("quickImportSectionID");
+		}
+
+
+		protected override async void OnLoad(EventArgs e)
+		{
+			base.OnLoad(e);
+
+			// resolving the name calls into OneNote, which can block if OneNote is hung, so do it
+			// on a worker thread rather than in the constructor on the UI thread
 			if (!string.IsNullOrWhiteSpace(sectionID))
 			{
-				Task.Run(async () => { await SetLinkName(sectionID); }).Wait();
+				try
+				{
+					var id = sectionID;
+					var name = await Task.Run(() => ReadLinkName(id));
+					if (name is not null && !IsDisposed)
+					{
+						sectionLink.Text = name;
+					}
+				}
+				catch (Exception exc)
+				{
+					logger.WriteLine("could not read the quick-import target section", exc);
+				}
 			}
 		}
 
@@ -119,6 +140,17 @@ namespace River.OneMoreAddIn.Settings
 
 		private async Task SetLinkName(string nodeID)
 		{
+			var name = await ReadLinkName(nodeID);
+			if (name is not null)
+			{
+				sectionLink.Text = name;
+			}
+		}
+
+
+		// gets the display path of the section, or null if it cannot be found
+		private async Task<string> ReadLinkName(string nodeID)
+		{
 			await using var one = new OneNote();
 
 			try
@@ -126,13 +158,15 @@ namespace River.OneMoreAddIn.Settings
 				var info = await one.GetSectionInfo(nodeID);
 				if (info != null)
 				{
-					sectionLink.Text = info.Path.Substring(1).Replace("/", $" {RightArrow} ");
+					return info.Path.Substring(1).Replace("/", $" {RightArrow} ");
 				}
 			}
 			catch (COMException exc) when ((uint)exc.ErrorCode == ErrorCodes.hrObjectMissing)
 			{
 				logger.WriteLine("could not find expected quick-import target section");
 			}
+
+			return null;
 		}
 
 

@@ -22,7 +22,7 @@ namespace River.OneMoreAddIn.Commands
 		public override async Task Execute(params object[] args)
 		{
 			await using var one = new OneNote();
-			var editor = new FootnoteEditor(one);
+			var editor = await FootnoteEditor.Create(one);
 			if (editor.ValidContext())
 			{
 				await editor.RemoveFootnote();

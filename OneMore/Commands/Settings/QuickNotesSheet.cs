@@ -60,19 +60,9 @@ namespace River.OneMoreAddIn.Settings
 
 			notebookID = settings.Get<string>("notebookID");
 
-			if (!string.IsNullOrWhiteSpace(notebookID))
-			{
-				Task.Run(async () => { await SetLinkName(notebookLink, notebookID); }).Wait();
-			}
-
 			groupingBox.SelectedIndex = settings.Get("grouping", 0);
 
 			sectionID = settings.Get<string>("sectionID");
-
-			if (!string.IsNullOrWhiteSpace(sectionID))
-			{
-				Task.Run(async () => { await SetLinkName(sectionLink, sectionID); }).Wait();
-			}
 
 			titleBox.Checked = settings.Get("titled", false);
 			stampBox.Checked = settings.Get("stamped", false);
@@ -82,18 +72,62 @@ namespace River.OneMoreAddIn.Settings
 		}
 
 
+		protected override async void OnLoad(System.EventArgs e)
+		{
+			base.OnLoad(e);
+
+			// resolving the names calls into OneNote, which can block if OneNote is hung, so do it
+			// on a worker thread rather than in the constructor on the UI thread
+			await LoadLinkName(notebookLink, notebookID);
+			await LoadLinkName(sectionLink, sectionID);
+		}
+
+
+		private async Task LoadLinkName(LinkLabel link, string nodeID)
+		{
+			if (string.IsNullOrWhiteSpace(nodeID))
+			{
+				return;
+			}
+
+			try
+			{
+				var name = await Task.Run(() => ReadLinkName(link == notebookLink, nodeID));
+				if (name is not null && !IsDisposed)
+				{
+					link.Text = name;
+				}
+			}
+			catch (System.Exception exc)
+			{
+				logger.WriteLine("could not read the quicknotes target", exc);
+			}
+		}
+
+
 		private async Task SetLinkName(LinkLabel link, string nodeID)
+		{
+			var name = await ReadLinkName(link == notebookLink, nodeID);
+			if (name is not null)
+			{
+				link.Text = name;
+			}
+		}
+
+
+		// gets the display name of the notebook or section, or null if it cannot be found
+		private async Task<string> ReadLinkName(bool isNotebook, string nodeID)
 		{
 			await using var one = new OneNote();
 
 			try
 			{
-				if (link == notebookLink)
+				if (isNotebook)
 				{
 					var node = one.GetHierarchyNode(nodeID);
 					if (node != null)
 					{
-						link.Text = node.Name;
+						return node.Name;
 					}
 				}
 				else
@@ -101,7 +135,7 @@ namespace River.OneMoreAddIn.Settings
 					var info = await one.GetSectionInfo(nodeID);
 					if (info != null)
 					{
-						link.Text = info.Path.Substring(1).Replace("/", $" {RightArrow} ");
+						return info.Path.Substring(1).Replace("/", $" {RightArrow} ");
 					}
 				}
 			}
@@ -109,6 +143,8 @@ namespace River.OneMoreAddIn.Settings
 			{
 				logger.WriteLine("could not find expected quicknotes target");
 			}
+
+			return null;
 		}
 
 

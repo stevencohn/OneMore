@@ -55,7 +55,14 @@ namespace River.OneMoreAddIn.Commands
 		private int pageScopeIndex;
 
 
-		public SearchDialog(bool hasPageGroup)
+		/// <summary>
+		/// Initialize a new dialog. The dialog makes no calls into OneNote itself so that it
+		/// cannot block on a hung OneNote; the caller supplies what it needs to know.
+		/// </summary>
+		/// <param name="hasPageGroup">True if the current page has subpages or is a subpage</param>
+		/// <param name="hasSectionGroup">True if the current section is in a section group</param>
+		/// <param name="homePageId">The ID of the current page, the start of the history</param>
+		public SearchDialog(bool hasPageGroup, bool hasSectionGroup, string homePageId)
 		{
 			InitializeComponent();
 
@@ -119,12 +126,7 @@ namespace River.OneMoreAddIn.Commands
 			tooltip.SetToolTip(emojiBox, $"{Resx.SearchDialog_emojiBox_Text} (Ctrl+E)");
 			tooltip.SetToolTip(sortBox, $"{Resx.SearchDialog_sortBox_Text} (Ctrl+M)");
 
-			bool hasSectionGroup;
-			using (var one = new OneNote())
-			{
-				hasSectionGroup = !string.IsNullOrEmpty(one.CurrentSectionGroupId);
-				homePageId = one.CurrentPageId;
-			}
+			this.homePageId = homePageId;
 
 			// remove the higher index first so the lower index remains valid
 			if (!hasPageGroup)

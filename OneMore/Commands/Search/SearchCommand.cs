@@ -77,16 +77,23 @@ namespace River.OneMoreAddIn.Commands
 				// immediately — disposing it right here would close it before the user ever
 				// sees it.
 				// the Page Group scope is only offered if the current page has subpages or is one
+				// the dialog reads nothing from OneNote itself; everything it needs is read here
+				// so the dialog's constructor can never block on a hung OneNote
 				bool hasPageGroup;
+				bool hasSectionGroup;
+				string homePageId;
 				await using (var one = new OneNote())
 				{
 					var section = await one.GetSection();
 					hasPageGroup = section is not null &&
 						SearchEngine.GetPageGroup(
 							section, one.GetNamespace(section), one.CurrentPageId) is not null;
+
+					hasSectionGroup = !string.IsNullOrEmpty(one.CurrentSectionGroupId);
+					homePageId = one.CurrentPageId;
 				}
 
-				dialog = new SearchDialog(hasPageGroup);
+				dialog = new SearchDialog(hasPageGroup, hasSectionGroup, homePageId);
 				dialog.RunModeless(async (sender, e) =>
 				{
 					try
