@@ -28,8 +28,6 @@ namespace River.OneMoreAddIn.Commands
 	internal class RecolorInkCommand : Command
     {
 		private Page page;
-		private XNamespace ns;
-		private System.Windows.Media.Color badColor;
 
 
 		public RecolorInkCommand()
@@ -39,7 +37,7 @@ namespace River.OneMoreAddIn.Commands
 
         public override async Task Execute(params object[] args)
         {
-			await using var one = new OneNote(out page, out ns, OneNote.PageDetail.All);
+			await using var one = new OneNote(out page, out var ns, OneNote.PageDetail.All);
 
 			var ink = page.Root.Descendants(ns + "InkDrawing")
                 .FirstOrDefault(e => e.Attributes("selected").Any(a => a.Value == "all"));
@@ -59,7 +57,7 @@ namespace River.OneMoreAddIn.Commands
 				return;
             }
 
-			badColor = strokes[0].DrawingAttributes.Color;
+			var badColor = strokes[0].DrawingAttributes.Color;
 
 			var color = GetNewColor(Color.FromArgb(badColor.A, badColor.R, badColor.G, badColor.B));
 			if (color == Color.Empty)
@@ -68,10 +66,10 @@ namespace River.OneMoreAddIn.Commands
 				return;
 			}
 
-			var count = Recolor(color);
+			var count = Recolor(page, badColor, color);
 			if (count > 0)
 			{
-				logger.WriteLine($"recoloring {count} ink strokes");
+				logger.WriteLine($"recoloring ink strokes in {count} drawings");
 				await one.Update(page);
 			}
 		}
@@ -110,16 +108,19 @@ namespace River.OneMoreAddIn.Commands
 		}
 
 
-		private int Recolor(Color color)
+		internal static int Recolor(
+			Page page, System.Windows.Media.Color badColor, Color color)
 		{
 			var goodColor = new System.Windows.Media.Color
 			{
-				A = color.A,
+				// the picker is always opaque; highlighter strokes are not
+				A = badColor.A,
 				R = color.R,
 				G = color.G,
 				B = color.B
 			};
 
+			var ns = page.Namespace;
 			var count = 0;
 
 			var drawings = page.Root.Descendants(ns + "InkDrawing");
@@ -165,11 +166,38 @@ namespace River.OneMoreAddIn.Commands
 
 		private static string SerializeToBase64(StrokeCollection strokes)
 		{
+			KeepDefaultPenSize(strokes);
+
 			// save as ISF (Ink Serialized Format) 
 			using var ms = new MemoryStream();
             strokes.Save(ms);
             var bytes = ms.ToArray();
             return Convert.ToBase64String(bytes);
         }
+
+
+		// The WPF serializer omits a pen width or height equal to the ISF default of
+		// 25 HIMETRIC (0.25mm), but OneNote draws such a stroke as a hairline. Nudging
+		// the value gets it written, and it still rounds to 25 in the saved ink
+		private static void KeepDefaultPenSize(StrokeCollection strokes)
+		{
+			const double isfDefault = 25.0 * 96 / 2540;
+			const double tolerance = 0.000001;
+			const double nudge = 0.00001;
+
+			foreach (var stroke in strokes)
+			{
+				var attributes = stroke.DrawingAttributes;
+				if (Math.Abs(attributes.Width - isfDefault) < tolerance)
+				{
+					attributes.Width = isfDefault + nudge;
+				}
+
+				if (Math.Abs(attributes.Height - isfDefault) < tolerance)
+				{
+					attributes.Height = isfDefault + nudge;
+				}
+			}
+		}
 	}
 }

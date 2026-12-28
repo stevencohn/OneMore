@@ -47,7 +47,9 @@
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Xml" />
     <Reference Include="System.Drawing" />
+    <Reference Include="PresentationCore" />
     <Reference Include="System.Windows.Forms" />
+    <Reference Include="WindowsBase" />
     <Reference Include="Microsoft.Office.Interop.OneNote">
       <HintPath>..\OneMore\bin\Debug\Microsoft.Office.Interop.OneNote.dll</HintPath>
       <EmbedInteropTypes>False</EmbedInteropTypes>
@@ -128,6 +130,7 @@
     <Compile Include="Commands\Edit\HighlightColorSchemesTests.cs" />
     <Compile Include="Commands\Edit\HighlightCommandTests.cs" />
     <Compile Include="Commands\Edit\JoinParagraphCommandTests.cs" />
+    <Compile Include="Commands\Edit\RecolorInkCommandTests.cs" />
     <Compile Include="Commands\Numbering\ResetListStyleCommandTests.cs" />
     <Compile Include="Commands\Page\ArrangeContainersCommandTests.cs" />
     <Compile Include="Commands\Page\ResetCursorTests.cs" />
