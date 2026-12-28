@@ -113,6 +113,42 @@ namespace River.OneMoreAddIn.Tests.Commands.Edit
 		}
 
 
+		[TestMethod]
+		public void Recolor_UnmatchedQuarterMmStroke_KeepsExplicitSizeTags()
+		{
+			// Arrange: 0.5mm black stroke and 0.25mm red stroke in the same InkDrawing. The
+			// red stroke is nudged so its size tags are written, as they are by OneNote
+			var black = MediaColor.FromArgb(0xFF, 0x00, 0x00, 0x00);
+			var red = MediaColor.FromArgb(0xFF, 0xE7, 0x12, 0x25);
+			var halfMm = 50.0 * 96 / 2540;
+			var nudged = QuarterMmDip + 0.00001;
+
+			var raw = MakeIsfBytes(
+				MakeStroke(black, halfMm, halfMm),
+				MakeStroke(red, nudged, nudged));
+			Assert.IsTrue(ContainsTagBytePair(raw, 0x45, 0x19));
+			Assert.IsTrue(ContainsTagBytePair(raw, 0x46, 0x19));
+
+			var page = BuildInkPage(Convert.ToBase64String(raw));
+
+			// Act: recolor only the black stroke
+			var count = RecolorInkCommand.Recolor(page, black, Color.FromArgb(0xFF, 0x00, 0x5A, 0x9E));
+
+			// Assert: the red stroke is re-saved too and must not lose its size tags
+			Assert.AreEqual(1, count);
+			var updatedBytes = ReadInkBytes(page);
+			Assert.IsTrue(ContainsTagBytePair(updatedBytes, 0x45, 0x19),
+				"Expected explicit TAG_PEN_WIDTH (25 HIMETRIC) in ISF");
+			Assert.IsTrue(ContainsTagBytePair(updatedBytes, 0x46, 0x19),
+				"Expected explicit TAG_PEN_HEIGHT (25 HIMETRIC) in ISF");
+
+			var strokes = ReadStrokes(updatedBytes);
+			Assert.AreEqual(red, strokes[1].DrawingAttributes.Color);
+			Assert.AreEqual(25, Math.Round(strokes[1].DrawingAttributes.Width * 2540 / 96));
+			Assert.AreEqual(25, Math.Round(strokes[1].DrawingAttributes.Height * 2540 / 96));
+		}
+
+
 		private static Stroke MakeStroke(
 			MediaColor color, double width, double height, bool isHighlighter = false)
 		{

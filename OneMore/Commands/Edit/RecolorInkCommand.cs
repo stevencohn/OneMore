@@ -69,7 +69,7 @@ namespace River.OneMoreAddIn.Commands
 			var count = Recolor(page, badColor, color);
 			if (count > 0)
 			{
-				logger.WriteLine($"recoloring {count} ink strokes");
+				logger.WriteLine($"recoloring ink strokes in {count} drawings");
 				await one.Update(page);
 			}
 		}
