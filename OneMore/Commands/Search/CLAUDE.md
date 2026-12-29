@@ -101,6 +101,9 @@ right-justified modified time over the title row. The `sortBox` toggle calls
 `SearchResultsCardView.SortByModified`, which orders cards by `Modified` descending (default off keeps
 arrival order via `CardModel.Ordinal`); it is applied once when a search completes, not while streaming.
 
+**Index page order.** The Index action of both Search and Search Titles writes pages in the order shown
+in the result list (`GetCheckedCards` walks the view), so don't re-sort the selected cards.
+
 ### Search dialog scopes
 
 `SearchDialog.scopeBox` items come from `SearchDialogText_scopeOptions` in fixed order: Notebook, Section group, Section, Page group, Page. "In all notebooks" (`SearchDialog_scopeAll`, `SearchEngine.SearchAllNotebooks`) is inserted at index 0 in code, apart from that list, so older translations with five lines keep working. Section group and Page group are removed by index when not applicable, so every locale resx must carry all five lines. Page group is offered only when `SearchEngine.GetPageGroup` finds the current page has subpages or is a subpage (a level-1 page plus following pages with `pageLevel > 1`); `SearchCommand.Execute` computes this and passes it to the dialog constructor.

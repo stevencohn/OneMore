@@ -216,7 +216,7 @@ namespace River.OneMoreAddIn.Commands
 				var content = new XElement(ns + "OEChildren");
 				container.Add(new Paragraph(content));
 
-				foreach (var card in selectedCards.OrderBy(c => c.Title))
+				foreach (var card in selectedCards)
 				{
 					progress.SetMessage(card.Title);
 					progress.Increment();
