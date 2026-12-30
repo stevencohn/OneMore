@@ -152,6 +152,7 @@ namespace River.OneMoreAddIn.Commands
 			// with full text indexing the wider scope is cheap, so default to this notebooks
 			scopeBox.SelectedIndex = IndexConsumer.IsEnabled() ? notebookScopeIndex : pageScopeIndex;
 			LoadState();
+			SetShortcutTooltips();
 
 			// after toggling any option, return focus to the search phrase box
 			matchBox.CheckedChanged += FocusFindBox;
@@ -171,6 +172,27 @@ namespace River.OneMoreAddIn.Commands
 			resultsView.CardActivated += OnCardActivated;
 			resultsView.HitActivated += OnHitActivated;
 			resultsView.CheckedChanged += OnCheckedChanged;
+		}
+
+
+		// lists the keyboard shortcuts of the scopes offered and of the search button
+		private void SetShortcutTooltips()
+		{
+			var scopes = new (int Index, string Keys)[]
+			{
+				(allScopeIndex, "Alt+A"),
+				(notebookScopeIndex, "Alt+N"),
+				(sectionGroupScopeIndex, "Alt+G"),
+				(sectionScopeIndex, "Alt+S"),
+				(pageGroupScopeIndex, "Alt+Shift+P"),
+				(pageScopeIndex, "Alt+P")
+			};
+
+			tooltip.SetToolTip(scopeBox, string.Join("\n", scopes
+				.Where(s => s.Index >= 0)
+				.Select(s => $"{scopeBox.Items[s.Index]} ({s.Keys})")));
+
+			tooltip.SetToolTip(searchButton, $"{Resx.word_Search} (Ctrl+Enter)");
 		}
 
 
@@ -515,9 +537,25 @@ namespace River.OneMoreAddIn.Commands
 				return true;
 			}
 
+			// search from whichever control has the focus; Search ignores this if the button
+			// is disabled, such as when there is nothing to find or a search is running
+			if (keyData == (Keys.Control | Keys.Enter))
+			{
+				findBox.DroppedDown = false;
+				Search(this, EventArgs.Empty);
+				return true;
+			}
+
 			CheckBox box = null;
 			switch (keyData)
 			{
+				case Keys.Alt | Keys.A: return SelectScope(allScopeIndex);
+				case Keys.Alt | Keys.N: return SelectScope(notebookScopeIndex);
+				case Keys.Alt | Keys.G: return SelectScope(sectionGroupScopeIndex);
+				case Keys.Alt | Keys.S: return SelectScope(sectionScopeIndex);
+				case Keys.Alt | Keys.Shift | Keys.P: return SelectScope(pageGroupScopeIndex);
+				case Keys.Alt | Keys.P: return SelectScope(pageScopeIndex);
+
 				case Keys.Control | Keys.S: box = matchBox; break;
 				case Keys.Control | Keys.R: box = regBox; break;
 				case Keys.Control | Keys.T: box = includeTocBox; break;
@@ -533,6 +571,20 @@ namespace River.OneMoreAddIn.Commands
 			}
 
 			return base.ProcessCmdKey(ref msg, keyData);
+		}
+
+
+		// picks a scope by its shortcut key; always returns true so the key is consumed, even
+		// when the scope is not offered (index -1) or a running search is still using the scope
+		private bool SelectScope(int index)
+		{
+			if (index >= 0 && source is null)
+			{
+				scopeBox.SelectedIndex = index;
+				findBox.Focus();
+			}
+
+			return true;
 		}
 
 
