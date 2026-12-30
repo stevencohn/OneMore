@@ -27,6 +27,8 @@ namespace River.OneMoreAddIn.UI
 		protected readonly ThemeManager manager;
 		protected readonly ILogger logger;
 
+		private const int BoundsLookupTimeout = 2000;
+
 		private ApplicationContext appContext;
 		private bool modeless = false;
 		private IntPtr oneNoteHandle = IntPtr.Zero;
@@ -414,7 +416,7 @@ namespace River.OneMoreAddIn.UI
 		}
 
 
-		protected override async void OnLoad(EventArgs e)
+		protected override void OnLoad(EventArgs e)
 		{
 			#region LoadControls() for themes
 			static void LoadControls(Control.ControlCollection controls)
@@ -478,34 +480,7 @@ namespace River.OneMoreAddIn.UI
 
 			if (!ManualLocation && StartPosition == FormStartPosition.Manual)
 			{
-				//logger.WriteLine($"MoreForm.OnLoad manual manual?");
-
-				/***** ********************************************************** *****/
-				/***** ********************************************************** *****/
-				/*****                                                            *****/
-				/*****  DO NOT SET A BREAKPOINT PRIOR TO THIS POINT IN THE CODE   *****/
-				/*****  otherwise the call to new OneNote() will hang!            *****/
-				/*****                                                            *****/
-				/*****  If a breakpoint IS set prior to this, you MUST attach     *****/
-				/*****  the debugger or Debugger.IsAttached will be false and     *****/
-				/*****  the call to new OneNote() will hang!                      *****/
-				/*****                                                            *****/
-				/***** ********************************************************** *****/
-				/***** ********************************************************** *****/
-
-				if (!Debugger.IsAttached)
-				{
-					// find the center point of the active OneNote window
-					await using var one = new OneNote();
-					var bounds = one.GetCurrentMainWindowBounds();
-					var center = new Point(
-						bounds.Left + (bounds.Right - bounds.Left) / 2,
-						bounds.Top + (bounds.Bottom - bounds.Top) / 2);
-
-					Location = new Point(center.X - (Width / 2), center.Y - (Height / 2));
-
-					//logger.WriteLine($"MoreForm.OnLoad center point {Location.X}x{Location.Y}");
-				}
+				CenterOnOneNote();
 			}
 
 			if (VerticalOffset != 0)
@@ -522,6 +497,105 @@ namespace River.OneMoreAddIn.UI
 			//logger.WriteLine($"MoreForm.OnLoad calling base...");
 			base.OnLoad(e);
 			//logger.WriteLine($"MoreForm.OnLoad after base");
+		}
+
+
+		// Centers this form over the OneNote window that owns it. OneNote may be hung, or may
+		// itself be waiting on this thread, so this must never make an unbounded call into it
+		private void CenterOnOneNote()
+		{
+			var bounds = Rectangle.Empty;
+
+			var owner = FindForeignOwner();
+			if (owner != IntPtr.Zero)
+			{
+				// plain Win32 reads; unlike a COM call, these cannot block on a hung OneNote
+				var rect = new Native.Rectangle();
+				if (Native.GetWindowRect(owner, ref rect))
+				{
+					bounds = Rectangle.FromLTRB(rect.Left, rect.Top, rect.Right, rect.Bottom);
+				}
+			}
+
+			if (bounds.IsEmpty)
+			{
+				/***** ********************************************************** *****/
+				/*****                                                            *****/
+				/*****  DO NOT SET A BREAKPOINT PRIOR TO THIS POINT IN THE CODE   *****/
+				/*****  otherwise the call to new OneNote() will hang!            *****/
+				/*****                                                            *****/
+				/*****  If a breakpoint IS set prior to this, you MUST attach     *****/
+				/*****  the debugger or Debugger.IsAttached will be false and     *****/
+				/*****  the call to new OneNote() will hang!                      *****/
+				/*****                                                            *****/
+				/***** ********************************************************** *****/
+
+				if (Debugger.IsAttached)
+				{
+					return;
+				}
+
+				bounds = ReadOneNoteBounds();
+			}
+
+			if (bounds.IsEmpty)
+			{
+				bounds = Screen.FromPoint(Cursor.Position).WorkingArea;
+			}
+
+			Location = new Point(
+				bounds.Left + (bounds.Width - Width) / 2,
+				bounds.Top + (bounds.Height - Height) / 2);
+		}
+
+
+		// Walks up the chain of owners to the first window that belongs to another process,
+		// which is the OneNote window given to ShowDialog; IntPtr.Zero if there is none
+		private IntPtr FindForeignOwner()
+		{
+			Native.GetWindowThreadProcessId(Handle, out var ownProcessId);
+
+			var handle = Native.GetWindow(Handle, Native.GW_OWNER);
+			while (handle != IntPtr.Zero)
+			{
+				Native.GetWindowThreadProcessId(handle, out var ownerProcessId);
+				if (ownerProcessId != ownProcessId)
+				{
+					return Native.GetAncestor(handle, Native.GA_ROOT);
+				}
+
+				handle = Native.GetWindow(handle, Native.GW_OWNER);
+			}
+
+			return IntPtr.Zero;
+		}
+
+
+		// Asks OneNote where its current window is, giving up if it does not answer in time
+		private Rectangle ReadOneNoteBounds()
+		{
+			try
+			{
+				var lookup = Task.Run(async () =>
+				{
+					await using var one = new OneNote();
+					return one.GetCurrentMainWindowBounds();
+				});
+
+				if (lookup.Wait(BoundsLookupTimeout))
+				{
+					return lookup.Result;
+				}
+
+				logger.WriteLine(
+					$"OneNote did not report its window within {BoundsLookupTimeout}ms");
+			}
+			catch (AggregateException exc)
+			{
+				logger.WriteLine("could not find the OneNote window", exc);
+			}
+
+			return Rectangle.Empty;
 		}
 
 
