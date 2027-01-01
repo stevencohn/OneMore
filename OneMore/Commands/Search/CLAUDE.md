@@ -108,6 +108,8 @@ in the result list (`GetCheckedCards` walks the view), so don't re-sort the sele
 
 `SearchDialog.scopeBox` items come from `SearchDialogText_scopeOptions` in fixed order: Notebook, Section group, Section, Page group, Page. "In all notebooks" (`SearchDialog_scopeAll`, `SearchEngine.SearchAllNotebooks`) is inserted at index 0 in code, apart from that list, so older translations with five lines keep working. Section group and Page group are removed by index when not applicable, so every locale resx must carry all five lines. Page group is offered only when `SearchEngine.GetPageGroup` finds the current page has subpages or is a subpage (a level-1 page plus following pages with `pageLevel > 1`); `SearchCommand.Execute` computes this and passes it to the dialog constructor.
 
+**Custom scope hand-off.** The "Search text" button of `SearchTitleDialog` closes it and `SearchTitlesCommand` runs `SearchCommand` with a `List<string>` of the checked hit IDs, which calls `SearchDialog.SetCustomScope` (on a new dialog, or the one already open). That appends "In selected pages" as the last `scopeBox` item and selects it; it is never saved to settings or Replay and lasts only as long as the dialog. `SearchEngine.SearchPages` prunes the all-notebooks hierarchy to those IDs, where a section, section group or notebook hit includes all of its pages.
+
 **Notebook notation.** Unless regex mode is on, a `\` token in the find box overrides `scopeBox`:
 `\\` is the current notebook, `\name` every notebook whose name contains `name` (quotes allow
 spaces), `\*` all notebooks. It is parsed by `TitleQueryParser.ExtractNotebook`, stripped from the

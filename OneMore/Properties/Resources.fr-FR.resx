@@ -7705,6 +7705,10 @@ Modifié avant</value>
     <value>Dans tous les cahiers</value>
     <comment>combobox item, searches every open notebook</comment>
   </data>
+  <data name="SearchDialog_scopeSelected" xml:space="preserve">
+    <value>Dans les pages sélectionnées</value>
+    <comment>combobox item, searches the pages handed off from Search Titles</comment>
+  </data>
   <data name="SearchDialog_selectAllLink.Text" xml:space="preserve">
     <value>Tout sélectionner</value>
     <comment>link</comment>
@@ -7793,6 +7797,14 @@ Les moteurs de recherche apparaîtront dans le menu du contexte de la page, cliq
   </data>
   <data name="SearchTitleDialog_refreshButton.Tooltip" xml:space="preserve">
     <value>Recharger la hiérarchie des pages</value>
+    <comment>tooltip</comment>
+  </data>
+  <data name="SearchTitleDialog_scopeButton.Text" xml:space="preserve">
+    <value>Rechercher du texte</value>
+    <comment>button, opens the Search dialog scoped to the selected pages</comment>
+  </data>
+  <data name="SearchTitleDialog_scopeButton.Tooltip" xml:space="preserve">
+    <value>Rechercher le texte des pages sélectionnées</value>
     <comment>tooltip</comment>
   </data>
   <data name="SearchTitleDialog_selectAllLink.Text" xml:space="preserve">

@@ -7730,6 +7730,10 @@ Modified before</value>
     <value>In all notebooks</value>
     <comment>combobox item, searches every open notebook</comment>
   </data>
+  <data name="SearchDialog_scopeSelected" xml:space="preserve">
+    <value>In selected pages</value>
+    <comment>combobox item, searches the pages handed off from Search Titles</comment>
+  </data>
   <data name="SearchDialog_selectAllLink.Text" xml:space="preserve">
     <value>Select all</value>
     <comment>link</comment>
@@ -7818,6 +7822,14 @@ Search engines will appear in the page context menu, right-click.</value>
   </data>
   <data name="SearchTitleDialog_refreshButton.Tooltip" xml:space="preserve">
     <value>Reload the page hierarchy</value>
+    <comment>tooltip</comment>
+  </data>
+  <data name="SearchTitleDialog_scopeButton.Text" xml:space="preserve">
+    <value>Search text</value>
+    <comment>button, opens the Search dialog scoped to the selected pages</comment>
+  </data>
+  <data name="SearchTitleDialog_scopeButton.Tooltip" xml:space="preserve">
+    <value>Search the text of the selected pages</value>
     <comment>tooltip</comment>
   </data>
   <data name="SearchTitleDialog_selectAllLink.Text" xml:space="preserve">

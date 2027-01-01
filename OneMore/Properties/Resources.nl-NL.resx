@@ -7694,6 +7694,10 @@ Eerder aangepast</value>
     <value>In alle notitieboekjes</value>
     <comment>combobox item, searches every open notebook</comment>
   </data>
+  <data name="SearchDialog_scopeSelected" xml:space="preserve">
+    <value>Op geselecteerde pagina's</value>
+    <comment>combobox item, searches the pages handed off from Search Titles</comment>
+  </data>
   <data name="SearchDialog_selectAllLink.Text" xml:space="preserve">
     <value>Selecteer alles</value>
     <comment>link</comment>
@@ -7782,6 +7786,14 @@ Zoekmachines verschijnen in het pagina Pagina contextmenu, klik met de rechtermu
   </data>
   <data name="SearchTitleDialog_refreshButton.Tooltip" xml:space="preserve">
     <value>Laad de paginahiërarchie opnieuw</value>
+    <comment>tooltip</comment>
+  </data>
+  <data name="SearchTitleDialog_scopeButton.Text" xml:space="preserve">
+    <value>Zoek tekst</value>
+    <comment>button, opens the Search dialog scoped to the selected pages</comment>
+  </data>
+  <data name="SearchTitleDialog_scopeButton.Tooltip" xml:space="preserve">
+    <value>Zoek in de tekst van de geselecteerde pagina's</value>
     <comment>tooltip</comment>
   </data>
   <data name="SearchTitleDialog_selectAllLink.Text" xml:space="preserve">

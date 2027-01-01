@@ -54,6 +54,11 @@ namespace River.OneMoreAddIn.Commands
 		private int pageGroupScopeIndex;
 		private int pageScopeIndex;
 
+		// the transient scope of specific pages handed off by another dialog; not offered
+		// (index -1) and never saved unless SetCustomScope is called
+		private int customScopeIndex = -1;
+		private HashSet<string> customScope;
+
 
 		/// <summary>
 		/// Initialize a new dialog. The dialog makes no calls into OneNote itself so that it
@@ -185,7 +190,8 @@ namespace River.OneMoreAddIn.Commands
 				(sectionGroupScopeIndex, "Alt+G"),
 				(sectionScopeIndex, "Alt+S"),
 				(pageGroupScopeIndex, "Alt+Shift+P"),
-				(pageScopeIndex, "Alt+P")
+				(pageScopeIndex, "Alt+P"),
+				(customScopeIndex, "Alt+C")
 			};
 
 			tooltip.SetToolTip(scopeBox, string.Join("\n", scopes
@@ -355,6 +361,35 @@ namespace River.OneMoreAddIn.Commands
 		public IEnumerable<CardModel> SelectedCards { get; private set; }
 
 		public List<string> SelectedPages { get; private set; }
+
+
+		/// <summary>
+		/// Offers and selects an extra scope of specific pages, kept only for the life of this
+		/// dialog. May be called again to replace the pages, and from any thread.
+		/// </summary>
+		/// <param name="ids">
+		/// IDs of pages to search; the ID of a section, section group, or notebook includes
+		/// all of the pages within it
+		/// </param>
+		public void SetCustomScope(IEnumerable<string> ids)
+		{
+			if (InvokeRequired)
+			{
+				BeginInvoke(new Action(() => SetCustomScope(ids)));
+				return;
+			}
+
+			customScope = new HashSet<string>(ids);
+
+			// appended last so the indices of the standard scopes don't change
+			if (customScopeIndex < 0)
+			{
+				customScopeIndex = scopeBox.Items.Add(Resx.SearchDialog_scopeSelected);
+				SetShortcutTooltips();
+			}
+
+			scopeBox.SelectedIndex = customScopeIndex;
+		}
 
 
 		protected override void OnShown(EventArgs e)
@@ -555,6 +590,7 @@ namespace River.OneMoreAddIn.Commands
 				case Keys.Alt | Keys.S: return SelectScope(sectionScopeIndex);
 				case Keys.Alt | Keys.Shift | Keys.P: return SelectScope(pageGroupScopeIndex);
 				case Keys.Alt | Keys.P: return SelectScope(pageScopeIndex);
+				case Keys.Alt | Keys.C: return SelectScope(customScopeIndex);
 
 				case Keys.Control | Keys.S: box = matchBox; break;
 				case Keys.Control | Keys.R: box = regBox; break;
@@ -609,7 +645,7 @@ namespace River.OneMoreAddIn.Commands
 		private void ChangeScope(object sender, EventArgs e)
 		{
 			// not Page scope
-			dateSelector.Enabled = scopeBox.SelectedIndex < scopeBox.Items.Count - 1;
+			dateSelector.Enabled = scopeBox.SelectedIndex != pageScopeIndex;
 			dateTimePicker.Enabled = dateSelector.Enabled && dateSelector.SelectedIndex > 0;
 		}
 
@@ -719,6 +755,10 @@ namespace River.OneMoreAddIn.Commands
 
 			lastFinder = finder;
 
+			// captured now because another dialog may replace the custom scope while searching
+			var scope = scopeBox.SelectedIndex;
+			var scopeIds = customScope;
+
 			string summary = null;
 
 			// async void must not let exceptions escape to the SynchronizationContext,
@@ -753,7 +793,7 @@ namespace River.OneMoreAddIn.Commands
 				// page is always read.
 				// Emoji searches never use the index; every page is read and scanned.
 				if (!emojis && !options.IncludeToc &&
-					(notebookFilter is not null || scopeBox.SelectedIndex != pageScopeIndex))
+					(notebookFilter is not null || scope != pageScopeIndex))
 				{
 					pageLabel.Text = Resx.SearchDialog_indexChecking;
 					engine.Indexed = await IndexedHits.Load(
@@ -779,15 +819,19 @@ namespace River.OneMoreAddIn.Commands
 						await engine.SearchNotebooks(one, notebookFilter, finder);
 					}
 				}
-				else if (scopeBox.SelectedIndex == allScopeIndex)
+				else if (scope == allScopeIndex)
 				{
 					await engine.SearchAllNotebooks(one, finder);
 				}
-				else if (scopeBox.SelectedIndex == notebookScopeIndex)
+				else if (scope == customScopeIndex)
+				{
+					await engine.SearchPages(one, scopeIds, finder);
+				}
+				else if (scope == notebookScopeIndex)
 				{
 					await engine.SearchNotebook(one, finder);
 				}
-				else if (scopeBox.SelectedIndex == sectionGroupScopeIndex)
+				else if (scope == sectionGroupScopeIndex)
 				{
 					// GetSection just calls GetHierarchy(id, hsPages), which is node-kind
 					// agnostic, so it also works for a section group ID (see
@@ -798,12 +842,12 @@ namespace River.OneMoreAddIn.Commands
 						await engine.SearchNotebook(one, group, finder);
 					}
 				}
-				else if (scopeBox.SelectedIndex == sectionScopeIndex)
+				else if (scope == sectionScopeIndex)
 				{
 					var section = await one.GetSection();
 					await engine.SearchSection(one, section, finder);
 				}
-				else if (scopeBox.SelectedIndex == pageGroupScopeIndex)
+				else if (scope == pageGroupScopeIndex)
 				{
 					var section = await one.GetSection();
 					if (section is not null)

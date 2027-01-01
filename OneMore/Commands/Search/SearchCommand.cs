@@ -57,8 +57,21 @@ namespace River.OneMoreAddIn.Commands
 				return;
 			}
 
+			// pages handed off by another dialog to be searched, such as Search Titles
+			var pages = args is { Length: > 0 } ? args[0] as List<string> : null;
+			if (pages is not null)
+			{
+				// the hand-off is transient so it must not be recorded for Replay
+				SkipMRU = true;
+			}
+
 			if (dialog is not null)
 			{
+				if (pages is not null)
+				{
+					dialog.SetCustomScope(pages);
+				}
+
 				dialog.Elevate();
 				return;
 			}
@@ -94,6 +107,11 @@ namespace River.OneMoreAddIn.Commands
 				}
 
 				dialog = new SearchDialog(hasPageGroup, hasSectionGroup, homePageId);
+				if (pages is not null)
+				{
+					dialog.SetCustomScope(pages);
+				}
+
 				dialog.RunModeless(async (sender, e) =>
 				{
 					try

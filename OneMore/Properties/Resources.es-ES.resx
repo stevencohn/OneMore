@@ -7693,6 +7693,10 @@ Modificado antes</value>
     <value>En todos los cuadernos</value>
     <comment>combobox item, searches every open notebook</comment>
   </data>
+  <data name="SearchDialog_scopeSelected" xml:space="preserve">
+    <value>En páginas seleccionadas</value>
+    <comment>combobox item, searches the pages handed off from Search Titles</comment>
+  </data>
   <data name="SearchDialog_selectAllLink.Text" xml:space="preserve">
     <value>Seleccionar todo</value>
     <comment>link</comment>
@@ -7781,6 +7785,14 @@ Los motores de búsqueda aparecerán en el menú contextual de la página, haga 
   </data>
   <data name="SearchTitleDialog_refreshButton.Tooltip" xml:space="preserve">
     <value>Recargar la jerarquía de páginas</value>
+    <comment>tooltip</comment>
+  </data>
+  <data name="SearchTitleDialog_scopeButton.Text" xml:space="preserve">
+    <value>Buscar texto</value>
+    <comment>button, opens the Search dialog scoped to the selected pages</comment>
+  </data>
+  <data name="SearchTitleDialog_scopeButton.Tooltip" xml:space="preserve">
+    <value>Buscar el texto de las páginas seleccionadas.</value>
     <comment>tooltip</comment>
   </data>
   <data name="SearchTitleDialog_selectAllLink.Text" xml:space="preserve">
