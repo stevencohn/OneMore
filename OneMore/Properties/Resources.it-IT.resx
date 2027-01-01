@@ -7697,6 +7697,10 @@ Modificato prima</value>
     <value>In tutti i quaderni</value>
     <comment>combobox item, searches every open notebook</comment>
   </data>
+  <data name="SearchDialog_scopeSelected" xml:space="preserve">
+    <value>Nelle pagine selezionate</value>
+    <comment>combobox item, searches the pages handed off from Search Titles</comment>
+  </data>
   <data name="SearchDialog_selectAllLink.Text" xml:space="preserve">
     <value>Seleziona tutto</value>
     <comment>link</comment>
@@ -7785,6 +7789,14 @@ I motori di ricerca verranno visualizzati nel menu contestuale della pagina, far
   </data>
   <data name="SearchTitleDialog_refreshButton.Tooltip" xml:space="preserve">
     <value>Ricarica la gerarchia delle pagine</value>
+    <comment>tooltip</comment>
+  </data>
+  <data name="SearchTitleDialog_scopeButton.Text" xml:space="preserve">
+    <value>Cerca testo</value>
+    <comment>button, opens the Search dialog scoped to the selected pages</comment>
+  </data>
+  <data name="SearchTitleDialog_scopeButton.Tooltip" xml:space="preserve">
+    <value>Cerca il testo delle pagine selezionate</value>
     <comment>tooltip</comment>
   </data>
   <data name="SearchTitleDialog_selectAllLink.Text" xml:space="preserve">

@@ -19,6 +19,13 @@ namespace River.OneMoreAddIn.Commands
 
 	internal partial class SearchTitleDialog : MoreForm
 	{
+		public enum Commands
+		{
+			Index,
+			Search
+		}
+
+
 		private const int DebounceMilliseconds = 300;
 
 		private readonly Timer debounceTimer;
@@ -52,6 +59,7 @@ namespace River.OneMoreAddIn.Commands
 				{
 					"introLabel",
 					"findLabel=word_Find",
+					"scopeButton",
 					"indexButton=word_Index",
 					"cancelButton=word_Cancel",
 					"selectAllLink",
@@ -64,6 +72,7 @@ namespace River.OneMoreAddIn.Commands
 
 			refreshTip = new ToolTip();
 			refreshTip.SetToolTip(refreshButton, Resx.SearchTitleDialog_refreshButton_Tooltip);
+			refreshTip.SetToolTip(scopeButton, Resx.SearchTitleDialog_scopeButton_Tooltip);
 
 			DefaultControl = findBox;
 			ElevatedWithOneNote = true;
@@ -156,6 +165,8 @@ namespace River.OneMoreAddIn.Commands
 			RememberIfSuccessful();
 		}
 
+
+		public Commands Command { get; private set; }
 
 		public string Query { get; private set; }
 
@@ -555,8 +566,8 @@ namespace River.OneMoreAddIn.Commands
 			resultsView.Clear();
 			resultsHeaderPanel.Visible = false;
 			filterPanel.Visible = false;
-			indexButton.Visible = false;
-			indexButton.Enabled = false;
+			indexButton.Visible = scopeButton.Visible = false;
+			indexButton.Enabled = scopeButton.Enabled = false;
 		}
 
 
@@ -682,8 +693,8 @@ namespace River.OneMoreAddIn.Commands
 		private void OnCheckedChanged(object sender, EventArgs e)
 		{
 			var hasChecked = resultsView.CheckedCount > 0;
-			indexButton.Visible = hasChecked;
-			indexButton.Enabled = hasChecked;
+			indexButton.Visible = scopeButton.Visible = hasChecked;
+			indexButton.Enabled = scopeButton.Enabled = hasChecked;
 		}
 
 
@@ -747,14 +758,27 @@ namespace River.OneMoreAddIn.Commands
 
 
 		// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-		// Index / Cancel
+		// Search / Index / Cancel
 
-		private void IndexPressed(object sender, EventArgs e)
+		private void ScopePressed(object sender, EventArgs e)
 		{
+			CloseWithSelection(Commands.Search);
+		}
+
+
+		private void CloseWithSelection(Commands command)
+		{
+			Command = command;
 			Query = findBox.Text;
 			SelectedCards = resultsView.GetCheckedCards();
 			DialogResult = DialogResult.OK;
 			Close();
+		}
+
+
+		private void IndexPressed(object sender, EventArgs e)
+		{
+			CloseWithSelection(Commands.Index);
 		}
 
 

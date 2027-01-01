@@ -85,9 +85,11 @@ namespace River.OneMoreAddIn.Commands
 				dialog.RunModeless((sender, e) =>
 				{
 					var d = sender as SearchTitleDialog;
-					var indexRequested = d?.DialogResult == DialogResult.OK;
+					var accepted = d?.DialogResult == DialogResult.OK;
+					var indexRequested = accepted && d.Command == SearchTitleDialog.Commands.Index;
+					var searchRequested = accepted && d.Command == SearchTitleDialog.Commands.Search;
 
-					if (indexRequested)
+					if (accepted)
 					{
 						query = d.Query;
 						selectedCards = d.SelectedCards;
@@ -108,6 +110,16 @@ namespace River.OneMoreAddIn.Commands
 						one.SelectLocation(
 							Resx.SearchQF_Title, Resx.SearchQF_DescriptionIndex,
 							OneNote.Scope.Sections, Callback);
+					}
+					else if (searchRequested)
+					{
+						// a List, not an array, so it arrives as a single argument; this is not
+						// awaited as the Search dialog runs on its own thread
+						var pages = selectedCards.Select(c => c.PageId).ToList();
+						if (pages.Count > 0)
+						{
+							_ = factory.Run<SearchCommand>(pages);
+						}
 					}
 				},
 				20);

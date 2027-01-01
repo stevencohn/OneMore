@@ -18066,6 +18066,15 @@ namespace River.OneMoreAddIn.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to In selected pages.
+        /// </summary>
+        internal static string SearchDialog_scopeSelected {
+            get {
+                return ResourceManager.GetString("SearchDialog_scopeSelected", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Select all.
         /// </summary>
         internal static string SearchDialog_selectAllLink_Text {
@@ -18257,6 +18266,24 @@ namespace River.OneMoreAddIn.Properties {
         internal static string SearchTitleDialog_refreshButton_Tooltip {
             get {
                 return ResourceManager.GetString("SearchTitleDialog_refreshButton.Tooltip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Search text.
+        /// </summary>
+        internal static string SearchTitleDialog_scopeButton_Text {
+            get {
+                return ResourceManager.GetString("SearchTitleDialog_scopeButton.Text", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Search the text of the selected pages.
+        /// </summary>
+        internal static string SearchTitleDialog_scopeButton_Tooltip {
+            get {
+                return ResourceManager.GetString("SearchTitleDialog_scopeButton.Tooltip", resourceCulture);
             }
         }
         

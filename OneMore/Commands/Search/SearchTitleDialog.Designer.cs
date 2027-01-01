@@ -34,6 +34,7 @@ namespace River.OneMoreAddIn.Commands
 			this.introLabel = new River.OneMoreAddIn.UI.MoreMultilineLabel();
 			this.cancelButton = new River.OneMoreAddIn.UI.MoreButton();
 			this.indexButton = new River.OneMoreAddIn.UI.MoreButton();
+			this.scopeButton = new River.OneMoreAddIn.UI.MoreButton();
 			this.findLabel = new River.OneMoreAddIn.UI.MoreLabel();
 			this.findBox = new River.OneMoreAddIn.UI.MoreComboBox();
 			this.refreshButton = new River.OneMoreAddIn.UI.MoreButton();
@@ -84,7 +85,7 @@ namespace River.OneMoreAddIn.Commands
 			this.cancelButton.ShowBorder = true;
 			this.cancelButton.Size = new System.Drawing.Size(112, 35);
 			this.cancelButton.StylizeImage = false;
-			this.cancelButton.TabIndex = 4;
+			this.cancelButton.TabIndex = 5;
 			this.cancelButton.Text = "Cancel";
 			this.cancelButton.ThemedBack = null;
 			this.cancelButton.ThemedFore = null;
@@ -104,14 +105,35 @@ namespace River.OneMoreAddIn.Commands
 			this.indexButton.ShowBorder = true;
 			this.indexButton.Size = new System.Drawing.Size(112, 35);
 			this.indexButton.StylizeImage = false;
-			this.indexButton.TabIndex = 3;
+			this.indexButton.TabIndex = 4;
 			this.indexButton.Text = "Index";
 			this.indexButton.ThemedBack = null;
 			this.indexButton.ThemedFore = null;
 			this.indexButton.UseVisualStyleBackColor = true;
 			this.indexButton.Visible = false;
 			this.indexButton.Click += new System.EventHandler(this.IndexPressed);
-			// 
+			//
+			// scopeButton
+			//
+			this.scopeButton.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
+			this.scopeButton.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(231)))), ((int)(((byte)(231)))), ((int)(((byte)(231)))));
+			this.scopeButton.Enabled = false;
+			this.scopeButton.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+			this.scopeButton.ImageOver = null;
+			this.scopeButton.Location = new System.Drawing.Point(391, 16);
+			this.scopeButton.Margin = new System.Windows.Forms.Padding(4, 5, 4, 15);
+			this.scopeButton.Name = "scopeButton";
+			this.scopeButton.ShowBorder = true;
+			this.scopeButton.Size = new System.Drawing.Size(152, 35);
+			this.scopeButton.StylizeImage = false;
+			this.scopeButton.TabIndex = 3;
+			this.scopeButton.Text = "Search text";
+			this.scopeButton.ThemedBack = null;
+			this.scopeButton.ThemedFore = null;
+			this.scopeButton.UseVisualStyleBackColor = true;
+			this.scopeButton.Visible = false;
+			this.scopeButton.Click += new System.EventHandler(this.ScopePressed);
+			//
 			// findLabel
 			// 
 			this.findLabel.AutoSize = true;
@@ -174,6 +196,7 @@ namespace River.OneMoreAddIn.Commands
 			// 
 			this.morePanel1.BottomBorderColor = System.Drawing.SystemColors.ActiveBorder;
 			this.morePanel1.BottomBorderSize = 0;
+			this.morePanel1.Controls.Add(this.scopeButton);
 			this.morePanel1.Controls.Add(this.indexButton);
 			this.morePanel1.Controls.Add(this.cancelButton);
 			this.morePanel1.Dock = System.Windows.Forms.DockStyle.Bottom;
@@ -366,6 +389,7 @@ namespace River.OneMoreAddIn.Commands
 		private UI.MoreMultilineLabel introLabel;
 		private UI.MoreButton cancelButton;
 		private UI.MoreButton indexButton;
+		private UI.MoreButton scopeButton;
 		private UI.MoreLabel findLabel;
 		private UI.MoreComboBox findBox;
 		private UI.MoreButton refreshButton;

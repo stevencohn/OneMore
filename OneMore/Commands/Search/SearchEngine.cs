@@ -135,6 +135,13 @@ namespace River.OneMoreAddIn.Commands
 				return;
 			}
 
+			await SearchContainers(one, root, finder);
+		}
+
+
+		// Searches every page remaining under the root of the notebooks hierarchy
+		private async Task SearchContainers(OneNote one, XElement root, Regex finder)
+		{
 			var ns = one.GetNamespace(root);
 
 			if (options.DateFilter != DateFilterMode.None)
@@ -305,6 +312,38 @@ namespace River.OneMoreAddIn.Commands
 			section.Elements(ns + "Page").Where(e => !group.Contains(e)).Remove();
 
 			await SearchSection(one, section, finder);
+		}
+
+
+		/// <summary>
+		/// Searches a custom set of pages, which may be spread across notebooks.
+		/// </summary>
+		/// <param name="one">The OneNote instance</param>
+		/// <param name="ids">
+		/// IDs of pages to search; the ID of a section, section group, or notebook includes
+		/// all of the pages within it
+		/// </param>
+		/// <param name="finder">The compiled search expression</param>
+		public async Task SearchPages(OneNote one, ISet<string> ids, Regex finder)
+		{
+			var root = await one.GetNotebooks(OneNote.Scope.Pages);
+			if (root is null)
+			{
+				return;
+			}
+
+			var ns = one.GetNamespace(root);
+
+			root.Descendants(ns + "Page")
+				.Where(p => !p.AncestorsAndSelf().Any(e => ids.Contains(e.Attribute("ID")?.Value)))
+				.Remove();
+
+			// drop the sections left empty so that nothing more is read for them
+			root.Descendants(ns + "Section")
+				.Where(s => !s.Elements(ns + "Page").Any())
+				.Remove();
+
+			await SearchContainers(one, root, finder);
 		}
 
 
