@@ -30,6 +30,11 @@ namespace River.OneMoreAddIn.Commands
 				RegexOptions.Singleline | RegexOptions.IgnoreCase);
 
 			await using var one = new OneNote(out var page, out _);
+			if (page is null)
+			{
+				logger.WriteLine("no current page, cannot remove hyperlinks");
+				return;
+			}
 
 			var range = new SelectionRange(page);
 			var runs = range.GetSelections(defaulToAnytIfNoRange: true);
