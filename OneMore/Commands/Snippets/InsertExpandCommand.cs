@@ -23,6 +23,12 @@ namespace River.OneMoreAddIn.Commands
 		public override async Task Execute(params object[] args)
 		{
 			await using var one = new OneNote(out var page, out var ns);
+			if (page is null)
+			{
+				logger.WriteLine("no current page");
+				return;
+			}
+
 			if (!page.ConfirmBodyContext())
 			{
 				ShowError(Resx.Error_BodyContext);

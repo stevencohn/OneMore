@@ -139,6 +139,7 @@
     <Compile Include="Commands\Page\WordCountCommandTests.cs" />
     <Compile Include="Commands\Snippets\BoxTypesProviderTests.cs" />
     <Compile Include="Commands\Snippets\InsertBoxCommandTests.cs" />
+    <Compile Include="Commands\Snippets\InsertNoCurrentPageTests.cs" />
     <Compile Include="Commands\Snippets\SnippetPackageTests.cs" />
     <Compile Include="Commands\Snippets\SnippetMacrosTests.cs" />
     <Compile Include="Commands\Snippets\InsertTocCommandTests.cs" />
