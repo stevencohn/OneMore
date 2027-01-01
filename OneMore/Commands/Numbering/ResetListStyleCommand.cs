@@ -35,7 +35,7 @@ namespace River.OneMoreAddIn.Commands
 			if (guard is null) { return; }
 
 			await using var one = new OneNote(out var page, out ns);
-			if (!page.IsValid)
+			if (page is null || !page.IsValid)
 			{
 				return;
 			}

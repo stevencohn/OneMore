@@ -82,6 +82,11 @@ namespace River.OneMoreAddIn.Commands
 			}
 
 			await using var one = new OneNote(out page, out ns);
+			if (page is null)
+			{
+				logger.WriteLine("no current page, cannot apply styles");
+				return;
+			}
 
 			var range = new SelectionRange(page);
 			_ = range.GetSelections();
@@ -114,6 +119,12 @@ namespace River.OneMoreAddIn.Commands
 
 			await using var one = new OneNote();
 			page = await one.GetPage(pageId, OneNote.PageDetail.All);
+			if (page is null)
+			{
+				logger.WriteLine($"cannot apply styles, page not found: {pageId}");
+				return;
+			}
+
 			ns = page.Namespace;
 
 			if (ApplyToPage())

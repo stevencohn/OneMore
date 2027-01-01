@@ -87,6 +87,22 @@ namespace River.OneMoreAddIn.Tests.Commands.Styles
 
 
 		[TestMethod]
+		public async Task ApplyStyles_NoCurrentPage_DoesNothing()
+		{
+			// Arrange: no current page, as in an empty section
+			Mock.CurrentPageId = string.Empty;
+			var cmd = new ApplyStylesCommand(TestTheme);
+			cmd.SetLogger(Logger.Current);
+
+			// Act
+			await cmd.Execute();
+
+			// Assert
+			Assert.IsNull(GetUpdatedPage(PageId), "UpdatePageContent should not be called");
+		}
+
+
+		[TestMethod]
 		public async Task ApplyStyles_WithTextCursor_AppliesToQuickStyleDefs()
 		{
 			// Arrange: page with p and h1 QuickStyleDefs and a text cursor (empty selected T).

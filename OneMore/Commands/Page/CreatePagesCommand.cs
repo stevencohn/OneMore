@@ -38,6 +38,11 @@ namespace River.OneMoreAddIn.Commands
 		public override async Task Execute(params object[] args)
 		{
 			await using var one = new OneNote(out page, out ns, OneNote.PageDetail.Selection);
+			if (page is null)
+			{
+				logger.WriteLine("no current page, cannot create pages");
+				return;
+			}
 
 			var cursor = GetContextCursor(out var onlySelected);
 			if (cursor == null)
