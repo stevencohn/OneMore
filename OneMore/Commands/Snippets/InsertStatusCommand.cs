@@ -78,6 +78,12 @@ namespace River.OneMoreAddIn.Commands
 			var statusColor = (StatusColor)args[0];
 
 			await using var one = new OneNote(out var page, out var ns);
+			if (page is null)
+			{
+				logger.WriteLine("no current page");
+				return;
+			}
+
 			if (!page.ConfirmBodyContext())
 			{
 				ShowError(Resx.Error_BodyContext);

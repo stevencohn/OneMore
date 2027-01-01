@@ -65,6 +65,12 @@ namespace River.OneMoreAddIn.Commands
 		private async Task InsertSymbols()
 		{
 			await using var one = new OneNote(out var page, out var ns);
+			if (page is null)
+			{
+				logger.WriteLine("no current page");
+				return;
+			}
+
 			var elements = page.Root.Descendants(ns + "T")
 				.Where(e => e.Attribute("selected")?.Value == "all");
 
