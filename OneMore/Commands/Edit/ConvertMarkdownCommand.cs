@@ -28,7 +28,7 @@ namespace River.OneMoreAddIn.Commands
 		public override async Task Execute(params object[] args)
 		{
 			using var one = new OneNote(out var page, out var ns);
-			if (!page.IsValid)
+			if (page is null || !page.IsValid)
 			{
 				return;
 			}
